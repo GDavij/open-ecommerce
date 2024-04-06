@@ -4,3 +4,7 @@ apis/OpenEcommerceCore/OpenEcommerceCore.sln.DotSettings.user
 
 # Secret Enviroment Variables for Docker
 apis/**/.env
+
+
+# Visual Studio
+apis/**/.vs
