@@ -1,0 +1,11 @@
+meta {
+  name: 08 - Dispatch Delivery Manifest
+  type: http
+  seq: 8
+}
+
+post {
+  url: {{baseUrl}}/api/shipping/v1/Manifests/{{manifestId}}/dispatch
+  body: none
+  auth: none
+}

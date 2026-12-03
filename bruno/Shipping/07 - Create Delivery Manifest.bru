@@ -1,0 +1,25 @@
+meta {
+  name: 07 - Create Delivery Manifest
+  type: http
+  seq: 7
+}
+
+post {
+  url: {{baseUrl}}/api/shipping/v1/Manifests
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "courierId": "{{courierId}}",
+    "shipmentIds": [
+      "{{shipmentId}}"
+    ],
+    "notes": "Romaneio SP Centro - Lote Matutino"
+  }
+}

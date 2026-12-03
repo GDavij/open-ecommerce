@@ -1,0 +1,34 @@
+services:
+  payment-double:
+    image: mcr.microsoft.com/dotnet/sdk:10.0
+    working_dir: /src
+    command: dotnet run --project services/scenario-doubles/PaymentDouble --no-launch-profile -- --urls http://0.0.0.0:5071
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ASPNETCORE_URLS: http://0.0.0.0:5071
+    ports:
+      - "5071:5071"
+    volumes:
+      - ../..:/src
+  logistics-double:
+    image: mcr.microsoft.com/dotnet/sdk:10.0
+    working_dir: /src
+    command: dotnet run --project services/scenario-doubles/LogisticsDouble --no-launch-profile -- --urls http://0.0.0.0:5072
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ASPNETCORE_URLS: http://0.0.0.0:5072
+    ports:
+      - "5072:5072"
+    volumes:
+      - ../..:/src
+  approval-double:
+    image: mcr.microsoft.com/dotnet/sdk:10.0
+    working_dir: /src
+    command: dotnet run --project services/scenario-doubles/ApprovalDouble --no-launch-profile -- --urls http://0.0.0.0:5073
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ASPNETCORE_URLS: http://0.0.0.0:5073
+    ports:
+      - "5073:5073"
+    volumes:
+      - ../..:/src

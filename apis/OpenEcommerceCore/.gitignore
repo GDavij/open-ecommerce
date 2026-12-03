@@ -6,3 +6,10 @@ OpenEcommerceCore.sln.DotSettings.user
 **/bin/**
 **/obj/**
 
+# Terraform
+**/.terraform/
+**/*.tfstate
+**/*.tfstate.*
+**/.terraform.tfstate.lock.info
+
+

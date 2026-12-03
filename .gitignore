@@ -8,3 +8,16 @@ apis/**/.env
 
 # Visual Studio
 apis/**/.vs
+
+# Temp build docs
+apis/docs/
+
+# Terraform local state
+infra/terraform/.terraform/
+infra/terraform/*.tfstate
+infra/terraform/*.tfstate.*
+infra/terraform/tfplan
+
+# Local builds for integration substitutes
+services/scenario-doubles/**/[Bb]in/
+services/scenario-doubles/**/[Oo]bj/

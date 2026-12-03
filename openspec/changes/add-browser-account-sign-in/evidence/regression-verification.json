@@ -1,0 +1,86 @@
+{
+  "verifiedAt": "2026-11-23T01:04:17.721431+00:00",
+  "backend": {
+    "passed": 365,
+    "failed": 0,
+    "projects": 11,
+    "isolatedDatabasePrefix": "oe_verify2_20261122_",
+    "suites": [
+      {
+        "name": "Core.Modules.Finance.Tests.dll",
+        "passed": 7
+      },
+      {
+        "name": "Core.Modules.HumanResources.Tests.dll",
+        "passed": 20
+      },
+      {
+        "name": "Core.Modules.Shipping.Tests.dll",
+        "passed": 41
+      },
+      {
+        "name": "Core.Modules.UserAccess.Tests.dll",
+        "passed": 32
+      },
+      {
+        "name": "Core.Modules.Invoicing.Tests.dll",
+        "passed": 47
+      },
+      {
+        "name": "Core.Modules.Customers.Tests.dll",
+        "passed": 8
+      },
+      {
+        "name": "Core.Modules.Audit.Tests.dll",
+        "passed": 7
+      },
+      {
+        "name": "Core.Modules.Ordering.Tests.dll",
+        "passed": 7
+      },
+      {
+        "name": "Core.Modules.Stock.Tests.dll",
+        "passed": 82
+      },
+      {
+        "name": "Core.Architecture.Tests.dll",
+        "passed": 41
+      },
+      {
+        "name": "Core.Integration.Tests.dll",
+        "passed": 73
+      }
+    ]
+  },
+  "frontend": {
+    "checkExitCodes": {
+      "sign-in-analyze": 0,
+      "sign-in-flutter-tests": 0,
+      "sign-in-default-tests": 0,
+      "sign-in-web-build": 0,
+      "sign-in-demo-build": 0
+    },
+    "fullSuiteCounts": {
+      "sign-in-flutter-tests.log": 101,
+      "sign-in-default-tests.log": 101
+    }
+  },
+  "bundleSha256": {
+    "normal": "aab8ef29587882e6cf8438571ec200ce1e48a105f38a1383f5cc7805bc87fa7e",
+    "demo": "9472158e4c08c40b3696bf42e51d7c0d9a763ab4bfd77608459aca02e5a1e38e"
+  },
+  "openApiCopiesIdentical": true,
+  "sessionEndpointExported": true,
+  "logSha256": {
+    "sign-in-backend-tests.log": "553c4bc3b81d8a377b9222097d2b07e66d39a6d3bf2fd5d208c57aa3bfc74b54",
+    "sign-in-analyze.log": "0951e0781cd64bf223700633c60514e354f88fc54db817dc829415f5e91e3b02",
+    "sign-in-flutter-tests.log": "d4ac851726916ad193ad774aee4450ba6916d07f9aa136caa5e6ec00b7e51334",
+    "sign-in-default-tests.log": "f723ee735dccc9e2a1e6a059110d96a0aec3a5962647e50ebbfe809a9cb38940",
+    "sign-in-web-build.log": "cec17796c69b813001f910b8a7a1297c04507c27f8c0a91b96af5799b49e55ae",
+    "sign-in-demo-build.log": "87df946e0eb94d992335b38638e9f3075e1820ce7d73f9686e869e41bac2619f"
+  },
+  "noRemotePush": true,
+  "noProductionDeployment": true,
+  "realPhoneTest": false,
+  "applicationDataReset": false
+}

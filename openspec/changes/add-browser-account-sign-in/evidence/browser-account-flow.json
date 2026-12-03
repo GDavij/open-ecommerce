@@ -1,0 +1,188 @@
+{
+  "verifiedAt": "2026-11-23T00:56:48.825Z",
+  "browser": "Personal Chrome through Browser MCP 2.5.0",
+  "exercisedBundleSha256": "76e71de0c889ce5069b4fa31114a246a912276dc2676e5da35b6d33d8d843d92",
+  "authorization": {
+    "origin": "http://localhost:8085",
+    "path": "/realms/openecommerce/protocol/openid-connect/auth",
+    "codeFlow": true,
+    "pkceS256": true,
+    "challengePresent": true,
+    "statePresent": true,
+    "noncePresent": true,
+    "client": "open-ecommerce-browser"
+  },
+  "codeExchange": {
+    "grantType": "authorization_code",
+    "pkceVerifierSent": true,
+    "refreshTokenIssued": true,
+    "tokenLifetimeSeconds": 60
+  },
+  "refresh": {
+    "refreshGrantObserved": true,
+    "success": true,
+    "rotatedRefreshTokenIssued": true
+  },
+  "administratorApi": {
+    "sessionStatus": 200,
+    "roles": [
+      "Administrator"
+    ],
+    "subjectPresent": true,
+    "administratorShippingStatus": 403
+  },
+  "administratorRestoration": {
+    "restored": true,
+    "administrationOnly": true,
+    "profileChooserAbsent": true
+  },
+  "administratorSignOut": {
+    "gatewayVisible": true,
+    "workspaceAbsent": true,
+    "demoAbsent": true
+  },
+  "logoutRefresh": {
+    "status": 400,
+    "refreshDeniedAfterLogout": true
+  },
+  "cancelSignIn": {
+    "canRetry": true,
+    "workspaceAbsent": true
+  },
+  "rejectedCredentials": {
+    "providerRejected": true,
+    "applicationWorkspaceAbsent": true
+  },
+  "courierUi": {
+    "courierVisible": true,
+    "administratorAbsent": true,
+    "storefrontAbsent": true,
+    "profileChooserAbsent": true
+  },
+  "courierApi": {
+    "allParcelsAssignedToIssuer": true,
+    "recipientPinsRedacted": true,
+    "administratorStatus": 403
+  },
+  "customerUi": {
+    "storefrontOnly": true,
+    "profileChooserAbsent": true
+  },
+  "customerApi": {
+    "roleMatches": true,
+    "emailBound": true,
+    "impersonationStatus": 403
+  },
+  "realPhoneTest": false,
+  "applicationDataReset": false,
+  "finalBuild": {
+    "normalBundleSha256": "aab8ef29587882e6cf8438571ec200ce1e48a105f38a1383f5cc7805bc87fa7e",
+    "demoBundleSha256": "9472158e4c08c40b3696bf42e51d7c0d9a763ab4bfd77608459aca02e5a1e38e",
+    "customerRestored": true,
+    "administrator": {
+      "roleMatches": true,
+      "nameMatchesProfile": true,
+      "administrationOnly": true
+    },
+    "refresh": {
+      "refreshGrantObserved": true,
+      "tokenReturned": true
+    },
+    "demoGatewayExplicit": true,
+    "demoProfiles": [
+      {
+        "profile": "administrator",
+        "workspace": "Administration",
+        "otherWorkspacesAbsent": true
+      },
+      {
+        "profile": "executive",
+        "workspace": "Dashboard",
+        "otherWorkspacesAbsent": true
+      },
+      {
+        "profile": "financeManager",
+        "workspace": "Finance & Treasury",
+        "otherWorkspacesAbsent": true
+      },
+      {
+        "profile": "logisticsLead",
+        "workspace": "Logistics Fleet",
+        "otherWorkspacesAbsent": true
+      },
+      {
+        "profile": "courierDriver",
+        "workspace": "Courier Cockpit",
+        "otherWorkspacesAbsent": true
+      },
+      {
+        "profile": "warehouseManager",
+        "workspace": "Inventory & Stock",
+        "otherWorkspacesAbsent": true
+      },
+      {
+        "profile": "hrDirector",
+        "workspace": "Human Resources",
+        "otherWorkspacesAbsent": true
+      },
+      {
+        "profile": "salesOperator",
+        "workspace": "Orders & Saga",
+        "otherWorkspacesAbsent": true
+      },
+      {
+        "profile": "fiscalSpecialist",
+        "workspace": "Fiscal & NF-e",
+        "otherWorkspacesAbsent": true
+      },
+      {
+        "profile": "customer",
+        "workspace": "B2C Storefront",
+        "otherWorkspacesAbsent": true
+      },
+      {
+        "profile": "billingManager",
+        "workspace": "SaaS Plans & Quotas",
+        "otherWorkspacesAbsent": true
+      },
+      {
+        "profile": "developer",
+        "workspace": "Developer Console",
+        "otherWorkspacesAbsent": true
+      },
+      {
+        "profile": "auditor",
+        "workspace": "Audit Ledger",
+        "otherWorkspacesAbsent": true
+      }
+    ],
+    "normalAccountLocksDemo": {
+      "signedAccountRole": [
+        "Administrator"
+      ],
+      "administrationOnly": true,
+      "demoChooserLocked": true
+    },
+    "inspector": {
+      "otherDemoNamesAbsent": true,
+      "openProfileActionsAbsent": true
+    },
+    "browser": {
+      "viewport": {
+        "width": 1742,
+        "height": 975
+      },
+      "timezone": "America/Sao_Paulo",
+      "origin": "http://127.0.0.1:8080",
+      "path": "/"
+    }
+  },
+  "capture": {
+    "saved": [
+      "customer-account.jpg",
+      "sign-in-gateway.jpg"
+    ],
+    "limitation": "Administrator viewport captures repeatedly exceeded the Browser MCP 5-second screenshot limit; administration navigation and API checks passed."
+  },
+  "temporaryTokenLifetime": "60 seconds for refresh verification; normal client restored to 300 seconds afterward."
+}

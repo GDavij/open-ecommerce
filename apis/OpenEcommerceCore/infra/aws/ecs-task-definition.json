@@ -1,0 +1,126 @@
+{
+  "family": "open-ecommerce-core-api",
+  "networkMode": "awsvpc",
+  "requiresCompatibilities": [
+    "FARGATE"
+  ],
+  "cpu": "1024",
+  "memory": "2048",
+  "executionRoleArn": "arn:aws:iam::${AWS_ACCOUNT_ID}:role/ecsTaskExecutionRole",
+  "taskRoleArn": "arn:aws:iam::${AWS_ACCOUNT_ID}:role/openEcommerceCoreApiTaskRole",
+  "containerDefinitions": [
+    {
+      "name": "open-ecommerce-core-api",
+      "image": "${AWS_ACCOUNT_ID}.dkr.ecr.${AWS_REGION}.amazonaws.com/open-ecommerce-core-api:latest",
+      "essential": true,
+      "portMappings": [
+        {
+          "containerPort": 8080,
+          "hostPort": 8080,
+          "protocol": "tcp"
+        }
+      ],
+      "environment": [
+        {
+          "name": "ASPNETCORE_ENVIRONMENT",
+          "value": "Production"
+        },
+        {
+          "name": "ASPNETCORE_HTTP_PORTS",
+          "value": "8080"
+        },
+        {
+          "name": "MESSAGE_BROKER_PROVIDER",
+          "value": "AmazonSqs"
+        },
+        {
+          "name": "AWS_REGION",
+          "value": "${AWS_REGION}"
+        },
+        {
+          "name": "AWS_SQS_PREFIX",
+          "value": "open-ecommerce-prod"
+        },
+        {
+          "name": "ENABLE_AWS_OBSERVABILITY",
+          "value": "true"
+        },
+        {
+          "name": "AWS_CLOUDWATCH_LOG_GROUP",
+          "value": "/aws/ecs/open-ecommerce-core-api"
+        },
+        {
+          "name": "OTEL_SERVICE_NAME",
+          "value": "open-ecommerce-core-api"
+        },
+        {
+          "name": "OTEL_EXPORTER_OTLP_ENDPOINT",
+          "value": "http://localhost:4317"
+        }
+      ],
+      "secrets": [
+        {
+          "name": "USER_ACCESS_POSTGRES_DATABASE",
+          "valueFrom": "arn:aws:secretsmanager:${AWS_REGION}:${AWS_ACCOUNT_ID}:secret:open-ecommerce/aurora-conn-str"
+        },
+        {
+          "name": "STOCK_POSTGRES_DATABASE",
+          "valueFrom": "arn:aws:secretsmanager:${AWS_REGION}:${AWS_ACCOUNT_ID}:secret:open-ecommerce/aurora-conn-str"
+        },
+        {
+          "name": "HUMAN_RESOURCES_POSTGRES_DATABASE",
+          "valueFrom": "arn:aws:secretsmanager:${AWS_REGION}:${AWS_ACCOUNT_ID}:secret:open-ecommerce/aurora-conn-str"
+        }
+      ],
+      "logConfiguration": {
+        "logDriver": "awslogs",
+        "options": {
+          "awslogs-group": "/aws/ecs/open-ecommerce-core-api",
+          "awslogs-region": "${AWS_REGION}",
+          "awslogs-stream-prefix": "ecs",
+          "awslogs-create-group": "true"
+        }
+      },
+      "healthCheck": {
+        "command": [
+          "CMD-SHELL",
+          "curl -f http://localhost:8080/healthz || exit 1"
+        ],
+        "interval": 15,
+        "timeout": 5,
+        "retries": 3,
+        "startPeriod": 10
+      }
+    },
+    {
+      "name": "aws-otel-collector",
+      "image": "public.ecr.aws/aws-observability/aws-otel-collector:v0.40.0",
+      "essential": false,
+      "command": [
+        "--config=/etc/ecs/ecs-default-config.yaml"
+      ],
+      "portMappings": [
+        {
+          "containerPort": 4317,
+          "hostPort": 4317,
+          "protocol": "tcp"
+        }
+      ],
+      "environment": [
+        {
+          "name": "AWS_REGION",
+          "value": "${AWS_REGION}"
+        }
+      ],
+      "logConfiguration": {
+        "logDriver": "awslogs",
+        "options": {
+          "awslogs-group": "/aws/ecs/open-ecommerce-core-api",
+          "awslogs-region": "${AWS_REGION}",
+          "awslogs-stream-prefix": "adot",
+          "awslogs-create-group": "true"
+        }
+      }
+    }
+  ]
+}

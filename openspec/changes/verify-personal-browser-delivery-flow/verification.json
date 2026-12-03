@@ -1,0 +1,57 @@
+{
+  "date": "2026-11-22",
+  "browser": "Gabriel personal Chrome",
+  "connection": "Configured Browser MCP 2.5.0",
+  "viewport": {
+    "width": 1215,
+    "height": 975
+  },
+  "browserTimeZone": "America/Sao_Paulo",
+  "fixtureTracking": "OE-BR-E1CB8B7E",
+  "source": "Synthetic shipment and MQTT fixes; no physical delivery or device GPS",
+  "loadedBundleSha256": "63ba2d9a515d89d8731358ca107f7cd41203fd5032f89f2317b0fc4b4e3adc4f",
+  "observedChecks": {
+    "courierVisible": true,
+    "dutyOffAndBackOn": true,
+    "missingLicenceShownNeutrally": true,
+    "missingVehicleAndScheduleShownHonestly": true,
+    "liveMqttPoints": 3,
+    "persistedMqttPointsAfterReload": 3,
+    "incorrectPinRejected": true,
+    "correctPinCompletedDelivery": true,
+    "deliveredStatusAfterReload": true,
+    "localEta": "16:49",
+    "localWaypointTimes": "16:21:56",
+    "missingEtaLabel": "Not scheduled"
+  },
+  "browserDeliverResponseCodes": [
+    400,
+    400,
+    200
+  ],
+  "automatedChecks": {
+    "backendPassed": 355,
+    "backendFailed": 0,
+    "backendProjects": 11,
+    "integrationPassed": 67,
+    "flutterPassed": 88,
+    "flutterFailed": 0,
+    "releaseWebBuild": "passed"
+  },
+  "evidenceHashes": {
+    "backendLog": "8e72cebedbed094815c73e9eb6d9919d284f2d519fb612de40b9b10f18c4a4c6",
+    "flutterLog": "e7ebdb6a1bc1e6e728050ac45d2bc85eb86a04bcbeb379c3c7c10f69ba799c2b",
+    "webBuildLog": "9393ce4b4b97e9fd1fc05b06316317814f2e55c607636c99336725c5097c973e"
+  },
+  "screenshots": {
+    "roster.jpg": "1bf6158f327adeecaa1c420dfd5d3fe1a4e1b9f66f02a24fdc9c8c0845673ba8",
+    "incorrect-pin-rejected.jpg": "eb4a3874ec5fa901855668f29b5b5530ef1e00c4853ee9fd3cca44a94b51837a",
+    "delivery-complete.jpg": "08899d5c2e191287556f9f582e08a024bba5e2a1748816356748a1815e1ea490"
+  },
+  "boundaries": [
+    "Operator-authorised browser flow; driver-scoped mobile authentication remains untested.",
+    "Phone GPS remains deferred; synthetic coordinates only.",
+    "No new assignment UI or push-notification acceptance.",
+    "No remote push, production deployment or application database reset."
+  ]
+}

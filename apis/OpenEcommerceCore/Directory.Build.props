@@ -1,0 +1,7 @@
+<Project>
+  <PropertyGroup>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <!-- Suppress transitive NuGet conflict noise (EF.Relational 10.0.4 vs 10.0.14), EF migration kebab-case class names, and legacy DTO/entity uninitialized property boilerplate -->
+    <NoWarn>$(NoWarn);MSB3277;CS8981;CS8618</NoWarn>
+  </PropertyGroup>
+</Project>

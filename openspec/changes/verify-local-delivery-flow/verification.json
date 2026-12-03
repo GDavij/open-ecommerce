@@ -1,0 +1,111 @@
+{
+  "startedAt": "2026-11-22T07:01:42.878Z",
+  "mode": "synthetic-local-gps",
+  "checks": [
+    {
+      "name": "Local Keycloak authentication",
+      "passed": true
+    },
+    {
+      "name": "Shipment API rejects unauthenticated access",
+      "passed": true
+    },
+    {
+      "name": "Create synthetic HR Driver",
+      "passed": true
+    },
+    {
+      "name": "Driver persists and is searchable in HR",
+      "passed": true
+    },
+    {
+      "name": "Dispatch synthetic shipment assigned to Driver",
+      "passed": true
+    },
+    {
+      "name": "SignalR negotiate succeeds",
+      "passed": true
+    },
+    {
+      "name": "SignalR WebSocket authenticated handshake",
+      "passed": true
+    },
+    {
+      "name": "Operator joins shipment tracking group",
+      "passed": true
+    },
+    {
+      "name": "MQTT CONNECT accepted",
+      "passed": true
+    },
+    {
+      "name": "MQTT QoS 1 publish acknowledged",
+      "passed": true
+    },
+    {
+      "name": "MQTT waypoint broadcasts over SignalR",
+      "passed": true
+    },
+    {
+      "name": "MQTT waypoint persists in shipment history",
+      "passed": true
+    },
+    {
+      "name": "Incorrect delivery PIN rejected",
+      "passed": true
+    },
+    {
+      "name": "Incorrect PIN leaves shipment undelivered",
+      "passed": true
+    },
+    {
+      "name": "Correct PIN completes delivery",
+      "passed": true
+    },
+    {
+      "name": "Delivered status broadcasts over SignalR",
+      "passed": true
+    },
+    {
+      "name": "Delivered status survives a fresh API read",
+      "passed": true
+    },
+    {
+      "name": "HR event provisions UserAccess Driver role in PostgreSQL",
+      "passed": true
+    }
+  ],
+  "phoneTest": "deferred-by-user",
+  "browserTest": "personal-browser-not-connected",
+  "driverAppearsInShippingRoster": false,
+  "trackingNumber": "OE-BR-66CA6745",
+  "shipmentId": "71d9dc68-ffdb-4bd1-a243-b02cb688ea5c",
+  "driverId": "0930fc37-32d5-4d0c-a10b-99609b73bbb3",
+  "result": "selected-local-checks-passed-with-recorded-gaps",
+  "finishedAt": "2026-11-22T07:01:47.765Z",
+  "automatedTests": {
+    "backend": {
+      "passed": 342,
+      "failed": 0,
+      "projects": 11,
+      "integrationPassed": 65,
+      "databaseIsolation": "Separate verification databases; schema and migration history copied, no source application data reset; default process environment with Development WebApplicationFactory hosts"
+    },
+    "flutter": {
+      "passed": 84,
+      "failed": 0
+    }
+  },
+  "gaps": [
+    "HR Driver does not automatically appear in the Shipping courier roster.",
+    "No real phone test: explicitly deferred by Gabriel.",
+    "No personal-browser visual pass: Browser MCP inventory exposed only app surfaces.",
+    "The live delivery test used an operator Keycloak token; driver-scoped mobile authentication was not exercised."
+  ],
+  "evidenceHashes": {
+    "backend-tests-default.log": "6e1ecb77d022853835e1ee564b476bd42ea1b181b4990ef77cb63acf8101b8bd",
+    "receipt.json": "ce4d06f2fcf0eb48a90214e2932c543332f4ede3622306574e1d2bdc4e402b26",
+    "verify-delivery.ts": "b3a4d89ff0ea09d99fc8e5f10a9a11dc7ae45a9526b047f4b162abdc38842819"
+  },
+  "flutterLogSha256": "2d173986aafed39fa6e7a4f57063eced17352d8a8bf2fb4c85bafaf5f89714f1"
+}

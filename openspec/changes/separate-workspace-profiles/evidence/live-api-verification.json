@@ -1,0 +1,860 @@
+{
+  "issuerProfiles": 13,
+  "matrix": [
+    {
+      "role": "Administrator",
+      "target": "Administrator",
+      "status": 200
+    },
+    {
+      "role": "Administrator",
+      "target": "Executive",
+      "status": 403
+    },
+    {
+      "role": "Administrator",
+      "target": "FinanceManager",
+      "status": 403
+    },
+    {
+      "role": "Administrator",
+      "target": "LogisticsManager",
+      "status": 403
+    },
+    {
+      "role": "Administrator",
+      "target": "Driver",
+      "status": 403
+    },
+    {
+      "role": "Administrator",
+      "target": "StockManager",
+      "status": 403
+    },
+    {
+      "role": "Administrator",
+      "target": "HRManager",
+      "status": 403
+    },
+    {
+      "role": "Administrator",
+      "target": "CustomerManager",
+      "status": 403
+    },
+    {
+      "role": "Administrator",
+      "target": "FiscalManager",
+      "status": 403
+    },
+    {
+      "role": "Administrator",
+      "target": "Customer",
+      "status": 403
+    },
+    {
+      "role": "Administrator",
+      "target": "BillingManager",
+      "status": 403
+    },
+    {
+      "role": "Administrator",
+      "target": "Developer",
+      "status": 403
+    },
+    {
+      "role": "Administrator",
+      "target": "Auditor",
+      "status": 403
+    },
+    {
+      "role": "Executive",
+      "target": "Administrator",
+      "status": 403
+    },
+    {
+      "role": "Executive",
+      "target": "Executive",
+      "status": 200
+    },
+    {
+      "role": "Executive",
+      "target": "FinanceManager",
+      "status": 403
+    },
+    {
+      "role": "Executive",
+      "target": "LogisticsManager",
+      "status": 403
+    },
+    {
+      "role": "Executive",
+      "target": "Driver",
+      "status": 403
+    },
+    {
+      "role": "Executive",
+      "target": "StockManager",
+      "status": 403
+    },
+    {
+      "role": "Executive",
+      "target": "HRManager",
+      "status": 403
+    },
+    {
+      "role": "Executive",
+      "target": "CustomerManager",
+      "status": 403
+    },
+    {
+      "role": "Executive",
+      "target": "FiscalManager",
+      "status": 403
+    },
+    {
+      "role": "Executive",
+      "target": "Customer",
+      "status": 403
+    },
+    {
+      "role": "Executive",
+      "target": "BillingManager",
+      "status": 403
+    },
+    {
+      "role": "Executive",
+      "target": "Developer",
+      "status": 403
+    },
+    {
+      "role": "Executive",
+      "target": "Auditor",
+      "status": 403
+    },
+    {
+      "role": "FinanceManager",
+      "target": "Administrator",
+      "status": 403
+    },
+    {
+      "role": "FinanceManager",
+      "target": "Executive",
+      "status": 403
+    },
+    {
+      "role": "FinanceManager",
+      "target": "FinanceManager",
+      "status": 200
+    },
+    {
+      "role": "FinanceManager",
+      "target": "LogisticsManager",
+      "status": 403
+    },
+    {
+      "role": "FinanceManager",
+      "target": "Driver",
+      "status": 403
+    },
+    {
+      "role": "FinanceManager",
+      "target": "StockManager",
+      "status": 403
+    },
+    {
+      "role": "FinanceManager",
+      "target": "HRManager",
+      "status": 403
+    },
+    {
+      "role": "FinanceManager",
+      "target": "CustomerManager",
+      "status": 403
+    },
+    {
+      "role": "FinanceManager",
+      "target": "FiscalManager",
+      "status": 403
+    },
+    {
+      "role": "FinanceManager",
+      "target": "Customer",
+      "status": 403
+    },
+    {
+      "role": "FinanceManager",
+      "target": "BillingManager",
+      "status": 403
+    },
+    {
+      "role": "FinanceManager",
+      "target": "Developer",
+      "status": 403
+    },
+    {
+      "role": "FinanceManager",
+      "target": "Auditor",
+      "status": 403
+    },
+    {
+      "role": "LogisticsManager",
+      "target": "Administrator",
+      "status": 403
+    },
+    {
+      "role": "LogisticsManager",
+      "target": "Executive",
+      "status": 403
+    },
+    {
+      "role": "LogisticsManager",
+      "target": "FinanceManager",
+      "status": 403
+    },
+    {
+      "role": "LogisticsManager",
+      "target": "LogisticsManager",
+      "status": 200
+    },
+    {
+      "role": "LogisticsManager",
+      "target": "Driver",
+      "status": 200
+    },
+    {
+      "role": "LogisticsManager",
+      "target": "StockManager",
+      "status": 403
+    },
+    {
+      "role": "LogisticsManager",
+      "target": "HRManager",
+      "status": 403
+    },
+    {
+      "role": "LogisticsManager",
+      "target": "CustomerManager",
+      "status": 403
+    },
+    {
+      "role": "LogisticsManager",
+      "target": "FiscalManager",
+      "status": 403
+    },
+    {
+      "role": "LogisticsManager",
+      "target": "Customer",
+      "status": 403
+    },
+    {
+      "role": "LogisticsManager",
+      "target": "BillingManager",
+      "status": 403
+    },
+    {
+      "role": "LogisticsManager",
+      "target": "Developer",
+      "status": 403
+    },
+    {
+      "role": "LogisticsManager",
+      "target": "Auditor",
+      "status": 403
+    },
+    {
+      "role": "Driver",
+      "target": "Administrator",
+      "status": 403
+    },
+    {
+      "role": "Driver",
+      "target": "Executive",
+      "status": 403
+    },
+    {
+      "role": "Driver",
+      "target": "FinanceManager",
+      "status": 403
+    },
+    {
+      "role": "Driver",
+      "target": "LogisticsManager",
+      "status": 200
+    },
+    {
+      "role": "Driver",
+      "target": "Driver",
+      "status": 200
+    },
+    {
+      "role": "Driver",
+      "target": "StockManager",
+      "status": 403
+    },
+    {
+      "role": "Driver",
+      "target": "HRManager",
+      "status": 403
+    },
+    {
+      "role": "Driver",
+      "target": "CustomerManager",
+      "status": 403
+    },
+    {
+      "role": "Driver",
+      "target": "FiscalManager",
+      "status": 403
+    },
+    {
+      "role": "Driver",
+      "target": "Customer",
+      "status": 403
+    },
+    {
+      "role": "Driver",
+      "target": "BillingManager",
+      "status": 403
+    },
+    {
+      "role": "Driver",
+      "target": "Developer",
+      "status": 403
+    },
+    {
+      "role": "Driver",
+      "target": "Auditor",
+      "status": 403
+    },
+    {
+      "role": "StockManager",
+      "target": "Administrator",
+      "status": 403
+    },
+    {
+      "role": "StockManager",
+      "target": "Executive",
+      "status": 403
+    },
+    {
+      "role": "StockManager",
+      "target": "FinanceManager",
+      "status": 403
+    },
+    {
+      "role": "StockManager",
+      "target": "LogisticsManager",
+      "status": 403
+    },
+    {
+      "role": "StockManager",
+      "target": "Driver",
+      "status": 403
+    },
+    {
+      "role": "StockManager",
+      "target": "StockManager",
+      "status": 200
+    },
+    {
+      "role": "StockManager",
+      "target": "HRManager",
+      "status": 403
+    },
+    {
+      "role": "StockManager",
+      "target": "CustomerManager",
+      "status": 403
+    },
+    {
+      "role": "StockManager",
+      "target": "FiscalManager",
+      "status": 403
+    },
+    {
+      "role": "StockManager",
+      "target": "Customer",
+      "status": 403
+    },
+    {
+      "role": "StockManager",
+      "target": "BillingManager",
+      "status": 403
+    },
+    {
+      "role": "StockManager",
+      "target": "Developer",
+      "status": 403
+    },
+    {
+      "role": "StockManager",
+      "target": "Auditor",
+      "status": 403
+    },
+    {
+      "role": "HRManager",
+      "target": "Administrator",
+      "status": 403
+    },
+    {
+      "role": "HRManager",
+      "target": "Executive",
+      "status": 403
+    },
+    {
+      "role": "HRManager",
+      "target": "FinanceManager",
+      "status": 403
+    },
+    {
+      "role": "HRManager",
+      "target": "LogisticsManager",
+      "status": 403
+    },
+    {
+      "role": "HRManager",
+      "target": "Driver",
+      "status": 403
+    },
+    {
+      "role": "HRManager",
+      "target": "StockManager",
+      "status": 403
+    },
+    {
+      "role": "HRManager",
+      "target": "HRManager",
+      "status": 200
+    },
+    {
+      "role": "HRManager",
+      "target": "CustomerManager",
+      "status": 403
+    },
+    {
+      "role": "HRManager",
+      "target": "FiscalManager",
+      "status": 403
+    },
+    {
+      "role": "HRManager",
+      "target": "Customer",
+      "status": 403
+    },
+    {
+      "role": "HRManager",
+      "target": "BillingManager",
+      "status": 403
+    },
+    {
+      "role": "HRManager",
+      "target": "Developer",
+      "status": 403
+    },
+    {
+      "role": "HRManager",
+      "target": "Auditor",
+      "status": 403
+    },
+    {
+      "role": "CustomerManager",
+      "target": "Administrator",
+      "status": 403
+    },
+    {
+      "role": "CustomerManager",
+      "target": "Executive",
+      "status": 403
+    },
+    {
+      "role": "CustomerManager",
+      "target": "FinanceManager",
+      "status": 403
+    },
+    {
+      "role": "CustomerManager",
+      "target": "LogisticsManager",
+      "status": 403
+    },
+    {
+      "role": "CustomerManager",
+      "target": "Driver",
+      "status": 403
+    },
+    {
+      "role": "CustomerManager",
+      "target": "StockManager",
+      "status": 200
+    },
+    {
+      "role": "CustomerManager",
+      "target": "HRManager",
+      "status": 403
+    },
+    {
+      "role": "CustomerManager",
+      "target": "CustomerManager",
+      "status": 200
+    },
+    {
+      "role": "CustomerManager",
+      "target": "FiscalManager",
+      "status": 403
+    },
+    {
+      "role": "CustomerManager",
+      "target": "Customer",
+      "status": 403
+    },
+    {
+      "role": "CustomerManager",
+      "target": "BillingManager",
+      "status": 403
+    },
+    {
+      "role": "CustomerManager",
+      "target": "Developer",
+      "status": 403
+    },
+    {
+      "role": "CustomerManager",
+      "target": "Auditor",
+      "status": 403
+    },
+    {
+      "role": "FiscalManager",
+      "target": "Administrator",
+      "status": 403
+    },
+    {
+      "role": "FiscalManager",
+      "target": "Executive",
+      "status": 403
+    },
+    {
+      "role": "FiscalManager",
+      "target": "FinanceManager",
+      "status": 403
+    },
+    {
+      "role": "FiscalManager",
+      "target": "LogisticsManager",
+      "status": 403
+    },
+    {
+      "role": "FiscalManager",
+      "target": "Driver",
+      "status": 403
+    },
+    {
+      "role": "FiscalManager",
+      "target": "StockManager",
+      "status": 403
+    },
+    {
+      "role": "FiscalManager",
+      "target": "HRManager",
+      "status": 403
+    },
+    {
+      "role": "FiscalManager",
+      "target": "CustomerManager",
+      "status": 403
+    },
+    {
+      "role": "FiscalManager",
+      "target": "FiscalManager",
+      "status": 200
+    },
+    {
+      "role": "FiscalManager",
+      "target": "Customer",
+      "status": 403
+    },
+    {
+      "role": "FiscalManager",
+      "target": "BillingManager",
+      "status": 403
+    },
+    {
+      "role": "FiscalManager",
+      "target": "Developer",
+      "status": 403
+    },
+    {
+      "role": "FiscalManager",
+      "target": "Auditor",
+      "status": 403
+    },
+    {
+      "role": "Customer",
+      "target": "Administrator",
+      "status": 403
+    },
+    {
+      "role": "Customer",
+      "target": "Executive",
+      "status": 403
+    },
+    {
+      "role": "Customer",
+      "target": "FinanceManager",
+      "status": 403
+    },
+    {
+      "role": "Customer",
+      "target": "LogisticsManager",
+      "status": 403
+    },
+    {
+      "role": "Customer",
+      "target": "Driver",
+      "status": 403
+    },
+    {
+      "role": "Customer",
+      "target": "StockManager",
+      "status": 403
+    },
+    {
+      "role": "Customer",
+      "target": "HRManager",
+      "status": 403
+    },
+    {
+      "role": "Customer",
+      "target": "CustomerManager",
+      "status": 403
+    },
+    {
+      "role": "Customer",
+      "target": "FiscalManager",
+      "status": 403
+    },
+    {
+      "role": "Customer",
+      "target": "Customer",
+      "status": 200
+    },
+    {
+      "role": "Customer",
+      "target": "BillingManager",
+      "status": 403
+    },
+    {
+      "role": "Customer",
+      "target": "Developer",
+      "status": 403
+    },
+    {
+      "role": "Customer",
+      "target": "Auditor",
+      "status": 403
+    },
+    {
+      "role": "BillingManager",
+      "target": "Administrator",
+      "status": 403
+    },
+    {
+      "role": "BillingManager",
+      "target": "Executive",
+      "status": 403
+    },
+    {
+      "role": "BillingManager",
+      "target": "FinanceManager",
+      "status": 403
+    },
+    {
+      "role": "BillingManager",
+      "target": "LogisticsManager",
+      "status": 403
+    },
+    {
+      "role": "BillingManager",
+      "target": "Driver",
+      "status": 403
+    },
+    {
+      "role": "BillingManager",
+      "target": "StockManager",
+      "status": 403
+    },
+    {
+      "role": "BillingManager",
+      "target": "HRManager",
+      "status": 403
+    },
+    {
+      "role": "BillingManager",
+      "target": "CustomerManager",
+      "status": 403
+    },
+    {
+      "role": "BillingManager",
+      "target": "FiscalManager",
+      "status": 403
+    },
+    {
+      "role": "BillingManager",
+      "target": "Customer",
+      "status": 403
+    },
+    {
+      "role": "BillingManager",
+      "target": "BillingManager",
+      "status": 200
+    },
+    {
+      "role": "BillingManager",
+      "target": "Developer",
+      "status": 403
+    },
+    {
+      "role": "BillingManager",
+      "target": "Auditor",
+      "status": 403
+    },
+    {
+      "role": "Developer",
+      "target": "Administrator",
+      "status": 403
+    },
+    {
+      "role": "Developer",
+      "target": "Executive",
+      "status": 403
+    },
+    {
+      "role": "Developer",
+      "target": "FinanceManager",
+      "status": 403
+    },
+    {
+      "role": "Developer",
+      "target": "LogisticsManager",
+      "status": 403
+    },
+    {
+      "role": "Developer",
+      "target": "Driver",
+      "status": 403
+    },
+    {
+      "role": "Developer",
+      "target": "StockManager",
+      "status": 403
+    },
+    {
+      "role": "Developer",
+      "target": "HRManager",
+      "status": 403
+    },
+    {
+      "role": "Developer",
+      "target": "CustomerManager",
+      "status": 403
+    },
+    {
+      "role": "Developer",
+      "target": "FiscalManager",
+      "status": 403
+    },
+    {
+      "role": "Developer",
+      "target": "Customer",
+      "status": 403
+    },
+    {
+      "role": "Developer",
+      "target": "BillingManager",
+      "status": 403
+    },
+    {
+      "role": "Developer",
+      "target": "Developer",
+      "status": 200
+    },
+    {
+      "role": "Developer",
+      "target": "Auditor",
+      "status": 403
+    },
+    {
+      "role": "Auditor",
+      "target": "Administrator",
+      "status": 403
+    },
+    {
+      "role": "Auditor",
+      "target": "Executive",
+      "status": 403
+    },
+    {
+      "role": "Auditor",
+      "target": "FinanceManager",
+      "status": 403
+    },
+    {
+      "role": "Auditor",
+      "target": "LogisticsManager",
+      "status": 403
+    },
+    {
+      "role": "Auditor",
+      "target": "Driver",
+      "status": 403
+    },
+    {
+      "role": "Auditor",
+      "target": "StockManager",
+      "status": 403
+    },
+    {
+      "role": "Auditor",
+      "target": "HRManager",
+      "status": 403
+    },
+    {
+      "role": "Auditor",
+      "target": "CustomerManager",
+      "status": 403
+    },
+    {
+      "role": "Auditor",
+      "target": "FiscalManager",
+      "status": 403
+    },
+    {
+      "role": "Auditor",
+      "target": "Customer",
+      "status": 403
+    },
+    {
+      "role": "Auditor",
+      "target": "BillingManager",
+      "status": 403
+    },
+    {
+      "role": "Auditor",
+      "target": "Developer",
+      "status": 403
+    },
+    {
+      "role": "Auditor",
+      "target": "Auditor",
+      "status": 200
+    }
+  ],
+  "matrixChecks": 169,
+  "driverAssignedParcelCount": 2,
+  "driverPinsRedacted": true,
+  "issuerAssignmentEnforced": true,
+  "testRoleHeadersIgnored": true,
+  "customerEmailImpersonationDenied": true,
+  "anonymousBusinessDenied": true,
+  "suiteTokenEndpointAbsent": true,
+  "nonAdminDatabaseResetDenied": true,
+  "applicationDataReset": false
+}
