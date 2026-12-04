@@ -47,6 +47,7 @@ dependencies:
   oidc_core: ^4.0.0
   oidc: ^5.0.2
   oidc_default_store: ^2.0.0
+  url_launcher: ^6.3.3
 
 dev_dependencies:
   flutter_test:

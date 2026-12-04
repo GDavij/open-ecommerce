@@ -8,6 +8,10 @@ abstract interface class AccountAuth {
   Stream<void> get sessionEnded;
 }
 
+abstract interface class CancellableAccountAuth implements AccountAuth {
+  Future<void> cancelSignIn();
+}
+
 class AccountSessionExpired implements Exception {
   const AccountSessionExpired();
 }

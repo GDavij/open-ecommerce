@@ -1,13 +1,21 @@
+import 'dart:io';
+
 import 'package:oidc/oidc.dart';
 import 'package:oidc_default_store/oidc_default_store.dart';
 
 import 'account_auth.dart';
 import 'auth_configuration.dart';
+import 'linux_oidc_callback.dart';
+import 'linux_oidc_user_manager.dart';
 
-AccountAuth createBrowserAccountAuth() => _MobileAccountAuth();
+AccountAuth createBrowserAccountAuth() =>
+    Platform.isLinux ? _LinuxAccountAuth() : _MobileAccountAuth();
 
 class _MobileAccountAuth implements AccountAuth {
-  static final _redirectUri = Uri.parse('io.openecommerce.front://oauth2redirect');
+  static final _mobileRedirectUri = Uri.parse(
+    'io.openecommerce.front://oauth2redirect',
+  );
+  bool get _isLinux => false;
 
   OidcUserManager? _managerInstance;
   OidcUserManager get _manager => _managerInstance ??= _createManager();
@@ -24,15 +32,19 @@ class _MobileAccountAuth implements AccountAuth {
         'The identity provider must use HTTPS outside loopback.',
       );
     }
-    return OidcUserManager.lazy(
+    final createManager = _isLinux
+        ? LinuxOidcUserManager.new
+        : OidcUserManager.lazy;
+    final redirectUri = _isLinux ? LinuxOidcCallback.uri : _mobileRedirectUri;
+    return createManager(
       discoveryDocumentUri: OidcUtils.getOpenIdConfigWellKnownUri(authority),
       clientCredentials: const OidcClientAuthentication.none(
         clientId: AuthConfiguration.clientId,
       ),
       store: OidcDefaultStore(),
       settings: OidcUserManagerSettings(
-        redirectUri: _redirectUri,
-        postLogoutRedirectUri: _redirectUri,
+        redirectUri: redirectUri,
+        postLogoutRedirectUri: redirectUri,
         scope: const ['openid', 'profile', 'email'],
         refreshBefore: (_) => const Duration(seconds: 15),
         initMode: OidcInitMode.blockingValidate,
@@ -57,9 +69,7 @@ class _MobileAccountAuth implements AccountAuth {
 
   @override
   Future<void> signIn({Map<String, dynamic>? extraParameters}) async {
-    await _manager.loginAuthorizationCodeFlow(
-      extraParameters: extraParameters,
-    );
+    await _manager.loginAuthorizationCodeFlow(extraParameters: extraParameters);
   }
 
   @override
@@ -87,4 +97,37 @@ class _MobileAccountAuth implements AccountAuth {
   @override
   Stream<void> get sessionEnded =>
       _manager.userChanges().where((user) => user == null).map((_) {});
+}
+
+class _LinuxAccountAuth extends _MobileAccountAuth
+    implements CancellableAccountAuth {
+  Future<OidcUser?>? _login;
+
+  @override
+  bool get _isLinux => true;
+
+  @override
+  Future<void> signIn({Map<String, dynamic>? extraParameters}) async {
+    final login = (_manager as LinuxOidcUserManager).login(
+      extraParameters: extraParameters,
+    );
+    _login = login;
+    try {
+      await login;
+    } finally {
+      _login = null;
+    }
+  }
+
+  @override
+  Future<void> cancelSignIn() async {
+    final login = _login;
+    if (login == null) return;
+    (_manager as LinuxOidcUserManager).cancelLogin();
+    try {
+      await login;
+    } catch (_) {
+      // The cancelled operation must settle before a retry can use the store.
+    }
+  }
 }

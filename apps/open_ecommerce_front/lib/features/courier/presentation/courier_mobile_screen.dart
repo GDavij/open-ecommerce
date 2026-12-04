@@ -38,9 +38,7 @@ class _CourierMobileScreenState extends State<CourierMobileScreen> {
   late final CourierLocationPublisher _publisher = widget.publisher ??
       CourierLocationPublisher(
         api: _api.shipments,
-        mobileDriver: !kIsWeb &&
-            (defaultTargetPlatform == TargetPlatform.android ||
-                defaultTargetPlatform == TargetPlatform.iOS),
+        mobileDriver: _mobileDriver,
       );
   late final DevicePositionSource _positions = widget.positions ?? GeolocatorPositionSource();
   ShipmentModel? _activeShipment;
@@ -48,7 +46,10 @@ class _CourierMobileScreenState extends State<CourierMobileScreen> {
   DeliveryManifestModel? _activeManifest;
   int _selectedViewTab = 0; // 0 = Cockpit, 1 = Manifest Route
   bool _isLoading = true;
-  bool get _browserPreview => kIsWeb && widget.positions == null;
+  bool get _mobileDriver => !kIsWeb &&
+      (defaultTargetPlatform == TargetPlatform.android ||
+          defaultTargetPlatform == TargetPlatform.iOS);
+  bool get _serverTracking => !_mobileDriver && widget.positions == null;
   bool _isTelemetryActive = true;
   StreamSubscription<DeviceFix>? _positionSub;
   ShipmentTrackingConnection? _trackingConnection;
@@ -94,12 +95,9 @@ class _CourierMobileScreenState extends State<CourierMobileScreen> {
   void _startDeviceTelemetry() {
     _positionSub?.cancel();
     if (!_isTelemetryActive || _activeShipment == null) return;
-    final driverPhone = !kIsWeb &&
-        (defaultTargetPlatform == TargetPlatform.android ||
-            defaultTargetPlatform == TargetPlatform.iOS);
-    if (!driverPhone) {
+    if (!_mobileDriver) {
       _joinTrackingHub();
-      if (widget.positions == null) return; // Browser receives tracking; native driver devices collect GPS.
+      if (_serverTracking) return;
     }
     _positionSub = _positions.watch().listen((fix) async {
       final shipment = _activeShipment;
@@ -280,8 +278,8 @@ class _CourierMobileScreenState extends State<CourierMobileScreen> {
                         _isTelemetryActive ? Icons.sensors : Icons.sensors_off,
                         color: _isTelemetryActive ? AppColors.success : AppColors.textMuted,
                       ),
-                      tooltip: _browserPreview ? 'Tracking preview' : (_isTelemetryActive ? 'Telemetry Running' : 'Telemetry Paused'),
-                      onPressed: _browserPreview ? null : _toggleTelemetry,
+                      tooltip: _serverTracking ? 'Server tracking' : (_isTelemetryActive ? 'Telemetry Running' : 'Telemetry Paused'),
+                      onPressed: _serverTracking ? null : _toggleTelemetry,
                     ),
                   ],
                 ),
@@ -522,10 +520,10 @@ class _CourierMobileScreenState extends State<CourierMobileScreen> {
                         runSpacing: 4,
                         children: [
                           Text(
-                  _gpsMessage ?? (_browserPreview ? 'BROWSER TRACKING PREVIEW' : 'LIVE DEVICE GPS'),
-                  style: AppTypography.caption.copyWith(fontSize: 10, letterSpacing: 1.0, fontWeight: FontWeight.bold),
-                ),
-                          Text(_browserPreview ? 'Device GPS inactive' : '$_pingsSent pings streamed', style: AppTypography.mono.copyWith(fontSize: 11, color: AppColors.success)),
+                            _gpsMessage ?? (_serverTracking ? 'SERVER TRACKING' : 'LIVE DEVICE GPS'),
+                            style: AppTypography.caption.copyWith(fontSize: 10, letterSpacing: 1.0, fontWeight: FontWeight.bold),
+                          ),
+                          Text(_serverTracking ? 'Device GPS inactive' : '$_pingsSent pings streamed', style: AppTypography.mono.copyWith(fontSize: 11, color: AppColors.success)),
                         ],
                       ),
                       const SizedBox(height: 16),

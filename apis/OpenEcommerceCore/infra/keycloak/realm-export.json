@@ -189,7 +189,8 @@
         "http://localhost:8081/oidc-redirect.html",
         "http://127.0.0.1:8080/oidc-redirect.html",
         "http://127.0.0.1:8081/oidc-redirect.html",
-        "io.openecommerce.front://oauth2redirect"
+        "io.openecommerce.front://oauth2redirect",
+        "http://127.0.0.1:17683/oidc/callback"
       ],
       "webOrigins": [
         "http://localhost:8080",
@@ -199,7 +200,7 @@
       ],
       "attributes": {
         "pkce.code.challenge.method": "S256",
-        "post.logout.redirect.uris": "http://localhost:8080/oidc-redirect.html##http://localhost:8081/oidc-redirect.html##http://127.0.0.1:8080/oidc-redirect.html##http://127.0.0.1:8081/oidc-redirect.html##io.openecommerce.front://oauth2redirect",
+        "post.logout.redirect.uris": "http://localhost:8080/oidc-redirect.html##http://localhost:8081/oidc-redirect.html##http://127.0.0.1:8080/oidc-redirect.html##http://127.0.0.1:8081/oidc-redirect.html##io.openecommerce.front://oauth2redirect##http://127.0.0.1:17683/oidc/callback",
         "access.token.lifespan": "300"
       },
       "protocolMappers": [

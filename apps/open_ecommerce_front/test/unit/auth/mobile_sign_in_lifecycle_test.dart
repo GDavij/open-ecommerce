@@ -35,12 +35,21 @@ class _PendingSignInAuth implements AccountAuth {
   Stream<void> get sessionEnded => const Stream.empty();
 }
 
+class _CancellableSignInAuth extends _PendingSignInAuth
+    implements CancellableAccountAuth {
+  @override
+  Future<void> cancelSignIn() async => signInCompleter.complete();
+}
+
 void main() {
   test(
     'cancelPendingSignIn resets signingIn state with retryable error message',
     () async {
       final auth = _PendingSignInAuth();
-      final controller = AccountSessionController(auth: auth, demoEnabled: true);
+      final controller = AccountSessionController(
+        auth: auth,
+        demoEnabled: true,
+      );
 
       unawaited(controller.signIn());
       await Future<void>.delayed(Duration.zero);
@@ -48,10 +57,15 @@ void main() {
 
       await controller.cancelPendingSignIn();
       expect(controller.status, AccountSessionStatus.signedOut);
-      expect(controller.message, 'Sign-in was not completed. Please try again.');
+      expect(
+        controller.message,
+        'Sign-in was not completed. Please try again.',
+      );
 
       // Demo remains available after cancelled sign-in.
       controller.enterLocalDemo();
+      auth.signInCompleter.complete();
+      await Future<void>.delayed(Duration.zero);
       expect(controller.status, AccountSessionStatus.demo);
     },
   );
@@ -73,7 +87,10 @@ void main() {
     'AccountGate cancels pending sign-in when app resumes without completing OIDC',
     (WidgetTester tester) async {
       final auth = _PendingSignInAuth();
-      final controller = AccountSessionController(auth: auth, demoEnabled: true);
+      final controller = AccountSessionController(
+        auth: auth,
+        demoEnabled: true,
+      );
 
       await tester.pumpWidget(
         MaterialApp(home: AccountGate(controller: controller)),
@@ -89,9 +106,36 @@ void main() {
       await tester.pump(const Duration(milliseconds: 950));
 
       expect(controller.status, AccountSessionStatus.signedOut);
-      expect(find.text('Sign-in was not completed. Please try again.'), findsOneWidget);
+      expect(
+        find.text('Sign-in was not completed. Please try again.'),
+        findsOneWidget,
+      );
       expect(find.text('Sign in'), findsOneWidget);
       expect(find.text('Open local demo'), findsOneWidget);
+    },
+  );
+
+  testWidgets(
+    'Desktop focus does not cancel the login, but Cancel sign-in does',
+    (WidgetTester tester) async {
+      final auth = _CancellableSignInAuth();
+      final controller = AccountSessionController(auth: auth);
+      await tester.pumpWidget(
+        MaterialApp(home: AccountGate(controller: controller)),
+      );
+      await tester.pump();
+      await tester.tap(find.text('Sign in'));
+      await tester.pump();
+
+      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+      await tester.pump(const Duration(milliseconds: 950));
+      expect(controller.status, AccountSessionStatus.signingIn);
+
+      await tester.tap(find.text('Cancel sign-in'));
+      await tester.pump();
+      expect(auth.signInCompleter.isCompleted, isTrue);
+      expect(controller.status, AccountSessionStatus.signedOut);
+      expect(find.text('Sign in'), findsOneWidget);
     },
   );
 }

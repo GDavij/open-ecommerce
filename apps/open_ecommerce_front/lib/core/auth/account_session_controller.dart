@@ -42,6 +42,10 @@ class AccountSessionController extends ChangeNotifier {
       _status == AccountSessionStatus.authenticated ||
       _status == AccountSessionStatus.demo;
   bool get browserSupported => auth.supported;
+  bool get canCancelSignIn => auth is CancellableAccountAuth;
+  bool _cancellingSignIn = false;
+  bool _signingOut = false;
+  bool get signingOut => _signingOut;
   String? message;
   VerifiedAccount? account;
   String? _validatedToken, _validatingToken;
@@ -70,9 +74,9 @@ class AccountSessionController extends ChangeNotifier {
   }
 
   Future<void> signIn({Map<String, dynamic>? extraParameters}) async {
-    if (_status == AccountSessionStatus.signingIn) return;
+    if (_status == AccountSessionStatus.signingIn || _signingOut) return;
     // End the local demo identity before starting a normal account flow.
-    _generation++;
+    final generation = ++_generation;
     _validatedToken = null;
     account = null;
     UserSessionController.instance.clearAccount();
@@ -81,22 +85,30 @@ class AccountSessionController extends ChangeNotifier {
     notifyListeners();
     try {
       await auth.initialize();
+      if (generation != _generation) return;
       _listenForEnd();
       await auth.signIn(extraParameters: extraParameters);
+      if (generation != _generation) return;
       final token = await auth.accessToken();
+      if (generation != _generation) return;
       if (token != null) {
-        await _validateAccount(token, _generation);
+        await _validateAccount(token, generation);
       }
       // Same-page navigation leaves this document; do not manufacture an account.
       else if (!kIsWeb) {
         await _forgetSafely();
-        _clear('Sign-in was not completed. Please try again.');
+        if (generation == _generation) {
+          _clear('Sign-in was not completed. Please try again.');
+        }
       } else {
         _clear();
       }
     } catch (_) {
+      if (generation != _generation) return;
       await _forgetSafely();
-      _clear('Sign-in was not completed. Please try again.');
+      if (generation == _generation) {
+        _clear('Sign-in was not completed. Please try again.');
+      }
     }
   }
 
@@ -106,15 +118,24 @@ class AccountSessionController extends ChangeNotifier {
   Future<void> cancelPendingSignIn([
     String reason = 'Sign-in was not completed. Please try again.',
   ]) async {
-    if (_status != AccountSessionStatus.signingIn) return;
-    _generation++;
-    await _forgetSafely();
-    _clear(reason);
+    if (_status != AccountSessionStatus.signingIn || _cancellingSignIn) return;
+    final generation = ++_generation;
+    _cancellingSignIn = true;
+    try {
+      if (auth case final CancellableAccountAuth cancellable) {
+        await cancellable.cancelSignIn();
+      }
+      await _forgetSafely();
+    } finally {
+      _cancellingSignIn = false;
+      if (generation == _generation) _clear(reason);
+    }
   }
 
   void enterLocalDemo() {
     if (!demoEnabled ||
         isAccountSession ||
+        _signingOut ||
         _status == AccountSessionStatus.signingIn) {
       return;
     }
@@ -144,7 +165,9 @@ class AccountSessionController extends ChangeNotifier {
     } on AccountSessionExpired {
       if (generation == _generation) {
         await _forgetSafely();
-        _clear('Your session ended. Please sign in again.');
+        if (generation == _generation) {
+          _clear('Your session ended. Please sign in again.');
+        }
       }
       rethrow;
     }
@@ -191,24 +214,35 @@ class AccountSessionController extends ChangeNotifier {
   }
 
   Future<void> signOut() async {
+    if (_signingOut) return;
     final wasAccount = isAccountSession;
+    _signingOut = canCancelSignIn && wasAccount;
     _clear();
-    if (wasAccount) {
-      try {
-        await auth.signOut();
-      } catch (_) {
+    try {
+      if (wasAccount) {
+        try {
+          await auth.signOut();
+        } catch (_) {
+          await _forgetSafely();
+          message = 'Signed out here. The identity provider could not confirm sign-out.';
+          notifyListeners();
+        }
+      } else {
         await _forgetSafely();
-        message = 'Signed out here. The identity provider could not confirm sign-out.';
+      }
+    } finally {
+      if (_signingOut) {
+        _signingOut = false;
         notifyListeners();
       }
-    } else {
-      await _forgetSafely();
     }
   }
 
   void _clear([String? notice]) {
     _generation++;
     _validatedToken = null;
+    _validatingToken = null;
+    _validation = null;
     account = null;
     _status = AccountSessionStatus.signedOut;
     message = notice;

@@ -12,6 +12,27 @@ import 'package:open_ecommerce_front/core/auth/verified_account.dart';
 import 'package:open_ecommerce_front/core/network/api_transport.dart';
 import 'package:open_ecommerce_front/domains/administration/data/services/database_api.dart';
 
+class _DesktopAccountAuth extends FakeAccountAuth
+    implements CancellableAccountAuth {
+  final logout = Completer<void>();
+  int signInCalls = 0;
+
+  @override
+  Future<void> signIn({Map<String, dynamic>? extraParameters}) async {
+    signInCalls++;
+    await super.signIn(extraParameters: extraParameters);
+  }
+
+  @override
+  Future<void> signOut() async {
+    await logout.future;
+    await super.signOut();
+  }
+
+  @override
+  Future<void> cancelSignIn() async {}
+}
+
 void main() {
   final users = UserSessionController.instance;
   tearDown(() {
@@ -20,6 +41,34 @@ void main() {
       p.resetToDefaults();
     }
   });
+  test(
+    'Desktop blocks re-entry until provider logout and local cleanup finish',
+    () async {
+      final auth = _DesktopAccountAuth()..token = 'example-access';
+      final session = AccountSessionController(
+        auth: auth,
+        demoEnabled: true,
+        client: MockClient(
+          (_) async => http.Response(jsonEncode(accountBody()), 200),
+        ),
+      );
+      addTearDown(session.dispose);
+      await session.initialize();
+      final logout = session.signOut();
+      expect(session.signingOut, isTrue);
+      expect(session.account, isNull);
+      await session.signIn();
+      session.enterLocalDemo();
+      expect(auth.signInCalls, 0);
+      expect(session.status, AccountSessionStatus.signedOut);
+
+      auth.logout.complete();
+      await logout;
+      expect(session.signingOut, isFalse);
+      await session.signIn();
+      expect(auth.signInCalls, 1);
+    },
+  );
   test('All thirteen issuer roles resolve exactly one workspace; Administrator wins and ambiguous business grants fail closed', () {
     for (final entry in VerifiedAccount.realmRoles.entries) {
       final account = VerifiedAccount.fromJson(accountBody(roles: [entry.key]));

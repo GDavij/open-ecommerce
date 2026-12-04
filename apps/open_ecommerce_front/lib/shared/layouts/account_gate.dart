@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 
 import '../../core/auth/account_session_controller.dart';
+
 import 'package:open_ecommerce_front/domains/administration/application/tenant_controller.dart';
+
 import 'responsive_shell.dart';
 
 class AccountGate extends StatefulWidget {
@@ -24,6 +26,7 @@ class _AccountGateState extends State<AccountGate> with WidgetsBindingObserver {
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
     if (state == AppLifecycleState.resumed &&
+        !_session.canCancelSignIn &&
         _session.status == AccountSessionStatus.signingIn) {
       Future<void>.delayed(const Duration(milliseconds: 900), () {
         if (!mounted) return;
@@ -54,6 +57,7 @@ class _AccountGateState extends State<AccountGate> with WidgetsBindingObserver {
       return ResponsiveShell(key: ValueKey(_session.status));
     }
     final loading =
+        _session.signingOut ||
         _session.status == AccountSessionStatus.initializing ||
         _session.status == AccountSessionStatus.signingIn;
     final unassigned = _session.status == AccountSessionStatus.noWorkspace;
@@ -101,9 +105,15 @@ class _AccountGateState extends State<AccountGate> with WidgetsBindingObserver {
                         ),
                       ),
                     const SizedBox(height: 24),
-                    if (loading)
-                      const Center(child: CircularProgressIndicator())
-                    else if (unassigned)
+                    if (loading) ...[
+                      const Center(child: CircularProgressIndicator()),
+                      if (_session.canCancelSignIn &&
+                          _session.status == AccountSessionStatus.signingIn)
+                        TextButton(
+                          onPressed: () => _session.cancelPendingSignIn(),
+                          child: const Text('Cancel sign-in'),
+                        ),
+                    ] else if (unassigned)
                       FilledButton.icon(
                         onPressed: _session.signOut,
                         icon: const Icon(Icons.logout),
