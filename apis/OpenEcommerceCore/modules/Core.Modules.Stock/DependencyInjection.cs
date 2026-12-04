@@ -182,6 +182,9 @@ public static class DependencyInjection
     public static void IncludeHandlers(WolverineOptions options)
     {
         options.Discovery.IncludeType<Application.Messaging.Handlers.StockIntegrationCommandHandlers>();
+        options.Discovery.IncludeType<Application.Messaging.Handlers.StockCatalogueCommandHandlers>();
+        options.CodeGeneration.AlwaysUseServiceLocationFor<ICreateBrandCommandHandler>();
+        options.CodeGeneration.AlwaysUseServiceLocationFor<ICreateProductCommandHandler>();
     }
 
     public static IMvcBuilder AddStockControllers(this IMvcBuilder mvcBuilder)

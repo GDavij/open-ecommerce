@@ -154,8 +154,10 @@ public class OrderCheckoutSagaTests
         cart.AddItem(firstProductId, "Smartphone Pro", 999m, 1);
         cart.AddItem(secondProductId, "Desk lamp", 80m, 2);
 
-        _context.ShoppingCarts.Returns(new List<ShoppingCart> { cart }.BuildMockDbSet());
-        _context.Orders.Returns(new List<Order>().BuildMockDbSet());
+        var carts = new List<ShoppingCart> { cart }.BuildMockDbSet();
+        var orders = new List<Order>().BuildMockDbSet();
+        _context.ShoppingCarts.Returns(carts);
+        _context.Orders.Returns(orders);
         _bus.InvokeAsync<ReserveStockUnitsIntegrationResponse>(
                 Arg.Is<ReserveStockUnitsIntegrationCommand>(command =>
                     command.ProductId == firstProductId && command.Quantity == 1),

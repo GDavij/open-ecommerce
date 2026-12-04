@@ -41,6 +41,8 @@ internal class ShoppingCartItemMappings : IEntityTypeConfiguration<ShoppingCartI
 
         builder.HasKey(i => i.Id);
 
+        builder.Property(i => i.Id).ValueGeneratedNever();
+
         builder.Property(i => i.ShoppingCartId)
             .IsRequired();
 
