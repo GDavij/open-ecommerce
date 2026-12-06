@@ -64,9 +64,8 @@ jobs:
         if: failure()
         shell: bash
         run: |
-          for f in test-output.txt vulnerabilities.txt; do
-            [ -f "$f" ] && grep -vE "^\s*$" "$f" | tail -15 | while read -r line; do echo "::error title=$f::${line:0:200}"; done
-          done
+          grep -E "(Passed|Failed)!|^\s+Failed |error [A-Z]+[0-9]+|Test Run Failed|No test is available" test-output.txt | head -40 | while read -r line; do echo "::error title=tests::${line:0:220}"; done
+          grep -E "has the following vulnerable" vulnerabilities.txt | head -5 | while read -r line; do echo "::error title=audit::${line:0:200}"; done
           echo "::error title=steps::build=${{ steps.build.outcome }} tests=${{ steps.tests.outcome }} audit=${{ steps.audit.outcome }}"
       - name: Summary
         if: always()
