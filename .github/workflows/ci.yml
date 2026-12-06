@@ -46,7 +46,9 @@ jobs:
           for project in $(find tests -name '*.Tests.csproj' ! -name 'Core.Integration.Tests.csproj' | sort); do
             dotnet test "$project" --no-build -c Release \
               --collect:"XPlat Code Coverage" --results-directory ./TestResults \
-              --logger "trx;LogFileName=$(basename "$project" .csproj).trx" 2>&1 | tee -a test-output.txt || status=1
+              --logger "trx;LogFileName=$(basename "$project" .csproj).trx" 2>&1 | tee -a test-output.txt
+            code=${PIPESTATUS[0]}
+            if [ "$code" -ne 0 ]; then echo "::error title=tests::$(basename "$project") exited with code $code"; status=1; fi
           done
           # Surface failures as annotations so they are visible without opening raw logs.
           grep -E "^\s*(Failed |\[FAIL\]|Error Message|Failed!)" test-output.txt | head -40 | while read -r line; do echo "::error::${line}"; done
