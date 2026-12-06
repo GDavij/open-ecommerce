@@ -39,11 +39,16 @@ jobs:
         # Core.Integration.Tests is excluded on purpose: it needs an isolated checkout environment
         # (OPEN_ECOMMERCE_ISOLATED_CHECKOUT=1) and is not part of the offline gate.
         run: |
+          set -o pipefail
+          status=0
           for project in $(find tests -name '*.Tests.csproj' ! -name 'Core.Integration.Tests.csproj' | sort); do
             dotnet test "$project" --no-build -c Release \
               --collect:"XPlat Code Coverage" --results-directory ./TestResults \
-              --logger "trx;LogFileName=$(basename "$project" .csproj).trx"
+              --logger "trx;LogFileName=$(basename "$project" .csproj).trx" 2>&1 | tee -a test-output.txt || status=1
           done
+          # Surface failures as annotations so they are visible without opening raw logs.
+          grep -E "^\s*(Failed |\[FAIL\]|Error Message|Failed!)" test-output.txt | head -40 | while read -r line; do echo "::error::${line}"; done
+          exit $status
       - name: Vulnerability audit (direct and transitive)
         shell: bash
         run: |
@@ -67,6 +72,7 @@ jobs:
           path: |
             apis/OpenEcommerceCore/TestResults/**
             apis/OpenEcommerceCore/vulnerabilities.txt
+            apis/OpenEcommerceCore/test-output.txt
           if-no-files-found: warn
           retention-days: 14
 
