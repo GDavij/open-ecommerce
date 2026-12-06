@@ -1,6 +1,6 @@
 services:
   payment-double:
-    image: mcr.microsoft.com/dotnet/sdk:10.0
+    image: mcr.microsoft.com/dotnet/sdk:10.0@sha256:cf3f65c82e25016f002204a1940137934f5a368b4fa7084b6b744b08a4832eff
     working_dir: /src
     command: dotnet run --project services/scenario-doubles/PaymentDouble --no-launch-profile -- --urls http://0.0.0.0:5071
     environment:
@@ -11,7 +11,7 @@ services:
     volumes:
       - ../..:/src
   logistics-double:
-    image: mcr.microsoft.com/dotnet/sdk:10.0
+    image: mcr.microsoft.com/dotnet/sdk:10.0@sha256:cf3f65c82e25016f002204a1940137934f5a368b4fa7084b6b744b08a4832eff
     working_dir: /src
     command: dotnet run --project services/scenario-doubles/LogisticsDouble --no-launch-profile -- --urls http://0.0.0.0:5072
     environment:
@@ -22,7 +22,7 @@ services:
     volumes:
       - ../..:/src
   approval-double:
-    image: mcr.microsoft.com/dotnet/sdk:10.0
+    image: mcr.microsoft.com/dotnet/sdk:10.0@sha256:cf3f65c82e25016f002204a1940137934f5a368b4fa7084b6b744b08a4832eff
     working_dir: /src
     command: dotnet run --project services/scenario-doubles/ApprovalDouble --no-launch-profile -- --urls http://0.0.0.0:5073
     environment:

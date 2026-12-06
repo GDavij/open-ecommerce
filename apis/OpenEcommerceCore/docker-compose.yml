@@ -33,7 +33,7 @@ services:
 
   dev-postgres-db:
     container_name: Core-Postgres-0
-    image: docker.io/library/postgres:17-alpine
+    image: docker.io/library/postgres:17-alpine@sha256:f9cf3e1f0066f0eb0c48707d864f0ac5941e9ff454a072077d97a4d278d07d73
     ports:
       - "5432:5432"
     env_file:
@@ -48,7 +48,7 @@ services:
 
   azurite-emulator:
     container_name: Core-Azurite-0
-    image: mcr.microsoft.com/azure-storage/azurite:3.33.0
+    image: mcr.microsoft.com/azure-storage/azurite:3.33.0@sha256:2628ee10a72833cc344b9d194cd8b245543892b307d16cf26a2cf55a15b816af
     ports:
       - "10000:10000"
     volumes:
@@ -61,7 +61,7 @@ services:
 
   rabbit-mq:
     container_name: Core-RabbitMQ-0
-    image: docker.io/library/rabbitmq:4.0-management-alpine
+    image: docker.io/library/rabbitmq:4.0-management-alpine@sha256:f1991b7d1d191a1f98bcf1574917b7fd43758189383049fef398e79f0592a88c
     ports:
       - "5672:5672"
       - "15672:15672"
@@ -79,7 +79,7 @@ services:
 
   keycloak:
     container_name: Core-Keycloak-0
-    image: quay.io/keycloak/keycloak:26.0
+    image: quay.io/keycloak/keycloak:26.0@sha256:09a381c715ab0b111835b70f2905955274843a219c6f27efb348e4d9f4086858
     command: start-dev --import-realm
     environment:
       - KEYCLOAK_ADMIN=admin
@@ -101,7 +101,7 @@ services:
 
   jaeger:
     container_name: Core-Jaeger-0
-    image: docker.io/jaegertracing/all-in-one:1.60
+    image: docker.io/jaegertracing/all-in-one:1.60@sha256:4fd2d70fa347d6a47e79fcb06b1c177e6079f92cba88b083153d56263082135e
     environment:
       - COLLECTOR_OTLP_ENABLED=true
     ports:
@@ -116,7 +116,7 @@ services:
 
   prometheus:
     container_name: Core-Prometheus-0
-    image: docker.io/prom/prometheus:v3.0.0
+    image: docker.io/prom/prometheus:v3.0.0@sha256:3b9b2a15d376334da8c286d995777d3b9315aa666d2311170ada6059a517b74f
     command:
       - --config.file=/etc/prometheus/prometheus.yml
       - --storage.tsdb.path=/prometheus
@@ -133,7 +133,7 @@ services:
 
   aws-emulator:
     container_name: Core-AwsEmulator-0
-    image: docker.io/motoserver/moto:5.1.21
+    image: docker.io/motoserver/moto:5.1.21@sha256:93ad54da7badce7f9c13e5e6439c93564c764663c42872d2c39f718aa484047a
     ports:
       - "4566:5000"
     environment:

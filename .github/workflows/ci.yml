@@ -38,12 +38,12 @@ jobs:
       - name: Offline unit and architecture tests with coverage
         id: tests
         shell: bash
-        # Core.Integration.Tests is excluded on purpose: it needs an isolated checkout environment
-        # (OPEN_ECOMMERCE_ISOLATED_CHECKOUT=1) and is not part of the offline gate.
+        # Core.Integration.Tests needs an isolated checkout environment (OPEN_ECOMMERCE_ISOLATED_CHECKOUT=1)
+        # and Core.Persistence.IntegrationTests runs in the dedicated `integration` job with Testcontainers.
         run: |
           set -o pipefail
           status=0
-          for project in $(find tests -name '*.Tests.csproj' ! -name 'Core.Integration.Tests.csproj' | sort); do
+          for project in $(find tests -name '*.Tests.csproj' ! -name 'Core.Integration.Tests.csproj' ! -name 'Core.Persistence.IntegrationTests.csproj' | sort); do
             dotnet test "$project" --no-build -c Release \
               --collect:"XPlat Code Coverage" --results-directory ./TestResults \
               --logger "trx;LogFileName=$(basename "$project" .csproj).trx" 2>&1 | tee -a test-output.txt
@@ -120,10 +120,37 @@ jobs:
           if-no-files-found: warn
           retention-days: 14
 
+  integration:
+    needs: api
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: apis/OpenEcommerceCore
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v6
+        with:
+          global-json-file: apis/OpenEcommerceCore/global.json
+      - run: dotnet restore OpenEcommerceCore.sln
+      - name: Persistence & Outbox integration tests (Testcontainers PostgreSQL + RabbitMQ)
+        run: >
+          dotnet test tests/Core.Persistence.IntegrationTests/Core.Persistence.IntegrationTests.csproj -c Release
+          --collect:"XPlat Code Coverage"
+          --results-directory ./TestResults/integration
+          --logger "trx;LogFileName=integration-tests.trx"
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: integration-tests-and-coverage
+          path: apis/OpenEcommerceCore/TestResults/integration/**
+          if-no-files-found: warn
+          retention-days: 14
+
   dependency-review:
-    # Needs the repository "Dependency graph" setting; without it the API answers 403, so this job is non-blocking.
     if: github.event_name == 'pull_request'
-    continue-on-error: true
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:

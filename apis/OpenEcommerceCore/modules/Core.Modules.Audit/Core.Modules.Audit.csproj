@@ -36,6 +36,7 @@
     <ItemGroup>
         <InternalsVisibleTo Include="DynamicProxyGenAssembly2" />
         <InternalsVisibleTo Include="$(AssemblyName).Tests" />
+        <InternalsVisibleTo Include="Core.Persistence.IntegrationTests" />
     </ItemGroup>
 
 </Project>
