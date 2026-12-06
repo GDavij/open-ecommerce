@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 using Core.Modules.Shared.Domain.Contracts.Services;
+using Core.Modules.Shared.Messaging.IntegrationEvents.Stock.Events.MeasureUnit;
 using Core.Modules.Stock.Application.Http.Commands.CreateMeasureUnit;
 using Core.Modules.Stock.Domain.Constants;
 using Core.Modules.Stock.Domain.Contracts.Contexts;
@@ -123,7 +124,7 @@ public class CreateMeasureUnitCommandHandlerTests
 
         await _publishEndpoint
             .Received(0)
-            .Publish(Arg.Any<MeasureUnitCreatedIntegrationEvent>);
+            .Publish(Arg.Any<MeasureUnitCreatedIntegrationEvent>());
 
         //Arrange - Found Existent Shortname
         command = new CreateMeasureUnitCommand

@@ -47,12 +47,12 @@ public class CreateCollaboratorSessionCommandHandlerTests
         CancellationToken cancellationToken = default;
         
         // Mock AppSettings Variables
-        string systemSecurityKeyEnvironmentVariableName = "user_access::DERIVATION_SECURITY_KEY";
+        string systemSecurityKeyEnvironmentVariableName = "USER_ACCESS_DERIVATION_SECURITY_KEY";
         
         _appConfigService.GetEnvironmentVariable(systemSecurityKeyEnvironmentVariableName)
             .Returns("unit-tests-system-security-key");
 
-        string systemValidationKeyEnvironmentVariableName = "user_access::JWT_SECURITY_KEY";
+        string systemValidationKeyEnvironmentVariableName = "USER_ACCESS_JWT_SECURITY_KEY";
         
         _appConfigService.GetEnvironmentVariable(systemValidationKeyEnvironmentVariableName)
             .Returns("unit-tests-jwt-security-key");
@@ -72,7 +72,8 @@ public class CreateCollaboratorSessionCommandHandlerTests
             collaboratorEmail,
             derivedCollaboratorPassword,
             collaboratorSecurityKey,
-            ECollaboratorSector.Stock);
+            false,
+            new List<ECollaboratorSector> { ECollaboratorSector.Stock });
 
         CreateCollaboratorSessionCommand request = new CreateCollaboratorSessionCommand(collaboratorEmail, rawCollaboratorPassword);
         
@@ -122,12 +123,12 @@ public class CreateCollaboratorSessionCommandHandlerTests
         CancellationToken cancellationToken = default;
 
         // Mock AppSettings Variables
-        string systemSecurityKeyEnvironmentVariableName = "user_access::DERIVATION_SECURITY_KEY";
+        string systemSecurityKeyEnvironmentVariableName = "USER_ACCESS_DERIVATION_SECURITY_KEY";
 
         _appConfigService.GetEnvironmentVariable(systemSecurityKeyEnvironmentVariableName)
             .Returns("unit-tests-system-security-key");
 
-        string systemValidationKeyEnvironmentVariableName = "user_access::JWT_SECURITY_KEY";
+        string systemValidationKeyEnvironmentVariableName = "USER_ACCESS_JWT_SECURITY_KEY";
 
         _appConfigService.GetEnvironmentVariable(systemValidationKeyEnvironmentVariableName)
             .Returns("unit-tests-jwt-security-key");
@@ -147,7 +148,8 @@ public class CreateCollaboratorSessionCommandHandlerTests
             collaboratorEmail,
             derivedCollaboratorPassword,
             collaboratorSecurityKey,
-            ECollaboratorSector.Stock);
+            false,
+            new List<ECollaboratorSector> { ECollaboratorSector.Stock });
 
         CreateCollaboratorSessionCommand request = new CreateCollaboratorSessionCommand(collaboratorEmail, rawCollaboratorPassword);
 
@@ -189,12 +191,12 @@ public class CreateCollaboratorSessionCommandHandlerTests
         CancellationToken cancellationToken = default;
 
         // Mock AppSettings Variables
-        string systemSecurityKeyEnvironmentVariableName = "user_access::DERIVATION_SECURITY_KEY";
+        string systemSecurityKeyEnvironmentVariableName = "USER_ACCESS_DERIVATION_SECURITY_KEY";
 
         _appConfigService.GetEnvironmentVariable(systemSecurityKeyEnvironmentVariableName)
             .Returns("unit-tests-system-security-key");
 
-        string systemValidationKeyEnvironmentVariableName = "user_access::JWT_SECURITY_KEY";
+        string systemValidationKeyEnvironmentVariableName = "USER_ACCESS_JWT_SECURITY_KEY";
 
         _appConfigService.GetEnvironmentVariable(systemValidationKeyEnvironmentVariableName)
             .Returns("unit-tests-jwt-security-key");
@@ -214,7 +216,8 @@ public class CreateCollaboratorSessionCommandHandlerTests
             collaboratorEmail,
             derivedCollaboratorPassword,
             collaboratorSecurityKey,
-            ECollaboratorSector.Stock);
+            false,
+            new List<ECollaboratorSector> { ECollaboratorSector.Stock });
 
         string collaboratorWrongEmail = "dev@unittests.com.br";
         CreateCollaboratorSessionCommand request = new CreateCollaboratorSessionCommand(collaboratorWrongEmail, rawCollaboratorPassword);
@@ -257,12 +260,12 @@ public class CreateCollaboratorSessionCommandHandlerTests
         CancellationToken cancellationToken = default;
 
         // Mock AppSettings Variables
-        string systemSecurityKeyEnvironmentVariableName = "user_access::DERIVATION_SECURITY_KEY";
+        string systemSecurityKeyEnvironmentVariableName = "USER_ACCESS_DERIVATION_SECURITY_KEY";
 
         _appConfigService.GetEnvironmentVariable(systemSecurityKeyEnvironmentVariableName)
             .Returns("unit-tests-system-security-key");
 
-        string systemValidationKeyEnvironmentVariableName = "user_access::JWT_SECURITY_KEY";
+        string systemValidationKeyEnvironmentVariableName = "USER_ACCESS_JWT_SECURITY_KEY";
 
         _appConfigService.GetEnvironmentVariable(systemValidationKeyEnvironmentVariableName)
             .Returns("unit-tests-jwt-security-key");
@@ -282,7 +285,8 @@ public class CreateCollaboratorSessionCommandHandlerTests
             collaboratorEmail,
             derivedCollaboratorPassword,
             collaboratorSecurityKey,
-            ECollaboratorSector.Stock);
+            false,
+            new List<ECollaboratorSector> { ECollaboratorSector.Stock });
 
         string collaboratorWrongRawPassword = "secure-unit-test-wrong-password";
         CreateCollaboratorSessionCommand request = new CreateCollaboratorSessionCommand(collaboratorEmail, collaboratorWrongRawPassword);
@@ -324,7 +328,8 @@ public class CreateCollaboratorSessionCommandHandlerTests
         string email,
         byte[] password,
         byte[] securityKey,
-        ECollaboratorSector sector)
+        bool isAdmin,
+        List<ECollaboratorSector> sectors)
     {
         var collaborator = Collaborator.Create(
             id,
@@ -332,7 +337,8 @@ public class CreateCollaboratorSessionCommandHandlerTests
             email,
             password,
             securityKey,
-            sector);
+            isAdmin,
+            sectors);
 
         collaborator.Deleted = true;
         return collaborator;

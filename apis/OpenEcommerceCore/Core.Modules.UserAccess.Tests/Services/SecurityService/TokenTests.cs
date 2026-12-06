@@ -39,7 +39,7 @@ public class TokenTests
             expirationDate);
         
         // Mock EnvironmentVariables 
-        string jwtSecurityKeyName = "user_access::JWT_SECURITY_KEY";
+        string jwtSecurityKeyName = "USER_ACCESS_JWT_SECURITY_KEY";
         
         _appConfigService.GetEnvironmentVariable(jwtSecurityKeyName)
             .Returns("jwt-secret-unit-tests-password-key");

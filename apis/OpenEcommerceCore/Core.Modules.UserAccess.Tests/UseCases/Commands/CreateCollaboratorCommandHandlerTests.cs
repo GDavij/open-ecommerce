@@ -4,6 +4,8 @@ using System.Linq;
 using System.Threading.Tasks;
 using Core.Modules.Shared.Domain.BusinessHierarchy;
 using Core.Modules.Shared.Domain.Contracts.Services;
+using Core.Modules.Shared.Messaging.IntegrationEvents.HumanResources.Dtos;
+using Core.Modules.Shared.Messaging.IntegrationEvents.HumanResources.Events.Collaborators;
 using Core.Modules.UserAccess.Application.Messaging.Commands.Collaborators;
 using Core.Modules.UserAccess.Application.Services;
 using Core.Modules.UserAccess.Domain.Contracts.Contexts;
@@ -39,12 +41,12 @@ public class CreateCollaboratorCommandHandlerTests
     internal async Task ShouldCreateCollaboratorIntoDatabase()
     {
         // Arrange
-        string systemSecurityKeyEnvironmentVariableName = "user_access::DERIVATION_SECURITY_KEY";
+        string systemSecurityKeyEnvironmentVariableName = "USER_ACCESS_DERIVATION_SECURITY_KEY";
         
         _appConfigService.GetEnvironmentVariable(systemSecurityKeyEnvironmentVariableName)
             .Returns("unit-tests-system-security-key");
         
-        string secretValidationKeyEnvironmentVariableName = "user_access::JWT_SECURITY_KEY";
+        string secretValidationKeyEnvironmentVariableName = "USER_ACCESS_JWT_SECURITY_KEY";
 
         _appConfigService.GetEnvironmentVariable(secretValidationKeyEnvironmentVariableName)
             .Returns("unit-tests-jwt-security-key");
@@ -55,13 +57,18 @@ public class CreateCollaboratorCommandHandlerTests
         _dbContext.Collaborators
             .Returns(mockedCollaboratorDbSet);
 
-        var request = new CreateCollaboratorCommand(
-            Guid.NewGuid(),
-            ECollaboratorSector.Stock,
-            "unittestcollaborator@email.com",
-            "secret-unit-test-password");
+        var request = CreatedCollaboratorIntegrationEvent.CreateEvent(new CollaboratorCreatedDto
+        {
+            Id = Guid.NewGuid(),
+            FirstName = "Unit",
+            LastName = "Test",
+            Email = "unittestcollaborator@email.com",
+            Password = "secret-unit-test-password",
+            Sectors = new List<ECollaboratorSector> { ECollaboratorSector.Stock },
+            IsAdmin = false
+        });
 
-        var consumerRequest = Substitute.For<ConsumeContext<CreateCollaboratorCommand>>();
+        var consumerRequest = Substitute.For<ConsumeContext<CreatedCollaboratorIntegrationEvent>>();
         consumerRequest.Message
             .Returns(request);
 
@@ -78,11 +85,11 @@ public class CreateCollaboratorCommandHandlerTests
 
         createdCollaborator.CollaboratorModuleId
             .Should()
-            .Be(request.CollaboratorModuleId);
+            .Be(request.CollaboratorCreated.Id);
 
-        createdCollaborator.Sector
+        createdCollaborator.Sectors
             .Should()
-            .Be(request.CollaboratorSector);
+            .BeEquivalentTo(request.CollaboratorCreated.Sectors);
 
     }
 }

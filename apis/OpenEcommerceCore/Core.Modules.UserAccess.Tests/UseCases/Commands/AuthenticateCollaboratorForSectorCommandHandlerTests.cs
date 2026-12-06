@@ -51,12 +51,12 @@ public class AuthenticateCollaboratorForSectorCommandHandlerTests
         // Arrange
         CancellationToken cancellationToken = default;
         
-        string systemSecurityKeyEnvironmentVariableName = "user_access::DERIVATION_SECURITY_KEY";
+        string systemSecurityKeyEnvironmentVariableName = "USER_ACCESS_DERIVATION_SECURITY_KEY";
         
         _appConfigService.GetEnvironmentVariable(systemSecurityKeyEnvironmentVariableName)
             .Returns("unit-tests-system-security-key");
         
-        string secretValidationKeyEnvironmentVariableName = "user_access::JWT_SECURITY_KEY";
+        string secretValidationKeyEnvironmentVariableName = "USER_ACCESS_JWT_SECURITY_KEY";
 
         _appConfigService.GetEnvironmentVariable(secretValidationKeyEnvironmentVariableName)
             .Returns("unit-tests-jwt-security-key");
@@ -77,7 +77,8 @@ public class AuthenticateCollaboratorForSectorCommandHandlerTests
             "collaboratoremail@unittests.com",
             derivedPassword,
             securityKey,
-            collaboratorSector);
+            false,
+            new List<ECollaboratorSector> { collaboratorSector });
 
         IQueryable<Collaborator> mockCollaboratorQueryable = new List<Collaborator>
         {
@@ -101,7 +102,7 @@ public class AuthenticateCollaboratorForSectorCommandHandlerTests
         var validEncodedToken = _securityService.EncodeToken(validToken);
 
         var consumerRequest = Substitute.For<ConsumeContext<AuthenticateCollaboratorForSectorCommand>>();
-        var request = new AuthenticateCollaboratorForSectorCommand(validEncodedToken, databaseCollaborator.Sector);
+        var request = new AuthenticateCollaboratorForSectorCommand(validEncodedToken, databaseCollaborator.Sectors.First());
         
         consumerRequest.Message
             .Returns(request);
@@ -114,7 +115,7 @@ public class AuthenticateCollaboratorForSectorCommandHandlerTests
         await _command.Consume(consumerRequest);
         
         // Assert
-        var expectedIdentity = Identity.Create(databaseCollaborator.CollaboratorModuleId);
+        var expectedIdentity = Identity.Create(databaseCollaborator.CollaboratorModuleId!.Value);
         
         await consumerRequest.ReceivedWithAnyArgs(1)
             .RespondAsync(AuthenticationResult.IsAuthenticatedWithIdentity(expectedIdentity));
@@ -125,7 +126,7 @@ public class AuthenticateCollaboratorForSectorCommandHandlerTests
 
         authenticationResult.Identity!.Id
             .Should()
-            .Be(databaseCollaborator.CollaboratorModuleId);
+            .Be(databaseCollaborator.CollaboratorModuleId!.Value);
     }
     
     [Fact]
@@ -134,12 +135,12 @@ public class AuthenticateCollaboratorForSectorCommandHandlerTests
         // Arrange
         CancellationToken cancellationToken = default;
         
-        string systemSecurityKeyEnvironmentVariableName = "user_access::DERIVATION_SECURITY_KEY";
+        string systemSecurityKeyEnvironmentVariableName = "USER_ACCESS_DERIVATION_SECURITY_KEY";
         
         _appConfigService.GetEnvironmentVariable(systemSecurityKeyEnvironmentVariableName)
             .Returns("unit-tests-system-security-key");
         
-        string secretValidationKeyEnvironmentVariableName = "user_access::JWT_SECURITY_KEY";
+        string secretValidationKeyEnvironmentVariableName = "USER_ACCESS_JWT_SECURITY_KEY";
 
         _appConfigService.GetEnvironmentVariable(secretValidationKeyEnvironmentVariableName)
             .Returns("unit-tests-jwt-security-key");
@@ -160,7 +161,8 @@ public class AuthenticateCollaboratorForSectorCommandHandlerTests
             "collaboratoremail@unittests.com",
             derivedPassword,
             securityKey,
-            collaboratorSector);
+            false,
+            new List<ECollaboratorSector> { collaboratorSector });
 
         IQueryable<Collaborator> mockCollaboratorQueryable = new List<Collaborator>
         {
@@ -190,7 +192,7 @@ public class AuthenticateCollaboratorForSectorCommandHandlerTests
         var validEncodedToken = _securityService.EncodeToken(validToken);
 
         var consumerRequest = Substitute.For<ConsumeContext<AuthenticateCollaboratorForSectorCommand>>();
-        var request = new AuthenticateCollaboratorForSectorCommand(validEncodedToken, databaseCollaborator.Sector);
+        var request = new AuthenticateCollaboratorForSectorCommand(validEncodedToken, databaseCollaborator.Sectors.First());
         
         consumerRequest.Message
             .Returns(request);
@@ -203,7 +205,7 @@ public class AuthenticateCollaboratorForSectorCommandHandlerTests
         await _command.Consume(consumerRequest);
         
         // Assert
-        var expectedIdentity = Identity.Create(databaseCollaborator.CollaboratorModuleId);
+        var expectedIdentity = Identity.Create(databaseCollaborator.CollaboratorModuleId!.Value);
         
         await consumerRequest.ReceivedWithAnyArgs(1)
             .RespondAsync(AuthenticationResult.NotAuthenticated());
@@ -219,12 +221,12 @@ public class AuthenticateCollaboratorForSectorCommandHandlerTests
         // Arrange
         CancellationToken cancellationToken = default;
         
-        string systemSecurityKeyEnvironmentVariableName = "user_access::DERIVATION_SECURITY_KEY";
+        string systemSecurityKeyEnvironmentVariableName = "USER_ACCESS_DERIVATION_SECURITY_KEY";
         
         _appConfigService.GetEnvironmentVariable(systemSecurityKeyEnvironmentVariableName)
             .Returns("unit-tests-system-security-key");
         
-        string secretValidationKeyEnvironmentVariableName = "user_access::JWT_SECURITY_KEY";
+        string secretValidationKeyEnvironmentVariableName = "USER_ACCESS_JWT_SECURITY_KEY";
 
         _appConfigService.GetEnvironmentVariable(secretValidationKeyEnvironmentVariableName)
             .Returns("unit-tests-jwt-security-key");
@@ -246,7 +248,8 @@ public class AuthenticateCollaboratorForSectorCommandHandlerTests
             "collaboratoremail@unittests.com",
             derivedPassword,
             securityKey,
-            collaboratorSector);
+            false,
+            new List<ECollaboratorSector> { collaboratorSector });
 
         IQueryable<Collaborator> mockCollaboratorQueryable = new List<Collaborator>
         {
@@ -265,7 +268,7 @@ public class AuthenticateCollaboratorForSectorCommandHandlerTests
         var invalidEncodedToken = "invalid-jwt";
 
         var consumerRequest = Substitute.For<ConsumeContext<AuthenticateCollaboratorForSectorCommand>>();
-        var request = new AuthenticateCollaboratorForSectorCommand(invalidEncodedToken, databaseCollaborator.Sector);
+        var request = new AuthenticateCollaboratorForSectorCommand(invalidEncodedToken, databaseCollaborator.Sectors.First());
         
         consumerRequest.Message
             .Returns(request);
@@ -278,7 +281,7 @@ public class AuthenticateCollaboratorForSectorCommandHandlerTests
         await _command.Consume(consumerRequest);
         
         // Assert
-        var expectedIdentity = Identity.Create(databaseCollaborator.CollaboratorModuleId);
+        var expectedIdentity = Identity.Create(databaseCollaborator.CollaboratorModuleId!.Value);
         
         await consumerRequest.ReceivedWithAnyArgs(1)
             .RespondAsync(AuthenticationResult.NotAuthenticated());
@@ -294,12 +297,12 @@ public class AuthenticateCollaboratorForSectorCommandHandlerTests
         // Arrange
         CancellationToken cancellationToken = default;
         
-        string systemSecurityKeyEnvironmentVariableName = "user_access::DERIVATION_SECURITY_KEY";
+        string systemSecurityKeyEnvironmentVariableName = "USER_ACCESS_DERIVATION_SECURITY_KEY";
         
         _appConfigService.GetEnvironmentVariable(systemSecurityKeyEnvironmentVariableName)
             .Returns("unit-tests-system-security-key");
         
-        string secretValidationKeyEnvironmentVariableName = "user_access::JWT_SECURITY_KEY";
+        string secretValidationKeyEnvironmentVariableName = "USER_ACCESS_JWT_SECURITY_KEY";
 
         _appConfigService.GetEnvironmentVariable(secretValidationKeyEnvironmentVariableName)
             .Returns("unit-tests-jwt-security-key");
@@ -321,7 +324,8 @@ public class AuthenticateCollaboratorForSectorCommandHandlerTests
             "collaboratoremail@unittests.com",
             derivedPassword,
             securityKey,
-            collaboratorSector);
+            false,
+            new List<ECollaboratorSector> { collaboratorSector });
 
         IQueryable<Collaborator> mockCollaboratorQueryable = new List<Collaborator>
         {
@@ -347,7 +351,7 @@ public class AuthenticateCollaboratorForSectorCommandHandlerTests
         var invalidEncodedToken = _securityService.EncodeToken(token);
 
         var consumerRequest = Substitute.For<ConsumeContext<AuthenticateCollaboratorForSectorCommand>>();
-        var request = new AuthenticateCollaboratorForSectorCommand(invalidEncodedToken, databaseCollaborator.Sector);
+        var request = new AuthenticateCollaboratorForSectorCommand(invalidEncodedToken, databaseCollaborator.Sectors.First());
         
         consumerRequest.Message
             .Returns(request);
@@ -360,7 +364,7 @@ public class AuthenticateCollaboratorForSectorCommandHandlerTests
         await _command.Consume(consumerRequest);
         
         // Assert
-        var expectedIdentity = Identity.Create(databaseCollaborator.CollaboratorModuleId);
+        var expectedIdentity = Identity.Create(databaseCollaborator.CollaboratorModuleId!.Value);
         
         await consumerRequest.ReceivedWithAnyArgs(1)
             .RespondAsync(AuthenticationResult.NotAuthenticated());
