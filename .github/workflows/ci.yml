@@ -149,6 +149,33 @@ jobs:
           if-no-files-found: warn
           retention-days: 14
 
+  docker-build:
+    needs: api
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Build Docker image (no push)
+        run: docker build -t open-ecommerce-api:ci -f apis/OpenEcommerceCore/Dockerfile .
+      - name: Scan Docker image with Trivy (fixable HIGH/CRITICAL)
+        uses: aquasecurity/trivy-action@v0.36.0
+        with:
+          image-ref: open-ecommerce-api:ci
+          format: table
+          output: trivy-report.txt
+          ignore-unfixed: true
+          severity: CRITICAL,HIGH
+          exit-code: "1"
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: docker-image-scan
+          path: trivy-report.txt
+          if-no-files-found: warn
+          retention-days: 14
+
   dependency-review:
     if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest

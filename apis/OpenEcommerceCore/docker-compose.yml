@@ -2,8 +2,8 @@ services:
   dev-api:
     container_name: Core-API-0
     build:
-      context: .
-      dockerfile: Dockerfile
+      context: ../..
+      dockerfile: apis/OpenEcommerceCore/Dockerfile
     ports:
       - "8080:8080"
     env_file:
