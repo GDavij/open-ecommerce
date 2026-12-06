@@ -1,0 +1,140 @@
+using Core.Modules.Audit;
+using Core.Modules.Audit.Domain.Entities;
+using Core.Modules.Audit.Infrastructure.Contexts;
+using Core.Modules.Audit.Infrastructure.Persistence;
+using Core.Modules.Shared.Messaging.IntegrationEvents.Stock.Events.Reservations;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Hosting;
+using Shouldly;
+using Wolverine;
+using Wolverine.EntityFrameworkCore;
+using Wolverine.Postgresql;
+using Wolverine.RabbitMQ;
+using Xunit;
+
+namespace Core.Persistence.IntegrationTests;
+
+[Collection(MessagingInfraCollection.Name)]
+public sealed class AuditPersistenceAndOutboxIntegrationTests(MessagingInfraFixture fixture)
+{
+    [Fact]
+    public async Task AuditContext_ShouldPersistAndQueryAuditLogEntry_WhenBackedByPostgreSql()
+    {
+        var options = new DbContextOptionsBuilder<AuditContext>()
+            .UseNpgsql(fixture.PostgresConnectionString)
+            .Options;
+
+        await using (var setupContext = new AuditContext(options))
+        {
+            await setupContext.Database.EnsureCreatedAsync();
+        }
+
+        var correlationId = Guid.NewGuid();
+        var entry = AuditLogEntry.Record(
+            moduleName: "Stock",
+            action: "StockReserved",
+            actorId: null,
+            actorType: "System",
+            ipAddress: null,
+            detailsJson: """{"source":"integration-test"}""",
+            correlationId: correlationId);
+
+        await using (var writeContext = new AuditContext(options))
+        {
+            await writeContext.AuditLogs.AddAsync(entry);
+            await writeContext.SaveChangesAsync();
+        }
+
+        await using var readContext = new AuditContext(options);
+        var persisted = await readContext.AuditLogs
+            .AsNoTracking()
+            .FirstOrDefaultAsync(x => x.Id == entry.Id);
+
+        persisted.ShouldNotBeNull();
+        persisted.ModuleName.ShouldBe("Stock");
+        persisted.Action.ShouldBe("StockReserved");
+        persisted.CorrelationId.ShouldBe(correlationId);
+    }
+
+    [Fact]
+    public async Task WolverineOutbox_ShouldDeliverIntegrationEventOverRabbitMqAndPersistAuditLog_WhenPublishedWithinEfCoreTransaction()
+    {
+        var queueName = $"audit-integration-{Guid.NewGuid():N}";
+
+        using var host = Host.CreateDefaultBuilder()
+            .ConfigureServices(services =>
+            {
+                services.AddDbContext<AuditContext>(opts =>
+                    opts.UseNpgsql(fixture.PostgresConnectionString));
+                services.AddScoped<IAuditContext>(sp => sp.GetRequiredService<AuditContext>());
+            })
+            .UseWolverine(opts =>
+            {
+                opts.Discovery.DisableConventionalDiscovery()
+                    .IncludeAssembly(typeof(DependencyInjection).Assembly);
+
+                opts.UseEntityFrameworkCoreTransactions();
+                opts.PersistMessagesWithPostgresql(fixture.PostgresConnectionString, "wolverine_messages");
+
+                opts.UseRabbitMq(new Uri(fixture.RabbitMqConnectionString))
+                    .AutoProvision();
+
+                opts.PublishMessage<StockReservedIntegrationEvent>()
+                    .ToRabbitQueue(queueName);
+
+                opts.ListenToRabbitQueue(queueName);
+            })
+            .Build();
+
+        await host.StartAsync();
+
+        try
+        {
+            using (var schemaScope = host.Services.CreateScope())
+            {
+                var db = schemaScope.ServiceProvider.GetRequiredService<AuditContext>();
+                await db.Database.EnsureCreatedAsync();
+            }
+
+            var reservationId = Guid.NewGuid();
+            var evt = new StockReservedIntegrationEvent(
+                ReservationId: reservationId,
+                ProductId: Guid.NewGuid(),
+                Quantity: 3,
+                ExpiresAtUtc: DateTime.UtcNow.AddMinutes(15),
+                TimestampUtc: DateTime.UtcNow);
+
+            using (var publishScope = host.Services.CreateScope())
+            {
+                var outbox = publishScope.ServiceProvider.GetRequiredService<IDbContextOutbox<AuditContext>>();
+                await outbox.PublishAsync(evt);
+                await outbox.SaveChangesAndFlushMessagesAsync();
+            }
+
+            AuditLogEntry? persisted = null;
+            var deadline = DateTime.UtcNow.AddSeconds(20);
+            while (DateTime.UtcNow < deadline && persisted is null)
+            {
+                using var readScope = host.Services.CreateScope();
+                var db = readScope.ServiceProvider.GetRequiredService<AuditContext>();
+                persisted = await db.AuditLogs
+                    .AsNoTracking()
+                    .FirstOrDefaultAsync(x => x.CorrelationId == reservationId);
+
+                if (persisted is null)
+                {
+                    await Task.Delay(250);
+                }
+            }
+
+            persisted.ShouldNotBeNull();
+            persisted.ModuleName.ShouldBe("Stock");
+            persisted.Action.ShouldBe("StockReserved");
+        }
+        finally
+        {
+            await host.StopAsync();
+        }
+    }
+}
