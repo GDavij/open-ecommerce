@@ -1,0 +1,86 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  DOTNET_NOLOGO: true
+  DOTNET_CLI_TELEMETRY_OPTOUT: true
+
+jobs:
+  api:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: apis/OpenEcommerceCore
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      # This branch targets net6.0, which is out of support. The SDK/runtime is installed only so the
+      # existing tests can run; moving to a supported .NET is tracked separately (see the other PR).
+      - uses: actions/setup-dotnet@v6
+        with:
+          global-json-file: apis/OpenEcommerceCore/global.json
+      - run: dotnet restore OpenEcommerceCore.sln
+      - name: Build
+        run: dotnet build OpenEcommerceCore.sln --no-restore -c Release
+      - name: Tests with coverage
+        run: >
+          dotnet test OpenEcommerceCore.sln --no-build -c Release
+          --collect:"XPlat Code Coverage" --results-directory ./TestResults
+          --logger "trx;LogFileName=tests.trx"
+      - name: Vulnerability audit (informational for this legacy branch)
+        # Known advisories exist in the net6.0 dependency set (Npgsql, System.Text.Json, ...). The report is kept as an
+        # artifact and does not fail the build here, because remediation requires a framework upgrade, which is out of scope.
+        continue-on-error: true
+        shell: bash
+        run: |
+          dotnet list OpenEcommerceCore.sln package --vulnerable --include-transitive 2>&1 | tee vulnerabilities.txt
+          if grep -q "has the following vulnerable packages" vulnerabilities.txt; then
+            echo "::warning::Vulnerable NuGet packages found (see vulnerabilities.txt)"
+            exit 1
+          fi
+      - name: Summary
+        if: always()
+        run: |
+          {
+            echo '### API tests (legacy net6.0 branch)'
+            echo 'Coverage is attached as an artifact. The vulnerability audit is informational on this branch only; no performance scenario exists.'
+            echo
+            echo '```'
+            head -60 vulnerabilities.txt 2>/dev/null || true
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: api-tests-and-coverage
+          path: |
+            apis/OpenEcommerceCore/TestResults/**
+            apis/OpenEcommerceCore/vulnerabilities.txt
+          if-no-files-found: warn
+          retention-days: 14
+
+  dependency-review:
+    if: github.event_name == 'pull_request'
+    continue-on-error: true
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/dependency-review-action@v5
+        with:
+          fail-on-severity: high
