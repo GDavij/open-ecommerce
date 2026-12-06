@@ -6828,12 +6828,12 @@
       "description": "Manages annual Brazilian state tax rate tables (ICMS, Interstate, FECP, PIS, COFINS) and automated synchronization jobs."
     },
     {
-      "name": "AuditLogs",
-      "description": "Exposes compliance query access to the immutable security and domain audit log ledger."
-    },
-    {
       "name": "Customers",
       "description": "Manages customer CRM profiles, delivery addresses, customer segmentation, and interaction timeline logs."
+    },
+    {
+      "name": "AuditLogs",
+      "description": "Exposes compliance query access to the immutable security and domain audit log ledger."
     },
     {
       "name": "FinanceAuthorizations",

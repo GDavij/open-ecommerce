@@ -7,6 +7,7 @@ import os
 from pathlib import Path
 import re
 import secrets
+import shutil
 import socket
 import subprocess
 import sys
@@ -241,20 +242,29 @@ def up(runtime, backend):
         "--env-file", str(runtime / "postgres.env"),
         "--volume", f"{run}-postgres-data:/var/lib/postgresql/data",
     ])
+    # RabbitMQ reads this non-secret file as an unprivileged container user.
+    plugins = runtime / "enabled_plugins"
+    plugins.write_bytes((INFRA / "rabbitmq/enabled_plugins").read_bytes())
+    plugins.chmod(0o644)
     container("rabbit", "rabbit", [
         "--env-file", str(runtime / "rabbit.env"),
         "--volume", f"{run}-rabbit-data:/var/lib/rabbitmq",
-        "--volume", f"{INFRA}/rabbitmq/enabled_plugins:/etc/rabbitmq/enabled_plugins:ro",
+        "--volume", f"{plugins}:/etc/rabbitmq/enabled_plugins:ro",
         "--volume", f"{runtime}/rabbitmq.conf:/etc/rabbitmq/conf.d/90-acceptance.conf:ro",
     ])
     container("azurite", "azurite", [
         "--env-file", str(runtime / "azurite.env"),
         "--volume", f"{run}-azurite-data:/data",
     ], ["azurite-blob", "--blobHost", "0.0.0.0", "--location", "/data", "--silent"])
+    # Only public theme assets need to be readable by Keycloak's container user.
+    themes = runtime / "themes"
+    shutil.copytree(INFRA / "keycloak/themes", themes)
+    for path in (themes, *themes.rglob("*")):
+        path.chmod(0o755 if path.is_dir() else 0o644)
     container("keycloak", "keycloak", [
         "--env-file", str(runtime / "keycloak.env"),
         "--volume", f"{runtime}/realm.json:/opt/keycloak/data/import/openecommerce-realm.json:ro",
-        "--volume", f"{INFRA}/keycloak/themes:/opt/keycloak/themes:ro",
+        "--volume", f"{themes}:/opt/keycloak/themes:ro",
     ], ["start-dev", "--import-realm"])
     wait_for("PostgreSQL", lambda: succeeds("exec", f"{run}-postgres", "pg_isready",
                                             "-h", "127.0.0.1", "-U", "oe_lab_admin", "-d", "postgres"))

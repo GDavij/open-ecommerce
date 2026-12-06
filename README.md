@@ -88,3 +88,5 @@ All `Dockerfile` and Compose images are pinned by tag and `@sha256` digest (`api
 - [OpenAPI Specification](docs/openapi/openapi.json)
 - [Showcase Manual](docs/SHOWCASE_MANUAL.md)
 - [Zero-Data Web/Android/GPS Test Plan](docs/zero-data-web-android-gps-test-plan.md)
+- [Local Commerce & Delivery Acceptance Guide](docs/local-commerce-delivery-acceptance.md)
+- [Android Debug Setup](docs/android-debug-setup.md)

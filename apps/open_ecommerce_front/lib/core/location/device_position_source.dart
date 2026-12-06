@@ -9,6 +9,17 @@ class DeviceFix {
     required this.recordedAt,
   });
 
+  factory DeviceFix.fromPosition(Position position) => DeviceFix(
+    latitude: position.latitude,
+    longitude: position.longitude,
+    // Geolocator reports m/s. Shipping telemetry and the cockpit use km/h.
+    speed: position.speed.isFinite && position.speed >= 0
+        ? position.speed * 3.6
+        : null,
+    heading: position.heading >= 0 ? position.heading : null,
+    recordedAt: position.timestamp,
+  );
+
   final double latitude;
   final double longitude;
   final double? speed;
@@ -45,14 +56,6 @@ class GeolocatorPositionSource implements DevicePositionSource {
         accuracy: LocationAccuracy.high,
         distanceFilter: 5,
       ),
-    ).map((position) {
-      return DeviceFix(
-        latitude: position.latitude,
-        longitude: position.longitude,
-        speed: position.speed >= 0 ? position.speed : null,
-        heading: position.heading >= 0 ? position.heading : null,
-        recordedAt: position.timestamp,
-      );
-    });
+    ).map(DeviceFix.fromPosition);
   }
 }
