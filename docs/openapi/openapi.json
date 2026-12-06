@@ -1,0 +1,6935 @@
+{
+  "openapi": "3.0.1",
+  "info": {
+    "title": "Open Ecommerce Core API",
+    "description": "Enterprise E-Commerce, PIM, Staff IAM & Back-Office ERP/CRM Platform API. Fully compatible with Bruno API Client and OpenAPI v3.",
+    "version": "v1"
+  },
+  "paths": {
+    "/api/user-access/v1/Accounts": {
+      "get": {
+        "tags": [
+          "Accounts"
+        ],
+        "summary": "Lists staff and client user accounts for administrative governance.",
+        "parameters": [
+          {
+            "name": "accountType",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "activeOnly",
+            "in": "query",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "searchTerm",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/user-access/v1/Accounts/{id}/role": {
+      "put": {
+        "tags": [
+          "Accounts"
+        ],
+        "summary": "Updates the assigned workspace role and optional sectors for a staff account.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateAccountRoleRequest"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateAccountRoleRequest"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateAccountRoleRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/user-access/v1/Accounts/{id}/status": {
+      "post": {
+        "tags": [
+          "Accounts"
+        ],
+        "summary": "Activates or deactivates a staff or client user account.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SetAccountActiveRequest"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SetAccountActiveRequest"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/SetAccountActiveRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/user-access/v1/Administrators": {
+      "post": {
+        "tags": [
+          "Administrators"
+        ],
+        "summary": "Creates a new root system administrator account.",
+        "requestBody": {
+          "description": "Administrator creation payload.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PartialCreateAdministratorCommand"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PartialCreateAdministratorCommand"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/PartialCreateAdministratorCommand"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "201": {
+            "description": "Administrator account successfully created."
+          },
+          "400": {
+            "description": "Request validation failed."
+          }
+        }
+      },
+      "get": {
+        "tags": [
+          "Administrators"
+        ],
+        "summary": "Lists all system administrator accounts with pagination.",
+        "parameters": [
+          {
+            "name": "Page",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "IsDeleted",
+            "in": "query",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "Email",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Period.Start",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            }
+          },
+          {
+            "name": "Period.End",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Paginated list of system administrators."
+          },
+          "400": {
+            "description": "Request validation failed."
+          }
+        }
+      }
+    },
+    "/api/user-access/v1/Administrators/{id}": {
+      "put": {
+        "tags": [
+          "Administrators"
+        ],
+        "summary": "Updates administrator email or password credentials.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "The administrator unique identifier.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "description": "Updated administrator fields.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PartialUpdateAdministratorCommand"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PartialUpdateAdministratorCommand"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/PartialUpdateAdministratorCommand"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Administrator successfully updated."
+          },
+          "400": {
+            "description": "Request validation failed."
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Administrators"
+        ],
+        "summary": "Deletes a system administrator account.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "The administrator unique identifier.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Administrator deleted successfully."
+          },
+          "400": {
+            "description": "Request validation failed."
+          }
+        }
+      }
+    },
+    "/api/audit/v1/AuditLogs": {
+      "get": {
+        "tags": [
+          "AuditLogs"
+        ],
+        "summary": "Searches immutable audit log entries filtered by module, action, actor, or date range.",
+        "parameters": [
+          {
+            "name": "Page",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "PageSize",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "ModuleName",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Action",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "ActorId",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "FromUtc",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            }
+          },
+          {
+            "name": "ToUtc",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Paginated list of immutable audit log entries."
+          },
+          "400": {
+            "description": "Request validation failed."
+          }
+        }
+      }
+    },
+    "/api/user-access/v1/Auth/permissions": {
+      "get": {
+        "tags": [
+          "Auth"
+        ],
+        "summary": "Discovers and returns all granular permission strings granted to the currently authenticated identity.",
+        "responses": {
+          "200": {
+            "description": "List of granted permission identifiers."
+          },
+          "401": {
+            "description": "Caller is unauthenticated."
+          }
+        }
+      }
+    },
+    "/api/stock/v1/Brands": {
+      "post": {
+        "tags": [
+          "Brands"
+        ],
+        "summary": "Creates a new brand record.",
+        "requestBody": {
+          "description": "Brand creation payload including name and description.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateBrandCommand"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateBrandCommand"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateBrandCommand"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Brand created successfully."
+          },
+          "400": {
+            "description": "Request validation failed."
+          }
+        }
+      },
+      "get": {
+        "tags": [
+          "Brands"
+        ],
+        "summary": "Searches brand records by name with pagination.",
+        "parameters": [
+          {
+            "name": "Page",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "SearchTerm",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Paginated list of matching brands."
+          },
+          "400": {
+            "description": "Request validation failed."
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Brands"
+        ],
+        "summary": "Updates brand name and description.",
+        "requestBody": {
+          "description": "Brand update payload.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateBrandCommand"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateBrandCommand"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateBrandCommand"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Brand updated successfully."
+          },
+          "400": {
+            "description": "Request validation failed."
+          }
+        }
+      }
+    },
+    "/api/stock/v1/Brands/{id}": {
+      "get": {
+        "tags": [
+          "Brands"
+        ],
+        "summary": "Retrieves a single brand record by unique identifier.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "The brand unique identifier.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Brand details retrieved."
+          },
+          "400": {
+            "description": "Request validation failed."
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Brands"
+        ],
+        "summary": "Deletes a brand from the catalog.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "The brand unique identifier.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Brand deleted successfully."
+          },
+          "400": {
+            "description": "Request validation failed."
+          }
+        }
+      }
+    },
+    "/api/ordering/v1/Cart": {
+      "get": {
+        "tags": [
+          "Cart"
+        ],
+        "summary": "Retrieves the current active shopping cart for a customer.",
+        "parameters": [
+          {
+            "name": "customerId",
+            "in": "query",
+            "description": "The unique identifier of the customer.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The current shopping cart state."
+          },
+          "400": {
+            "description": "Request validation failed."
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Cart"
+        ],
+        "summary": "Clears all items from the customer's shopping cart.",
+        "parameters": [
+          {
+            "name": "customerId",
+            "in": "query",
+            "description": "The customer unique identifier.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Empty shopping cart state."
+          },
+          "400": {
+            "description": "Request validation failed."
+          }
+        }
+      }
+    },
+    "/api/ordering/v1/Cart/items": {
+      "post": {
+        "tags": [
+          "Cart"
+        ],
+        "summary": "Adds a product item and desired quantity to the customer's cart.",
+        "requestBody": {
+          "description": "Cart item addition details.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AddCartItemCommand"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AddCartItemCommand"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/AddCartItemCommand"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Updated shopping cart state."
+          },
+          "400": {
+            "description": "Request validation failed."
+          }
+        }
+      }
+    },
+    "/api/ordering/v1/Cart/items/{productId}": {
+      "put": {
+        "tags": [
+          "Cart"
+        ],
+        "summary": "Updates the quantity of a specific product already present in the shopping cart.",
+        "parameters": [
+          {
+            "name": "productId",
+            "in": "path",
+            "description": "The product unique identifier.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "description": "Updated quantity command.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateCartItemQuantityCommand"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateCartItemQuantityCommand"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateCartItemQuantityCommand"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Updated shopping cart state."
+          },
+          "400": {
+            "description": "Request validation failed."
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Cart"
+        ],
+        "summary": "Removes a product item from the customer's shopping cart.",
+        "parameters": [
+          {
+            "name": "productId",
+            "in": "path",
+            "description": "The product unique identifier to remove.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "customerId",
+            "in": "query",
+            "description": "The customer unique identifier.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Updated shopping cart state."
+          },
+          "400": {
+            "description": "Request validation failed."
+          }
+        }
+      }
+    },
+    "/api/user-access/v1/Clients/Session": {
+      "post": {
+        "tags": [
+          "Clients"
+        ],
+        "summary": "Authenticates a retail customer with email and password, issuing a signed JWT Bearer session token.",
+        "requestBody": {
+          "description": "Customer login credentials.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateClientSessionCommand"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateClientSessionCommand"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateClientSessionCommand"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Customer session created successfully."
+          },
+          "400": {
+            "description": "Invalid login credentials or validation failure."
+          }
+        }
+      }
+    },
+    "/api/user-access/v1/Clients/Signup": {
+      "post": {
+        "tags": [
+          "Clients"
+        ],
+        "summary": "Self-service customer sign up and account registration.",
+        "requestBody": {
+          "description": "Customer sign up payload including email, name, and password.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SignUpClientCommand"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SignUpClientCommand"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/SignUpClientCommand"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "201": {
+            "description": "Customer account created successfully."
+          },
+          "400": {
+            "description": "Request validation failed or email already registered."
+          }
+        }
+      }
+    },
+    "/api/human-resources/v1/Collaborators/{id}": {
+      "get": {
+        "tags": [
+          "Collaborators"
+        ],
+        "summary": "Retrieves a staff collaborator profile by unique identifier.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "The collaborator unique identifier.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Collaborator profile details returned."
+          },
+          "400": {
+            "description": "Request validation failed."
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Collaborators"
+        ],
+        "summary": "Deactivates and deletes a staff collaborator record.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "The collaborator unique identifier.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Collaborator deleted successfully."
+          },
+          "400": {
+            "description": "Request validation failed."
+          }
+        }
+      }
+    },
+    "/api/human-resources/v1/Collaborators": {
+      "get": {
+        "tags": [
+          "Collaborators"
+        ],
+        "summary": "Searches staff collaborators filtered by sector, name, or email.",
+        "parameters": [
+          {
+            "name": "Sector",
+            "in": "query",
+            "schema": {
+              "$ref": "#/components/schemas/ECollaboratorSector"
+            }
+          },
+          {
+            "name": "IsDeleted",
+            "in": "query",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "SearchTerm",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "List of matching collaborators."
+          },
+          "400": {
+            "description": "Request validation failed."
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Collaborators"
+        ],
+        "summary": "Creates a new staff collaborator profile and raises an integration event for IAM provisioning.",
+        "requestBody": {
+          "description": "Collaborator profile creation payload.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateCollaboratorCommand"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateCollaboratorCommand"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateCollaboratorCommand"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Collaborator successfully created."
+          },
+          "400": {
+            "description": "Request validation failed."
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Collaborators"
+        ],
+        "summary": "Updates staff collaborator personal information, sectors, or job title.",
+        "requestBody": {
+          "description": "Collaborator update payload.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateCollaboratorCommand"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateCollaboratorCommand"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateCollaboratorCommand"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Collaborator successfully updated."
+          },
+          "400": {
+            "description": "Request validation failed."
+          }
+        }
+      }
+    },
+    "/api/user-access/v1/Collaborators/Session": {
+      "post": {
+        "tags": [
+          "Collaborators"
+        ],
+        "summary": "Authenticates a staff collaborator via email and password, issuing a signed JWT Bearer session token.",
+        "requestBody": {
+          "description": "Collaborator login credentials payload.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateCollaboratorSessionCommand"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateCollaboratorSessionCommand"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateCollaboratorSessionCommand"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Session successfully created and JWT token issued."
+          },
+          "400": {
+            "description": "Request validation failed or invalid login credentials."
+          }
+        }
+      }
+    },
+    "/api/human-resources/v1/Contracts": {
+      "get": {
+        "tags": [
+          "Contracts"
+        ],
+        "summary": "Searches employment contracts with pagination.",
+        "parameters": [
+          {
+            "name": "Sector",
+            "in": "query",
+            "schema": {
+              "$ref": "#/components/schemas/ECollaboratorSector"
+            }
+          },
+          {
+            "name": "FromDate",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            }
+          },
+          {
+            "name": "TillDate",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            }
+          },
+          {
+            "name": "IsBroken",
+            "in": "query",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "IsDeleted",
+            "in": "query",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "IsExpired",
+            "in": "query",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "Page",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "SearchTerm",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Paginated list of employment contracts."
+          },
+          "400": {
+            "description": "Request validation failed."
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Contracts"
+        ],
+        "summary": "Registers a new formal employment contract for a staff collaborator.",
+        "requestBody": {
+          "description": "Contract creation payload.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AddContractsCommand"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AddContractsCommand"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/AddContractsCommand"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Contract successfully registered."
+          },
+          "400": {
+            "description": "Request validation failed."
+          }
+        }
+      }
+    },
+    "/api/human-resources/v1/Contracts/{id}": {
+      "get": {
+        "tags": [
+          "Contracts"
+        ],
+        "summary": "Retrieves a single employment contract by unique identifier.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "The contract unique identifier.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Employment contract details returned."
+          },
+          "400": {
+            "description": "Request validation failed."
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Contracts"
+        ],
+        "summary": "Deletes an employment contract record.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "The contract unique identifier.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Contract deleted successfully."
+          },
+          "400": {
+            "description": "Request validation failed."
+          }
+        }
+      }
+    },
+    "/api/human-resources/v1/Contracts/break/{id}": {
+      "patch": {
+        "tags": [
+          "Contracts"
+        ],
+        "summary": "Breaks and terminates an active employment contract with formal reason.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "The contract unique identifier.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Contract broken successfully."
+          },
+          "400": {
+            "description": "Request validation failed."
+          }
+        }
+      }
+    },
+    "/api/human-resources/v1/Contracts/{id}/work-hours": {
+      "post": {
+        "tags": [
+          "Contracts"
+        ],
+        "summary": "Adds registered work hours to an employee's annual contribution record under a contract.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "The contract unique identifier.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "description": "Work hour schema including date, hours worked, and overtime.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/WorkHourRequestSchema"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/WorkHourRequestSchema"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/WorkHourRequestSchema"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Work hour record added successfully."
+          },
+          "400": {
+            "description": "Request validation failed."
+          }
+        }
+      }
+    },
+    "/api/human-resources/v1/Contracts/work-hours/{id}": {
+      "delete": {
+        "tags": [
+          "Contracts"
+        ],
+        "summary": "Removes a recorded work hour entry from an employee's annual contribution record.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "The work hour entry unique identifier.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Work hour entry successfully removed."
+          },
+          "400": {
+            "description": "Request validation failed."
+          }
+        }
+      }
+    },
+    "/api/system/v1/Session": {
+      "get": {
+        "tags": [
+          "Core.API"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AccountSessionResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized"
+          }
+        }
+      }
+    },
+    "/api/customers/v1/me": {
+      "get": {
+        "tags": [
+          "Customers"
+        ],
+        "summary": "Retrieves the profile details of the authenticated customer.",
+        "parameters": [
+          {
+            "name": "userId",
+            "in": "query",
+            "description": "The unique identifier of the customer user.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Customer profile successfully retrieved."
+          },
+          "400": {
+            "description": "Request validation failed."
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Customers"
+        ],
+        "summary": "Updates the profile attributes and preferred contact details of the authenticated customer.",
+        "requestBody": {
+          "description": "Profile update data.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateCustomerProfileCommand"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateCustomerProfileCommand"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateCustomerProfileCommand"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Customer profile successfully updated."
+          },
+          "400": {
+            "description": "Request validation failed."
+          }
+        }
+      }
+    },
+    "/api/customers/v1/me/addresses": {
+      "get": {
+        "tags": [
+          "Customers"
+        ],
+        "summary": "Lists all delivery and billing addresses associated with the authenticated customer.",
+        "parameters": [
+          {
+            "name": "userId",
+            "in": "query",
+            "description": "The unique identifier of the customer user.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "List of addresses successfully retrieved."
+          },
+          "400": {
+            "description": "Request validation failed."
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Customers"
+        ],
+        "summary": "Adds a new delivery address to the customer's address book.",
+        "requestBody": {
+          "description": "Address details including street, city, postal code, and default flag.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AddCustomerAddressCommand"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AddCustomerAddressCommand"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/AddCustomerAddressCommand"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Address successfully added."
+          },
+          "400": {
+            "description": "Request validation failed."
+          }
+        }
+      }
+    },
+    "/api/customers/v1": {
+      "get": {
+        "tags": [
+          "Customers"
+        ],
+        "summary": "Searches customer accounts filtered by CRM segment, name, or email with pagination.",
+        "parameters": [
+          {
+            "name": "segment",
+            "in": "query",
+            "description": "Optional customer segment filter (Regular, VIP, Corporate, Inactive).",
+            "schema": {
+              "$ref": "#/components/schemas/CustomerSegment"
+            }
+          },
+          {
+            "name": "searchTerm",
+            "in": "query",
+            "description": "Optional search keyword matching customer name or email.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "description": "Page index (default 1).",
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 1
+            }
+          },
+          {
+            "name": "pageSize",
+            "in": "query",
+            "description": "Page size limit (default 10).",
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 10
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Paginated list of customer summaries."
+          },
+          "400": {
+            "description": "Request validation failed."
+          }
+        }
+      }
+    },
+    "/api/customers/v1/{id}": {
+      "get": {
+        "tags": [
+          "Customers"
+        ],
+        "summary": "Retrieves detailed CRM profile information for a customer by unique ID.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "The customer unique identifier.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Customer detailed profile returned."
+          },
+          "400": {
+            "description": "Request validation failed."
+          }
+        }
+      }
+    },
+    "/api/customers/v1/{id}/interactions": {
+      "post": {
+        "tags": [
+          "Customers"
+        ],
+        "summary": "Logs a CRM interaction (support call, email, note, meeting) to the customer timeline.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "The customer unique identifier.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "description": "Interaction details including channel, summary, and agent ID.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LogCustomerInteractionCommand"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LogCustomerInteractionCommand"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/LogCustomerInteractionCommand"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Interaction successfully recorded."
+          },
+          "400": {
+            "description": "Request validation failed."
+          }
+        }
+      }
+    },
+    "/api/shipping/v1/device-subscriptions/vapid-public-key": {
+      "get": {
+        "tags": [
+          "DeviceSubscriptions"
+        ],
+        "summary": "Returns the configured VAPID public key used to create a browser push subscription.",
+        "responses": {
+          "200": {
+            "description": "Public key is configured."
+          },
+          "204": {
+            "description": "Public key is not configured."
+          }
+        }
+      }
+    },
+    "/api/shipping/v1/device-subscriptions": {
+      "post": {
+        "tags": [
+          "DeviceSubscriptions"
+        ],
+        "summary": "Persists a Web Push subscription for status changes of one shipment.",
+        "requestBody": {
+          "description": "Endpoint, p256dh, auth, and tracking number.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RegisterDeviceSubscriptionCommand"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RegisterDeviceSubscriptionCommand"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/RegisterDeviceSubscriptionCommand"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "201": {
+            "description": "Subscription stored."
+          },
+          "400": {
+            "description": "Request validation failed."
+          },
+          "404": {
+            "description": "Tracking number was not found."
+          }
+        }
+      }
+    },
+    "/api/finance/v1/FinanceAuthorizations/{restockOrderId}/approve": {
+      "post": {
+        "tags": [
+          "FinanceAuthorizations"
+        ],
+        "summary": "Approves a pending restock purchase order and commits financial budget authorization.",
+        "parameters": [
+          {
+            "name": "restockOrderId",
+            "in": "path",
+            "description": "The unique identifier of the restock order.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "description": "Approval command containing authorizer ID and optional notes.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ApproveRestockOrderCommand"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ApproveRestockOrderCommand"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/ApproveRestockOrderCommand"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Restock order approved and financial clearance granted."
+          },
+          "400": {
+            "description": "Request validation failed."
+          }
+        }
+      }
+    },
+    "/api/finance/v1/FinanceAuthorizations/{restockOrderId}/deny": {
+      "post": {
+        "tags": [
+          "FinanceAuthorizations"
+        ],
+        "summary": "Denies a pending restock purchase order and releases reserved budget allocations.",
+        "parameters": [
+          {
+            "name": "restockOrderId",
+            "in": "path",
+            "description": "The unique identifier of the restock order.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "description": "Denial command containing authorizer ID and justification reason.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DenyRestockOrderCommand"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DenyRestockOrderCommand"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/DenyRestockOrderCommand"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Restock order denied."
+          },
+          "400": {
+            "description": "Request validation failed."
+          }
+        }
+      }
+    },
+    "/api/finance/v1/FinanceBudgets": {
+      "get": {
+        "tags": [
+          "FinanceBudgets"
+        ],
+        "summary": "Retrieves current budget allocation, committed expenditures, and remaining funds for a sector.",
+        "parameters": [
+          {
+            "name": "sector",
+            "in": "query",
+            "description": "Department sector name (e.g. StockProcurement).",
+            "schema": {
+              "type": "string",
+              "default": "StockProcurement"
+            }
+          },
+          {
+            "name": "year",
+            "in": "query",
+            "description": "Budget year (0 for current year).",
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 0
+            }
+          },
+          {
+            "name": "month",
+            "in": "query",
+            "description": "Budget month (0 for current month).",
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 0
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Budget financial summary returned."
+          },
+          "400": {
+            "description": "Request validation failed."
+          }
+        }
+      }
+    },
+    "/api/finance/v1/FinanceInvoices": {
+      "get": {
+        "tags": [
+          "FinanceInvoices"
+        ],
+        "summary": "Lists vendor invoices filtered optionally by supplier identifier.",
+        "parameters": [
+          {
+            "name": "supplierId",
+            "in": "query",
+            "description": "Optional supplier unique identifier.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "List of vendor invoices."
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "FinanceInvoices"
+        ],
+        "summary": "Registers a new vendor invoice for supplier procurement.",
+        "requestBody": {
+          "description": "Invoice payload including supplier, invoice number, amount, and due date.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RegisterVendorInvoiceCommand"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RegisterVendorInvoiceCommand"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/RegisterVendorInvoiceCommand"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Vendor invoice successfully registered."
+          },
+          "400": {
+            "description": "Request validation failed."
+          }
+        }
+      }
+    },
+    "/api/finance/v1/FinanceInvoices/{id}/pay": {
+      "post": {
+        "tags": [
+          "FinanceInvoices"
+        ],
+        "summary": "Records payment settlement for a vendor invoice.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "The invoice unique identifier.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "description": "Payment details including transaction reference and payment date.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PayVendorInvoiceCommand"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PayVendorInvoiceCommand"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/PayVendorInvoiceCommand"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Invoice payment processed."
+          },
+          "400": {
+            "description": "Request validation failed."
+          }
+        }
+      }
+    },
+    "/api/invoicing/v1/FiscalInvoices": {
+      "get": {
+        "tags": [
+          "FiscalInvoices"
+        ],
+        "summary": "Lists all issued, authorized, or pending Brazilian fiscal electronic invoices (NF-e).",
+        "parameters": [
+          {
+            "name": "status",
+            "in": "query",
+            "description": "Optional status filter (e.g. Authorized, PendingAuthorization, Cancelled).",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "List of fiscal invoices."
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "FiscalInvoices"
+        ],
+        "summary": "Issues a new fiscal invoice (NF-e) applying Brazilian State tax calculation strategies and generating a 44-digit access key.",
+        "requestBody": {
+          "description": "Invoice issuance parameters including origin/destination state, customer tax ID, and line items.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/IssueFiscalInvoiceCommand"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/IssueFiscalInvoiceCommand"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/IssueFiscalInvoiceCommand"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "201": {
+            "description": "Fiscal invoice issued successfully with calculated taxes and generated access key."
+          },
+          "400": {
+            "description": "Request validation failed."
+          }
+        }
+      }
+    },
+    "/api/invoicing/v1/FiscalInvoices/{id}/transmit": {
+      "post": {
+        "tags": [
+          "FiscalInvoices"
+        ],
+        "summary": "Transmits a pending fiscal invoice to the SEFAZ tax authority web service for digital authorization protocol.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "The fiscal invoice unique identifier.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Invoice processed by SEFAZ and authorization protocol recorded."
+          },
+          "400": {
+            "description": "Request validation failed."
+          },
+          "404": {
+            "description": "Fiscal invoice not found."
+          }
+        }
+      }
+    },
+    "/api/invoicing/v1/FiscalInvoices/{id}": {
+      "get": {
+        "tags": [
+          "FiscalInvoices"
+        ],
+        "summary": "Retrieves a fiscal invoice by its unique identifier including items and full tax breakdown.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "The fiscal invoice unique identifier.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Returns the fiscal invoice details."
+          },
+          "404": {
+            "description": "Fiscal invoice not found."
+          }
+        }
+      }
+    },
+    "/api/invoicing/v1/FiscalInvoices/{id}/audit": {
+      "post": {
+        "tags": [
+          "FiscalInvoices"
+        ],
+        "summary": "Audits a fiscal invoice against an uploaded DANFE document or triggers automated AI document reconciliation.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "The fiscal invoice unique identifier.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "description": "Optional document content and provider selection.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AuditFiscalInvoiceRequest"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AuditFiscalInvoiceRequest"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/AuditFiscalInvoiceRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Document audited and reconciled against issued SEFAZ invoice."
+          },
+          "400": {
+            "description": "Request validation failed."
+          },
+          "404": {
+            "description": "Fiscal invoice not found."
+          }
+        }
+      }
+    },
+    "/api/invoicing/v1/FiscalInvoices/{id}/audits": {
+      "get": {
+        "tags": [
+          "FiscalInvoices"
+        ],
+        "summary": "Retrieves historical AI audit logs and reconciliation verdicts for a fiscal invoice.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "The fiscal invoice unique identifier.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "List of AI audit logs."
+          }
+        }
+      }
+    },
+    "/api/invoicing/v1/FiscalInvoices/analyze-document": {
+      "post": {
+        "tags": [
+          "FiscalInvoices"
+        ],
+        "summary": "Analyzes an arbitrary fiscal document using AI Intelligent Document Processing (IDP) and verifies its Modulo 11 access key.",
+        "requestBody": {
+          "description": "Raw document content and target provider.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AnalyzeFiscalDocumentCommand"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AnalyzeFiscalDocumentCommand"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/AnalyzeFiscalDocumentCommand"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Extracted document fields and checksum verification."
+          },
+          "400": {
+            "description": "Request validation failed."
+          }
+        }
+      }
+    },
+    "/api/invoicing/v1/FiscalInvoices/simulate-generation": {
+      "post": {
+        "tags": [
+          "FiscalInvoices"
+        ],
+        "summary": "Simulates Brazilian NF-e invoice issuance with ML-assisted Shipper and Receiver cross-validation.",
+        "requestBody": {
+          "description": "Shipper and receiver declarations with declared cargo items.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SimulateFiscalInvoiceGenerationCommand"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SimulateFiscalInvoiceGenerationCommand"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/SimulateFiscalInvoiceGenerationCommand"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Simulated NF-e with 44-digit access key, tax breakdown, and ML consistency telemetry."
+          },
+          "400": {
+            "description": "Request validation failed."
+          }
+        }
+      }
+    },
+    "/api/invoicing/v1/FiscalInvoices/validate-shipper-receiver": {
+      "post": {
+        "tags": [
+          "FiscalInvoices"
+        ],
+        "summary": "Evaluates cross-validation consistency and tax jurisdiction harmony between Shipper and Receiver declarations using ML heuristics.",
+        "requestBody": {
+          "description": "Shipper and receiver declarations.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ValidateShipperReceiverCommand"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ValidateShipperReceiverCommand"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/ValidateShipperReceiverCommand"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "ML consistency score, recommended CFOP, and discrepancy flags."
+          },
+          "400": {
+            "description": "Request validation failed."
+          }
+        }
+      }
+    },
+    "/api/system/v1/Governance/collaborators": {
+      "get": {
+        "tags": [
+          "Governance"
+        ],
+        "parameters": [
+          {
+            "name": "searchTerm",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "isDeleted",
+            "in": "query",
+            "schema": {
+              "type": "boolean"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/system/v1/Governance/collaborators/{id}": {
+      "put": {
+        "tags": [
+          "Governance"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GovernanceUpdateCollaboratorRequest"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GovernanceUpdateCollaboratorRequest"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/GovernanceUpdateCollaboratorRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/system/v1/Governance/collaborators/{id}/status": {
+      "post": {
+        "tags": [
+          "Governance"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GovernanceStatusRequest"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GovernanceStatusRequest"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/GovernanceStatusRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/system/v1/Governance/hubs": {
+      "get": {
+        "tags": [
+          "Governance"
+        ],
+        "parameters": [
+          {
+            "name": "type",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Governance"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateLogisticsHubRequest"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateLogisticsHubRequest"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateLogisticsHubRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/system/v1/Governance/hubs/{id}": {
+      "put": {
+        "tags": [
+          "Governance"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateLogisticsHubDetailsRequest"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateLogisticsHubDetailsRequest"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateLogisticsHubDetailsRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/system/v1/Governance/hubs/{id}/status": {
+      "post": {
+        "tags": [
+          "Governance"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GovernanceHubStatusRequest"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GovernanceHubStatusRequest"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/GovernanceHubStatusRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/system/v1/Governance/customers": {
+      "get": {
+        "tags": [
+          "Governance"
+        ],
+        "parameters": [
+          {
+            "name": "segment",
+            "in": "query",
+            "schema": {
+              "$ref": "#/components/schemas/CustomerSegment"
+            }
+          },
+          {
+            "name": "searchTerm",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 1
+            }
+          },
+          {
+            "name": "pageSize",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 20
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/system/v1/Governance/customers/{id}": {
+      "get": {
+        "tags": [
+          "Governance"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/system/v1/Governance/customers/{id}/status": {
+      "post": {
+        "tags": [
+          "Governance"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GovernanceStatusRequest"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GovernanceStatusRequest"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/GovernanceStatusRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/shipping/v1/Hubs": {
+      "get": {
+        "tags": [
+          "Hubs"
+        ],
+        "summary": "Lists all logistics hubs across the enterprise network with operational capacity and status filters.",
+        "parameters": [
+          {
+            "name": "type",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Hubs"
+        ],
+        "summary": "Registers a new distribution center, cross-docking terminal, or air cargo station into the logistics grid.",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateLogisticsHubRequest"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateLogisticsHubRequest"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateLogisticsHubRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/shipping/v1/Hubs/{id}": {
+      "get": {
+        "tags": [
+          "Hubs"
+        ],
+        "summary": "Retrieves full operational dossier, dock door status, and inventory metrics for a specific logistics hub.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Hubs"
+        ],
+        "summary": "Updates operational capacity, active dock doors, and inventory throughput for a logistics hub.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateLogisticsHubMetricsRequest"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateLogisticsHubMetricsRequest"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateLogisticsHubMetricsRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/shipping/v1/Hubs/{id}/dispatch-drone": {
+      "post": {
+        "tags": [
+          "Hubs"
+        ],
+        "summary": "Dispatches an autonomous aerial drone corridor delivery flight from this hub.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/stock/v1/Inventory/Reservations": {
+      "post": {
+        "tags": [
+          "Inventory"
+        ],
+        "summary": "Reserves stock units for an active checkout order session.",
+        "requestBody": {
+          "description": "Stock reservation payload including product ID, quantity, and reference order ID.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReserveStockUnitsCommand"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReserveStockUnitsCommand"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReserveStockUnitsCommand"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Stock successfully reserved."
+          },
+          "400": {
+            "description": "Request validation failed or insufficient inventory available."
+          }
+        }
+      }
+    },
+    "/api/stock/v1/Inventory/Reservations/Release": {
+      "post": {
+        "tags": [
+          "Inventory"
+        ],
+        "summary": "Releases an existing stock reservation back to available inventory.",
+        "requestBody": {
+          "description": "Reservation release payload.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReleaseStockReservationCommand"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReleaseStockReservationCommand"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReleaseStockReservationCommand"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Reservation successfully released."
+          },
+          "400": {
+            "description": "Request validation failed."
+          }
+        }
+      }
+    },
+    "/api/stock/v1/Inventory/Decrement": {
+      "post": {
+        "tags": [
+          "Inventory"
+        ],
+        "summary": "Decrements inventory units permanently following order fulfillment or physical dispatch.",
+        "requestBody": {
+          "description": "Stock decrement payload.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DecrementStockUnitsCommand"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DecrementStockUnitsCommand"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/DecrementStockUnitsCommand"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Inventory successfully decremented."
+          },
+          "400": {
+            "description": "Request validation failed."
+          }
+        }
+      }
+    },
+    "/api/human-resources/v1/JobApplication": {
+      "post": {
+        "tags": [
+          "JobApplication"
+        ],
+        "summary": "Submits a candidate job application along with resume/curriculum vitae document.",
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "FirstName": {
+                    "type": "string"
+                  },
+                  "LastName": {
+                    "type": "string"
+                  },
+                  "Email": {
+                    "type": "string"
+                  },
+                  "Phone": {
+                    "type": "string"
+                  },
+                  "Age": {
+                    "type": "integer",
+                    "format": "int32"
+                  },
+                  "Sector": {
+                    "$ref": "#/components/schemas/ECollaboratorSector"
+                  },
+                  "Resume": {
+                    "type": "string",
+                    "format": "binary"
+                  },
+                  "SocialLinks": {
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/components/schemas/SocialLinkRequestSchema"
+                    }
+                  }
+                }
+              },
+              "encoding": {
+                "FirstName": {
+                  "style": "form"
+                },
+                "LastName": {
+                  "style": "form"
+                },
+                "Email": {
+                  "style": "form"
+                },
+                "Phone": {
+                  "style": "form"
+                },
+                "Age": {
+                  "style": "form"
+                },
+                "Sector": {
+                  "style": "form"
+                },
+                "Resume": {
+                  "style": "form"
+                },
+                "SocialLinks": {
+                  "style": "form"
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Job application submitted successfully."
+          },
+          "400": {
+            "description": "Request validation failed."
+          }
+        }
+      },
+      "get": {
+        "tags": [
+          "JobApplication"
+        ],
+        "summary": "Searches candidate job applications filtered by status, sector, or candidate name.",
+        "parameters": [
+          {
+            "name": "ProcessStep",
+            "in": "query",
+            "schema": {
+              "$ref": "#/components/schemas/ApplicationProcess"
+            }
+          },
+          {
+            "name": "Sector",
+            "in": "query",
+            "schema": {
+              "$ref": "#/components/schemas/ECollaboratorSector"
+            }
+          },
+          {
+            "name": "SearchTerm",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "List of candidate job applications."
+          },
+          "400": {
+            "description": "Request validation failed."
+          }
+        }
+      }
+    },
+    "/api/human-resources/v1/JobApplication/{id}": {
+      "get": {
+        "tags": [
+          "JobApplication"
+        ],
+        "summary": "Retrieves a candidate job application by unique identifier.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "The job application unique identifier.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Job application details returned."
+          },
+          "400": {
+            "description": "Request validation failed."
+          }
+        }
+      },
+      "patch": {
+        "tags": [
+          "JobApplication"
+        ],
+        "summary": "Updates the hiring status (e.g. InReview, Accepted, Rejected) of a candidate job application.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "The job application unique identifier.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "description": "Updated application status.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HttpApiUpdateJobApplicationStatusRequestSchema"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HttpApiUpdateJobApplicationStatusRequestSchema"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/HttpApiUpdateJobApplicationStatusRequestSchema"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Job application status updated successfully."
+          },
+          "400": {
+            "description": "Request validation failed."
+          }
+        }
+      }
+    },
+    "/api/shipping/v1/Manifests": {
+      "post": {
+        "tags": [
+          "Manifests"
+        ],
+        "summary": "Creates a new delivery manifest grouping multiple parcels for a courier delivery run.",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateDeliveryManifestCommand"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateDeliveryManifestCommand"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateDeliveryManifestCommand"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      },
+      "get": {
+        "tags": [
+          "Manifests"
+        ],
+        "summary": "Lists all delivery manifests, with optional filters for courier or status.",
+        "parameters": [
+          {
+            "name": "courierId",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/shipping/v1/Manifests/{id}/dispatch": {
+      "post": {
+        "tags": [
+          "Manifests"
+        ],
+        "summary": "Dispatches a delivery manifest, transitioning all contained shipments to out-for-delivery.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/shipping/v1/Manifests/{id}/stops/{shipmentId}/complete": {
+      "post": {
+        "tags": [
+          "Manifests"
+        ],
+        "summary": "Marks a specific delivery stop inside the manifest as completed.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "shipmentId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/shipping/v1/Manifests/{id}": {
+      "get": {
+        "tags": [
+          "Manifests"
+        ],
+        "summary": "Retrieves full details, stops, and status of a delivery manifest.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/stock/v1/MeasureUnit": {
+      "post": {
+        "tags": [
+          "MeasureUnit"
+        ],
+        "summary": "Creates a new measurement unit (e.g. kg, cm, liters).",
+        "requestBody": {
+          "description": "Unit creation payload including name and symbol.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateMeasureUnitCommand"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateMeasureUnitCommand"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateMeasureUnitCommand"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Measure unit created successfully."
+          },
+          "400": {
+            "description": "Request validation failed."
+          }
+        }
+      },
+      "get": {
+        "tags": [
+          "MeasureUnit"
+        ],
+        "summary": "Lists all measurement units with pagination.",
+        "parameters": [
+          {
+            "name": "Page",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Paginated list of measure units."
+          },
+          "400": {
+            "description": "Request validation failed."
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "MeasureUnit"
+        ],
+        "summary": "Updates measurement unit name and symbol.",
+        "requestBody": {
+          "description": "Measure unit update payload.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateMeasureUnitCommand"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateMeasureUnitCommand"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateMeasureUnitCommand"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Measure unit updated successfully."
+          },
+          "400": {
+            "description": "Request validation failed."
+          }
+        }
+      }
+    },
+    "/api/stock/v1/MeasureUnit/{id}": {
+      "get": {
+        "tags": [
+          "MeasureUnit"
+        ],
+        "summary": "Retrieves a single measurement unit by unique identifier.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "The measure unit unique identifier.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Measure unit details retrieved."
+          },
+          "400": {
+            "description": "Request validation failed."
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "MeasureUnit"
+        ],
+        "summary": "Deletes a measurement unit from the system.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "The measure unit unique identifier.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Measure unit deleted successfully."
+          },
+          "400": {
+            "description": "Request validation failed."
+          }
+        }
+      }
+    },
+    "/api/ordering/v1/Orders/checkout": {
+      "post": {
+        "tags": [
+          "Orders"
+        ],
+        "summary": "Executes the checkout saga: verifies stock, reserves inventory, clears cart, and creates the order.",
+        "requestBody": {
+          "description": "Checkout payload containing customer ID, delivery address ID, and payment method.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CheckoutOrderCommand"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CheckoutOrderCommand"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/CheckoutOrderCommand"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Order successfully placed."
+          },
+          "400": {
+            "description": "Checkout failed or insufficient stock available."
+          }
+        }
+      }
+    },
+    "/api/ordering/v1/Orders": {
+      "get": {
+        "tags": [
+          "Orders"
+        ],
+        "summary": "Lists historical customer orders, optionally filtered by customer ID. When customerId is omitted, returns all enterprise orders.",
+        "parameters": [
+          {
+            "name": "customerId",
+            "in": "query",
+            "description": "Optional unique identifier of the customer.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "List of orders."
+          },
+          "400": {
+            "description": "Request validation failed."
+          }
+        }
+      }
+    },
+    "/api/ordering/v1/Orders/{id}": {
+      "get": {
+        "tags": [
+          "Orders"
+        ],
+        "summary": "Retrieves a specific order by its unique identifier.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "The order unique identifier.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Order details returned."
+          },
+          "400": {
+            "description": "Request validation failed."
+          }
+        }
+      }
+    },
+    "/api/ordering/v1/Orders/{id}/cancel": {
+      "post": {
+        "tags": [
+          "Orders"
+        ],
+        "summary": "Cancels an existing order and releases reserved stock back to available inventory.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "The order unique identifier.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "description": "Cancellation details including optional reason.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CancelOrderCommand"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CancelOrderCommand"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/CancelOrderCommand"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Order cancelled successfully."
+          },
+          "400": {
+            "description": "Request validation failed."
+          }
+        }
+      }
+    },
+    "/api/stock/v1/Products": {
+      "post": {
+        "tags": [
+          "Products"
+        ],
+        "summary": "Creates a new catalog product with brand associations, tags, and nested specification details.",
+        "requestBody": {
+          "description": "Product creation payload.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateProductCommand"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateProductCommand"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateProductCommand"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Product successfully created."
+          },
+          "400": {
+            "description": "Request validation failed."
+          }
+        }
+      },
+      "get": {
+        "tags": [
+          "Products"
+        ],
+        "summary": "Searches products with filtering by category, brand, and pricing with pagination.",
+        "parameters": [
+          {
+            "name": "Page",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "SearchTerm",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "BrandsIds",
+            "in": "query",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "format": "uuid"
+              }
+            }
+          },
+          {
+            "name": "TagsIds",
+            "in": "query",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "format": "uuid"
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Paginated list of matching products."
+          },
+          "400": {
+            "description": "Request validation failed."
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Products"
+        ],
+        "summary": "Updates product attributes, pricing, stock count, and specification details.",
+        "requestBody": {
+          "description": "Product update payload.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateProductCommand"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateProductCommand"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateProductCommand"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Product successfully updated."
+          },
+          "400": {
+            "description": "Request validation failed."
+          }
+        }
+      }
+    },
+    "/api/stock/v1/Products/{id}": {
+      "get": {
+        "tags": [
+          "Products"
+        ],
+        "summary": "Retrieves a single catalog product by its unique identifier.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "The product unique identifier.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Product details retrieved."
+          },
+          "400": {
+            "description": "Request validation failed."
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Products"
+        ],
+        "summary": "Deletes a product and its associated details from the catalog.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "The product unique identifier.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Product deleted successfully."
+          },
+          "400": {
+            "description": "Request validation failed."
+          }
+        }
+      }
+    },
+    "/api/stock/v1/Products/images": {
+      "post": {
+        "tags": [
+          "Products"
+        ],
+        "summary": "Uploads and attaches a product image to Azure Blob Storage and product record.",
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "ProductId": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "Description": {
+                    "type": "string"
+                  },
+                  "ImageFile": {
+                    "type": "string",
+                    "format": "binary"
+                  }
+                }
+              },
+              "encoding": {
+                "ProductId": {
+                  "style": "form"
+                },
+                "Description": {
+                  "style": "form"
+                },
+                "ImageFile": {
+                  "style": "form"
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Product image successfully uploaded."
+          },
+          "400": {
+            "description": "Request validation failed."
+          }
+        }
+      }
+    },
+    "/api/stock/v1/Products/images/{id}": {
+      "delete": {
+        "tags": [
+          "Products"
+        ],
+        "summary": "Removes a product image from Azure Blob Storage and deletes its database record.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "The image unique identifier.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Product image successfully removed."
+          },
+          "400": {
+            "description": "Request validation failed."
+          }
+        }
+      }
+    },
+    "/api/stock/v1/RestockOrders": {
+      "post": {
+        "tags": [
+          "RestockOrders"
+        ],
+        "summary": "Creates a new procurement restock order for a supplier with itemized quantities and estimated pricing.",
+        "requestBody": {
+          "description": "Restock order creation payload.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateRestockOrderCommand"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateRestockOrderCommand"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateRestockOrderCommand"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "201": {
+            "description": "Restock order created successfully."
+          },
+          "400": {
+            "description": "Request validation failed."
+          }
+        }
+      },
+      "get": {
+        "tags": [
+          "RestockOrders"
+        ],
+        "summary": "Searches procurement restock orders filtered by supplier, status, or date with pagination.",
+        "parameters": [
+          {
+            "name": "Page",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "PageSize",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "SupplierId",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "Status",
+            "in": "query",
+            "schema": {
+              "$ref": "#/components/schemas/RestockOrderStatus"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Paginated list of restock order summaries."
+          },
+          "400": {
+            "description": "Request validation failed."
+          }
+        }
+      }
+    },
+    "/api/stock/v1/RestockOrders/{id}": {
+      "get": {
+        "tags": [
+          "RestockOrders"
+        ],
+        "summary": "Retrieves full details, line items, and audit messages for a restock order.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "The restock order unique identifier.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Restock order details returned."
+          },
+          "404": {
+            "description": "Restock order not found."
+          },
+          "400": {
+            "description": "Request validation failed."
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "RestockOrders"
+        ],
+        "summary": "Cancels a pending restock order.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "The restock order unique identifier.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Restock order cancelled successfully."
+          },
+          "400": {
+            "description": "Request validation failed."
+          }
+        }
+      }
+    },
+    "/api/stock/v1/RestockOrders/{id}/demand-message": {
+      "post": {
+        "tags": [
+          "RestockOrders"
+        ],
+        "summary": "Dispatches a demand notification or inquiry message associated with a restock order.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "The restock order unique identifier.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "description": "Message content, sender collaborator, and sector.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SendDemandMessageBody"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SendDemandMessageBody"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/SendDemandMessageBody"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Demand message recorded and dispatched."
+          },
+          "400": {
+            "description": "Request validation failed."
+          }
+        }
+      }
+    },
+    "/api/stock/v1/RestockOrders/{id}/receive": {
+      "post": {
+        "tags": [
+          "RestockOrders"
+        ],
+        "summary": "Confirms physical delivery receipt of restock shipment and updates inventory quantities.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "The restock order unique identifier.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Shipment receipt confirmed and stock incremented."
+          },
+          "400": {
+            "description": "Request validation failed."
+          }
+        }
+      }
+    },
+    "/api/shipping/v1/Shipments": {
+      "get": {
+        "tags": [
+          "Shipments"
+        ],
+        "summary": "Lists all shipments with optional status and search filters.",
+        "parameters": [
+          {
+            "name": "status",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "search",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Shipments"
+        ],
+        "summary": "Dispatches an order shipment, generates a unique tracking number, and assigns courier details.",
+        "requestBody": {
+          "description": "Dispatch parameters including order ID, carrier, and delivery address.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DispatchShipmentCommand"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DispatchShipmentCommand"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/DispatchShipmentCommand"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "201": {
+            "description": "Shipment created and dispatched successfully."
+          },
+          "400": {
+            "description": "Request validation failed."
+          }
+        }
+      }
+    },
+    "/api/shipping/v1/Shipments/{id}/waypoints": {
+      "post": {
+        "tags": [
+          "Shipments"
+        ],
+        "summary": "Ingests live GPS telemetry coordinates from a courier device and broadcasts updates via SignalR.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "The shipment unique identifier.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "description": "GPS coordinate payload with latitude, longitude, speed, and heading.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RecordWaypointCommand"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RecordWaypointCommand"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/RecordWaypointCommand"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Waypoint recorded and broadcasted."
+          },
+          "400": {
+            "description": "Request validation failed."
+          }
+        }
+      }
+    },
+    "/api/shipping/v1/Shipments/{id}/deliver": {
+      "post": {
+        "tags": [
+          "Shipments"
+        ],
+        "summary": "Confirms successful parcel delivery with recipient proof and timestamps.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "The shipment unique identifier.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "description": "Delivery confirmation notes.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DeliverShipmentCommand"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DeliverShipmentCommand"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/DeliverShipmentCommand"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Shipment marked as delivered."
+          },
+          "400": {
+            "description": "Request validation failed."
+          }
+        }
+      }
+    },
+    "/api/shipping/v1/Shipments/{trackingNumber}/stream": {
+      "get": {
+        "tags": [
+          "Shipments"
+        ],
+        "summary": "Subscribes to real-time Server-Sent Events (SSE) streaming of courier GPS waypoints for a specific shipment.",
+        "parameters": [
+          {
+            "name": "trackingNumber",
+            "in": "path",
+            "description": "The unique tracking code (e.g. OE-BR-XXXXXXXXX).",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Continuous stream of text/event-stream telemetry updates."
+          }
+        }
+      }
+    },
+    "/api/shipping/v1/Shipments/{trackingNumber}": {
+      "get": {
+        "tags": [
+          "Shipments"
+        ],
+        "summary": "Retrieves current shipment tracking state, current location, and full route waypoint history.",
+        "parameters": [
+          {
+            "name": "trackingNumber",
+            "in": "path",
+            "description": "The unique tracking code (e.g. OE-BR-XXXXXXXXX).",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Shipment tracking details returned."
+          },
+          "404": {
+            "description": "Shipment tracking number not found."
+          },
+          "400": {
+            "description": "Request validation failed."
+          }
+        }
+      }
+    },
+    "/api/shipping/v1/Shipments/{id}/fiscal-intake": {
+      "post": {
+        "tags": [
+          "Shipments"
+        ],
+        "summary": "Submits a physical DANFE or NF-e document scan to OCR and SEFAZ domain rules to approve or hold shipment intake.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "The shipment unique identifier.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "description": "Fiscal intake payload containing the raw or base64 DANFE text / OCR payload.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/VerifyShipmentFiscalIntakeCommand"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/VerifyShipmentFiscalIntakeCommand"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/VerifyShipmentFiscalIntakeCommand"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Fiscal intake verified and status updated."
+          },
+          "400": {
+            "description": "Validation failure or invalid operation."
+          }
+        }
+      }
+    },
+    "/api/shipping/v1/Shipments/{id}/failure": {
+      "post": {
+        "tags": [
+          "Shipments"
+        ],
+        "summary": "Records a delivery failure attempt (recipient absent, address not found, etc.) and transitions parcel to failure or return to sender.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "The shipment unique identifier.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "description": "Failure payload with reason code, notes, and optional proof photo.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RecordDeliveryFailureCommand"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RecordDeliveryFailureCommand"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/RecordDeliveryFailureCommand"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Delivery attempt failure recorded."
+          },
+          "400": {
+            "description": "Validation failure or invalid operation."
+          }
+        }
+      }
+    },
+    "/api/human-resources/v1/States": {
+      "post": {
+        "tags": [
+          "States"
+        ],
+        "summary": "Creates a new geographic state or regional jurisdiction record.",
+        "requestBody": {
+          "description": "State creation payload including name and acronym.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateStateCommand"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateStateCommand"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateStateCommand"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "State successfully created."
+          },
+          "400": {
+            "description": "Request validation failed."
+          }
+        }
+      },
+      "get": {
+        "tags": [
+          "States"
+        ],
+        "summary": "Lists all geographic state records with pagination.",
+        "parameters": [
+          {
+            "name": "Page",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Paginated list of geographic states."
+          },
+          "400": {
+            "description": "Request validation failed."
+          }
+        }
+      }
+    },
+    "/api/stock/v1/Suppliers": {
+      "post": {
+        "tags": [
+          "Suppliers"
+        ],
+        "summary": "Registers a new commercial supplier vendor.",
+        "requestBody": {
+          "description": "Supplier creation payload including legal name, trade name, and tax identification.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateSupplierCommand"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateSupplierCommand"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateSupplierCommand"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "201": {
+            "description": "Supplier successfully registered."
+          },
+          "400": {
+            "description": "Request validation failed."
+          }
+        }
+      },
+      "get": {
+        "tags": [
+          "Suppliers"
+        ],
+        "summary": "Searches supplier vendors with keyword filtering and pagination.",
+        "parameters": [
+          {
+            "name": "Page",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "SearchTerm",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Paginated list of matching suppliers."
+          },
+          "400": {
+            "description": "Request validation failed."
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Suppliers"
+        ],
+        "summary": "Updates supplier vendor contact, address, or commercial details.",
+        "requestBody": {
+          "description": "Supplier update payload.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateSupplierCommand"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateSupplierCommand"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateSupplierCommand"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Supplier successfully updated."
+          },
+          "400": {
+            "description": "Request validation failed."
+          }
+        }
+      }
+    },
+    "/api/stock/v1/Suppliers/{id}": {
+      "get": {
+        "tags": [
+          "Suppliers"
+        ],
+        "summary": "Retrieves a single supplier vendor by unique identifier.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "The supplier unique identifier.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Supplier details retrieved."
+          },
+          "400": {
+            "description": "Request validation failed."
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Suppliers"
+        ],
+        "summary": "Deactivates and deletes a supplier vendor record.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "The supplier unique identifier.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "204": {
+            "description": "Supplier deleted successfully."
+          },
+          "400": {
+            "description": "Request validation failed."
+          }
+        }
+      }
+    },
+    "/api/stock/v1/Tags": {
+      "post": {
+        "tags": [
+          "Tags"
+        ],
+        "summary": "Creates a new product categorization tag.",
+        "requestBody": {
+          "description": "Tag creation payload including name.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateProductTagCommand"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateProductTagCommand"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateProductTagCommand"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Tag successfully created."
+          },
+          "400": {
+            "description": "Request validation failed."
+          }
+        }
+      },
+      "get": {
+        "tags": [
+          "Tags"
+        ],
+        "summary": "Lists all product taxonomy tags with pagination.",
+        "parameters": [
+          {
+            "name": "Page",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Paginated list of tags."
+          },
+          "400": {
+            "description": "Request validation failed."
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Tags"
+        ],
+        "summary": "Updates the name of a taxonomy tag.",
+        "requestBody": {
+          "description": "Tag update payload.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateProductTagCommand"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateProductTagCommand"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateProductTagCommand"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Tag updated successfully."
+          },
+          "400": {
+            "description": "Request validation failed."
+          }
+        }
+      }
+    },
+    "/api/stock/v1/Tags/{id}": {
+      "get": {
+        "tags": [
+          "Tags"
+        ],
+        "summary": "Retrieves a single taxonomy tag by unique identifier.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "The tag unique identifier.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Tag details returned."
+          },
+          "400": {
+            "description": "Request validation failed."
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Tags"
+        ],
+        "summary": "Deletes a taxonomy tag from the system.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "The tag unique identifier.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Tag deleted successfully."
+          },
+          "400": {
+            "description": "Request validation failed."
+          }
+        }
+      }
+    },
+    "/api/invoicing/v1/TaxRates/sync": {
+      "post": {
+        "tags": [
+          "TaxRates"
+        ],
+        "summary": "Synchronizes or updates the Brazilian state tax rates for a specified fiscal calendar year.\r\nCan be executed on-demand, by scheduled cron jobs, or database maintenance lambdas.",
+        "parameters": [
+          {
+            "name": "year",
+            "in": "query",
+            "description": "The fiscal year to synchronize (e.g. 2026, 2027). Defaults to current year if omitted.",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "State tax rates synchronized successfully."
+          },
+          "400": {
+            "description": "Invalid fiscal year parameter."
+          }
+        }
+      }
+    },
+    "/api/invoicing/v1/TaxRates": {
+      "get": {
+        "tags": [
+          "TaxRates"
+        ],
+        "summary": "Retrieves active Brazilian state tax rates configured for a given fiscal calendar year.",
+        "parameters": [
+          {
+            "name": "year",
+            "in": "query",
+            "description": "Optional fiscal year filter (e.g. 2026). Defaults to current year if omitted.",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Returns list of state tax rates for the target fiscal year."
+          },
+          "400": {
+            "description": "Invalid query parameters."
+          }
+        }
+      }
+    },
+    "/api/system/v1/Tenants": {
+      "get": {
+        "tags": [
+          "Tenants"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Tenants"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateTenantRequest"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateTenantRequest"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateTenantRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/system/v1/Tenants/current": {
+      "get": {
+        "tags": [
+          "Tenants"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/system/v1/Tenants/{id}/select": {
+      "post": {
+        "tags": [
+          "Tenants"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/system/v1/Tenants/{id}": {
+      "put": {
+        "tags": [
+          "Tenants"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateTenantRequest"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateTenantRequest"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateTenantRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/system/v1/Tenants/{id}/status": {
+      "post": {
+        "tags": [
+          "Tenants"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SetTenantStatusRequest"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SetTenantStatusRequest"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/SetTenantStatusRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/finance/v1/Treasury": {
+      "get": {
+        "tags": [
+          "Treasury"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/finance/v1/TaxGuides": {
+      "get": {
+        "tags": [
+          "Treasury"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Treasury"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OpenTaxGuideRequest"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OpenTaxGuideRequest"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/OpenTaxGuideRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/finance/v1/TaxGuides/{id}/settle": {
+      "post": {
+        "tags": [
+          "Treasury"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "AccountSessionResponse": {
+        "type": "object",
+        "properties": {
+          "subject": {
+            "type": "string",
+            "nullable": true
+          },
+          "issuer": {
+            "type": "string",
+            "nullable": true
+          },
+          "name": {
+            "type": "string",
+            "nullable": true
+          },
+          "email": {
+            "type": "string",
+            "nullable": true
+          },
+          "roles": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "Account identity and assigned roles obtained from the validated bearer principal."
+      },
+      "AddCartItemCommand": {
+        "type": "object",
+        "properties": {
+          "customerId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "productId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "productName": {
+            "type": "string",
+            "nullable": true
+          },
+          "unitPrice": {
+            "type": "number",
+            "format": "double"
+          },
+          "quantity": {
+            "type": "integer",
+            "format": "int32"
+          }
+        },
+        "additionalProperties": false
+      },
+      "AddContractsCommand": {
+        "type": "object",
+        "properties": {
+          "collaboratorId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "contracts": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ContractRequestSchema"
+            },
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "AddCustomerAddressCommand": {
+        "type": "object",
+        "properties": {
+          "userId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "type": {
+            "$ref": "#/components/schemas/CustomerAddressType"
+          },
+          "street": {
+            "type": "string",
+            "nullable": true
+          },
+          "neighbourhood": {
+            "type": "string",
+            "nullable": true
+          },
+          "state": {
+            "type": "string",
+            "nullable": true
+          },
+          "zipCode": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "isDefault": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      },
+      "AddressRequestSchema": {
+        "type": "object",
+        "properties": {
+          "stateId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "zipCode": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "neighbourhood": {
+            "type": "string",
+            "nullable": true
+          },
+          "street": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "AnalyzeFiscalDocumentCommand": {
+        "type": "object",
+        "properties": {
+          "documentContent": {
+            "type": "string",
+            "nullable": true
+          },
+          "providerName": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "Command to perform standalone AI document extraction and verification without linking to a pre-existing invoice."
+      },
+      "ApplicationProcess": {
+        "enum": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "type": "integer",
+        "format": "int32"
+      },
+      "ApproveRestockOrderCommand": {
+        "type": "object",
+        "properties": {
+          "restockOrderId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "amount": {
+            "type": "number",
+            "format": "double"
+          },
+          "buyingManagerId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "buyingManagerName": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "AuditFiscalInvoiceRequest": {
+        "type": "object",
+        "properties": {
+          "documentContent": {
+            "type": "string",
+            "nullable": true
+          },
+          "providerName": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "CancelOrderCommand": {
+        "type": "object",
+        "properties": {
+          "orderId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "customerId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "reason": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "CheckoutOrderCommand": {
+        "type": "object",
+        "properties": {
+          "customerId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "shippingStreet": {
+            "type": "string",
+            "nullable": true
+          },
+          "shippingNeighbourhood": {
+            "type": "string",
+            "nullable": true
+          },
+          "shippingState": {
+            "type": "string",
+            "nullable": true
+          },
+          "shippingCity": {
+            "type": "string",
+            "nullable": true
+          },
+          "shippingZipCode": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "paymentMethod": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "ContractRequestSchema": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "nullable": true
+          },
+          "sector": {
+            "$ref": "#/components/schemas/ECollaboratorSector"
+          },
+          "contributionsYears": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ContributionYears"
+            },
+            "nullable": true
+          },
+          "startDate": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "endDate": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "monthlySalary": {
+            "type": "number",
+            "format": "double"
+          },
+          "broken": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      },
+      "ContributionYears": {
+        "type": "object",
+        "properties": {
+          "year": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "workHours": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/WorkHour"
+            },
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "CreateBrandCommand": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "nullable": true
+          },
+          "description": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "CreateClientSessionCommand": {
+        "type": "object",
+        "properties": {
+          "email": {
+            "type": "string",
+            "nullable": true
+          },
+          "password": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "CreateCollaboratorCommand": {
+        "type": "object",
+        "properties": {
+          "firstName": {
+            "type": "string",
+            "nullable": true
+          },
+          "lastName": {
+            "type": "string",
+            "nullable": true
+          },
+          "description": {
+            "type": "string",
+            "nullable": true
+          },
+          "age": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "email": {
+            "type": "string",
+            "nullable": true
+          },
+          "phone": {
+            "type": "string",
+            "nullable": true
+          },
+          "password": {
+            "type": "string",
+            "nullable": true
+          },
+          "role": {
+            "type": "string",
+            "nullable": true
+          },
+          "contracts": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ContractRequestSchema"
+            },
+            "nullable": true
+          },
+          "socialLinks": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SocialLinkRequestSchema"
+            },
+            "nullable": true
+          },
+          "addresses": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AddressRequestSchema"
+            },
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "CreateCollaboratorSessionCommand": {
+        "type": "object",
+        "properties": {
+          "email": {
+            "type": "string",
+            "nullable": true
+          },
+          "password": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "CreateDeliveryManifestCommand": {
+        "type": "object",
+        "properties": {
+          "courierId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "shipmentIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "nullable": true
+          },
+          "notes": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "CreateLogisticsHubRequest": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string",
+            "nullable": true
+          },
+          "name": {
+            "type": "string",
+            "nullable": true
+          },
+          "type": {
+            "type": "string",
+            "nullable": true
+          },
+          "street": {
+            "type": "string",
+            "nullable": true
+          },
+          "number": {
+            "type": "string",
+            "nullable": true
+          },
+          "neighborhood": {
+            "type": "string",
+            "nullable": true
+          },
+          "city": {
+            "type": "string",
+            "nullable": true
+          },
+          "state": {
+            "type": "string",
+            "nullable": true
+          },
+          "postalCode": {
+            "type": "string",
+            "nullable": true
+          },
+          "latitude": {
+            "type": "number",
+            "format": "double"
+          },
+          "longitude": {
+            "type": "number",
+            "format": "double"
+          },
+          "capacityUnits": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "currentInventoryUnits": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "totalDockDoors": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "activeDockDoors": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "assignedFleetCount": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "throughputPerHour": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "coverageRadiusKm": {
+            "type": "number",
+            "format": "double"
+          }
+        },
+        "additionalProperties": false
+      },
+      "CreateMeasureUnitCommand": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "nullable": true
+          },
+          "shortName": {
+            "type": "string",
+            "nullable": true
+          },
+          "symbol": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "CreateProductCommand": {
+        "type": "object",
+        "properties": {
+          "brandId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string",
+            "nullable": true
+          },
+          "description": {
+            "type": "string",
+            "nullable": true
+          },
+          "sku": {
+            "type": "string",
+            "nullable": true
+          },
+          "ean": {
+            "type": "string",
+            "nullable": true
+          },
+          "upc": {
+            "type": "string",
+            "nullable": true
+          },
+          "price": {
+            "type": "number",
+            "format": "double"
+          },
+          "stockUnitCount": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "tagsIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "nullable": true
+          },
+          "measurements": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ProductDetailCreateRequestDto"
+            },
+            "nullable": true
+          },
+          "technicalDetails": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ProductDetailCreateRequestDto"
+            },
+            "nullable": true
+          },
+          "otherDetails": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ProductDetailCreateRequestDto"
+            },
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "CreateProductTagCommand": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "CreateRestockOrderCommand": {
+        "type": "object",
+        "properties": {
+          "supplierId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CreateRestockOrderItem"
+            },
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "CreateRestockOrderItem": {
+        "type": "object",
+        "properties": {
+          "productId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "quantity": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "expectedUnitCost": {
+            "type": "number",
+            "format": "double"
+          }
+        },
+        "additionalProperties": false
+      },
+      "CreateStateCommand": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "nullable": true
+          },
+          "shortName": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "CreateSupplierCommand": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "nullable": true
+          },
+          "email": {
+            "type": "string",
+            "nullable": true
+          },
+          "phone": {
+            "type": "string",
+            "nullable": true
+          },
+          "state": {
+            "type": "string",
+            "nullable": true
+          },
+          "zipCode": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "neighbourhood": {
+            "type": "string",
+            "nullable": true
+          },
+          "street": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "CreateTenantRequest": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "nullable": true
+          },
+          "slug": {
+            "type": "string",
+            "nullable": true
+          },
+          "planTier": {
+            "$ref": "#/components/schemas/ESaasPlanTier"
+          },
+          "customDomain": {
+            "type": "string",
+            "nullable": true
+          },
+          "contactEmail": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "CustomerAddressType": {
+        "enum": [
+          0,
+          1
+        ],
+        "type": "integer",
+        "format": "int32"
+      },
+      "CustomerInteractionType": {
+        "enum": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "type": "integer",
+        "format": "int32"
+      },
+      "CustomerSegment": {
+        "enum": [
+          0,
+          1,
+          2
+        ],
+        "type": "integer",
+        "format": "int32"
+      },
+      "DeclaredFiscalItem": {
+        "type": "object",
+        "properties": {
+          "productId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "productName": {
+            "type": "string",
+            "nullable": true
+          },
+          "ncm": {
+            "type": "string",
+            "nullable": true
+          },
+          "quantity": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "unitPrice": {
+            "type": "number",
+            "format": "double"
+          },
+          "totalPrice": {
+            "type": "number",
+            "format": "double"
+          },
+          "weightKg": {
+            "type": "number",
+            "format": "double"
+          }
+        },
+        "additionalProperties": false
+      },
+      "DecrementStockUnitsCommand": {
+        "type": "object",
+        "properties": {
+          "reservationId": {
+            "type": "string",
+            "format": "uuid",
+            "nullable": true
+          },
+          "productId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "quantity": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "orderId": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        "additionalProperties": false
+      },
+      "DeliverShipmentCommand": {
+        "type": "object",
+        "properties": {
+          "shipmentId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "verificationCode": {
+            "type": "string",
+            "nullable": true
+          },
+          "deliveryNotes": {
+            "type": "string",
+            "nullable": true
+          },
+          "proofPhotoUrl": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "DeliveryFailureReason": {
+        "enum": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          99
+        ],
+        "type": "integer",
+        "format": "int32"
+      },
+      "DenyRestockOrderCommand": {
+        "type": "object",
+        "properties": {
+          "restockOrderId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "amount": {
+            "type": "number",
+            "format": "double"
+          },
+          "buyingManagerId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "buyingManagerName": {
+            "type": "string",
+            "nullable": true
+          },
+          "reason": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "DispatchShipmentCommand": {
+        "type": "object",
+        "properties": {
+          "orderId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "carrierName": {
+            "type": "string",
+            "nullable": true
+          },
+          "courierId": {
+            "type": "string",
+            "format": "uuid",
+            "nullable": true
+          },
+          "street": {
+            "type": "string",
+            "nullable": true
+          },
+          "number": {
+            "type": "string",
+            "nullable": true
+          },
+          "complement": {
+            "type": "string",
+            "nullable": true
+          },
+          "neighborhood": {
+            "type": "string",
+            "nullable": true
+          },
+          "city": {
+            "type": "string",
+            "nullable": true
+          },
+          "state": {
+            "type": "string",
+            "nullable": true
+          },
+          "postalCode": {
+            "type": "string",
+            "nullable": true
+          },
+          "estimatedDeliveryTime": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "ECollaboratorSector": {
+        "enum": [
+          0,
+          1
+        ],
+        "type": "integer",
+        "format": "int32"
+      },
+      "ESaasPlanTier": {
+        "enum": [
+          0,
+          1,
+          2
+        ],
+        "type": "integer",
+        "format": "int32"
+      },
+      "ETenantStatus": {
+        "enum": [
+          0,
+          1,
+          2
+        ],
+        "type": "integer",
+        "format": "int32"
+      },
+      "GovernanceHubStatusRequest": {
+        "type": "object",
+        "properties": {
+          "active": {
+            "type": "boolean"
+          },
+          "status": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "GovernanceStatusRequest": {
+        "type": "object",
+        "properties": {
+          "active": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      },
+      "GovernanceUpdateCollaboratorRequest": {
+        "type": "object",
+        "properties": {
+          "firstName": {
+            "type": "string",
+            "nullable": true
+          },
+          "lastName": {
+            "type": "string",
+            "nullable": true
+          },
+          "description": {
+            "type": "string",
+            "nullable": true
+          },
+          "age": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "email": {
+            "type": "string",
+            "nullable": true
+          },
+          "phone": {
+            "type": "string",
+            "nullable": true
+          },
+          "role": {
+            "type": "string",
+            "nullable": true
+          },
+          "sectors": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ECollaboratorSector"
+            },
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "HttpApiUpdateJobApplicationStatusRequestSchema": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "$ref": "#/components/schemas/ApplicationProcess"
+          }
+        },
+        "additionalProperties": false
+      },
+      "IssueFiscalInvoiceCommand": {
+        "type": "object",
+        "properties": {
+          "orderId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "originState": {
+            "type": "string",
+            "nullable": true
+          },
+          "destinationState": {
+            "type": "string",
+            "nullable": true
+          },
+          "customerTaxId": {
+            "type": "string",
+            "nullable": true
+          },
+          "customerName": {
+            "type": "string",
+            "nullable": true
+          },
+          "issuerCnpj": {
+            "type": "string",
+            "nullable": true
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/IssueFiscalInvoiceItemDto"
+            },
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "IssueFiscalInvoiceItemDto": {
+        "type": "object",
+        "properties": {
+          "productId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "productName": {
+            "type": "string",
+            "nullable": true
+          },
+          "ncm": {
+            "type": "string",
+            "nullable": true
+          },
+          "quantity": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "unitPrice": {
+            "type": "number",
+            "format": "double"
+          }
+        },
+        "additionalProperties": false
+      },
+      "LogCustomerInteractionCommand": {
+        "type": "object",
+        "properties": {
+          "customerId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "staffCollaboratorId": {
+            "type": "string",
+            "format": "uuid",
+            "nullable": true
+          },
+          "staffName": {
+            "type": "string",
+            "nullable": true
+          },
+          "type": {
+            "$ref": "#/components/schemas/CustomerInteractionType"
+          },
+          "notes": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "OpenTaxGuideRequest": {
+        "type": "object",
+        "properties": {
+          "taxType": {
+            "type": "string",
+            "nullable": true
+          },
+          "description": {
+            "type": "string",
+            "nullable": true
+          },
+          "amount": {
+            "type": "number",
+            "format": "double"
+          },
+          "dueDate": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "PartialCreateAdministratorCommand": {
+        "type": "object",
+        "properties": {
+          "email": {
+            "type": "string",
+            "nullable": true
+          },
+          "password": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "PartialUpdateAdministratorCommand": {
+        "type": "object",
+        "properties": {
+          "email": {
+            "type": "string",
+            "nullable": true
+          },
+          "password": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "PayVendorInvoiceCommand": {
+        "type": "object",
+        "properties": {
+          "invoiceId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "paymentReference": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "ProductDetailCreateRequestDto": {
+        "type": "object",
+        "properties": {
+          "showOrder": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "name": {
+            "type": "string",
+            "nullable": true
+          },
+          "value": {
+            "type": "string",
+            "nullable": true
+          },
+          "measureUnitId": {
+            "type": "string",
+            "format": "uuid",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "ProductDetailUpdateRequestDto": {
+        "type": "object",
+        "properties": {
+          "showOrder": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "name": {
+            "type": "string",
+            "nullable": true
+          },
+          "value": {
+            "type": "string",
+            "nullable": true
+          },
+          "measureUnitId": {
+            "type": "string",
+            "format": "uuid",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "ReceiverDeclaration": {
+        "type": "object",
+        "properties": {
+          "receiverTaxId": {
+            "type": "string",
+            "nullable": true
+          },
+          "customerName": {
+            "type": "string",
+            "nullable": true
+          },
+          "destinationState": {
+            "type": "string",
+            "nullable": true
+          },
+          "destinationCity": {
+            "type": "string",
+            "nullable": true
+          },
+          "destinationPostalCode": {
+            "type": "string",
+            "nullable": true
+          },
+          "destinationAddress": {
+            "type": "string",
+            "nullable": true
+          },
+          "isFinalConsumer": {
+            "type": "boolean"
+          },
+          "isTaxContributor": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      },
+      "RecordDeliveryFailureCommand": {
+        "type": "object",
+        "properties": {
+          "shipmentId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "reason": {
+            "$ref": "#/components/schemas/DeliveryFailureReason"
+          },
+          "notes": {
+            "type": "string",
+            "nullable": true
+          },
+          "proofPhotoUrl": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "RecordWaypointCommand": {
+        "type": "object",
+        "properties": {
+          "shipmentId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "latitude": {
+            "type": "number",
+            "format": "double"
+          },
+          "longitude": {
+            "type": "number",
+            "format": "double"
+          },
+          "speed": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "heading": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "RegisterDeviceSubscriptionCommand": {
+        "type": "object",
+        "properties": {
+          "endpoint": {
+            "type": "string",
+            "nullable": true
+          },
+          "p256dh": {
+            "type": "string",
+            "nullable": true
+          },
+          "auth": {
+            "type": "string",
+            "nullable": true
+          },
+          "trackingNumber": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "RegisterVendorInvoiceCommand": {
+        "type": "object",
+        "properties": {
+          "supplierId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "supplierName": {
+            "type": "string",
+            "nullable": true
+          },
+          "restockOrderId": {
+            "type": "string",
+            "format": "uuid",
+            "nullable": true
+          },
+          "invoiceNumber": {
+            "type": "string",
+            "nullable": true
+          },
+          "amount": {
+            "type": "number",
+            "format": "double"
+          },
+          "issueDate": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "dueDate": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "additionalProperties": false
+      },
+      "ReleaseStockReservationCommand": {
+        "type": "object",
+        "properties": {
+          "reservationId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "productId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "quantity": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "reason": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "ReserveStockUnitsCommand": {
+        "type": "object",
+        "properties": {
+          "productId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "quantity": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "expirationTimeSpan": {
+            "type": "string",
+            "format": "date-span",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "RestockOrderStatus": {
+        "enum": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "type": "integer",
+        "format": "int32"
+      },
+      "SendDemandMessageBody": {
+        "type": "object",
+        "properties": {
+          "senderCollaboratorId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "senderSector": {
+            "type": "string",
+            "nullable": true
+          },
+          "content": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "Request payload for sending demand messages on restock orders."
+      },
+      "SetAccountActiveRequest": {
+        "type": "object",
+        "properties": {
+          "active": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      },
+      "SetTenantStatusRequest": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "$ref": "#/components/schemas/ETenantStatus"
+          }
+        },
+        "additionalProperties": false
+      },
+      "ShipperDeclaration": {
+        "type": "object",
+        "properties": {
+          "shipperTaxId": {
+            "type": "string",
+            "nullable": true
+          },
+          "companyName": {
+            "type": "string",
+            "nullable": true
+          },
+          "originState": {
+            "type": "string",
+            "nullable": true
+          },
+          "originCity": {
+            "type": "string",
+            "nullable": true
+          },
+          "originPostalCode": {
+            "type": "string",
+            "nullable": true
+          },
+          "declaredItems": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DeclaredFiscalItem"
+            },
+            "nullable": true
+          },
+          "totalDeclaredValue": {
+            "type": "number",
+            "format": "double"
+          },
+          "declaredGrossWeightKg": {
+            "type": "number",
+            "format": "double"
+          },
+          "declaredCfop": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "SignUpClientCommand": {
+        "type": "object",
+        "properties": {
+          "email": {
+            "type": "string",
+            "nullable": true
+          },
+          "password": {
+            "type": "string",
+            "nullable": true
+          },
+          "confirmPassword": {
+            "type": "string",
+            "nullable": true
+          },
+          "firstName": {
+            "type": "string",
+            "nullable": true
+          },
+          "lastName": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "SimulateFiscalInvoiceGenerationCommand": {
+        "type": "object",
+        "properties": {
+          "shipper": {
+            "$ref": "#/components/schemas/ShipperDeclaration"
+          },
+          "receiver": {
+            "$ref": "#/components/schemas/ReceiverDeclaration"
+          }
+        },
+        "additionalProperties": false
+      },
+      "SocialLinkRequestSchema": {
+        "type": "object",
+        "properties": {
+          "socialMedia": {
+            "$ref": "#/components/schemas/SocialMedia"
+          },
+          "url": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "SocialMedia": {
+        "enum": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "type": "integer",
+        "format": "int32"
+      },
+      "UpdateAccountRoleRequest": {
+        "type": "object",
+        "properties": {
+          "role": {
+            "type": "string",
+            "nullable": true
+          },
+          "sectors": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ECollaboratorSector"
+            },
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "UpdateBrandCommand": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string",
+            "nullable": true
+          },
+          "description": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "UpdateCartItemQuantityCommand": {
+        "type": "object",
+        "properties": {
+          "customerId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "productId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "quantity": {
+            "type": "integer",
+            "format": "int32"
+          }
+        },
+        "additionalProperties": false
+      },
+      "UpdateCollaboratorCommand": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "firstName": {
+            "type": "string",
+            "nullable": true
+          },
+          "lastName": {
+            "type": "string",
+            "nullable": true
+          },
+          "description": {
+            "type": "string",
+            "nullable": true
+          },
+          "age": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "email": {
+            "type": "string",
+            "nullable": true
+          },
+          "phone": {
+            "type": "string",
+            "nullable": true
+          },
+          "password": {
+            "type": "string",
+            "nullable": true
+          },
+          "socialLinks": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SocialLinkRequestSchema"
+            },
+            "nullable": true
+          },
+          "addresses": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AddressRequestSchema"
+            },
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "UpdateCustomerProfileCommand": {
+        "type": "object",
+        "properties": {
+          "userId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string",
+            "nullable": true
+          },
+          "phone": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "UpdateLogisticsHubDetailsRequest": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "nullable": true
+          },
+          "type": {
+            "type": "string",
+            "nullable": true
+          },
+          "street": {
+            "type": "string",
+            "nullable": true
+          },
+          "number": {
+            "type": "string",
+            "nullable": true
+          },
+          "neighborhood": {
+            "type": "string",
+            "nullable": true
+          },
+          "city": {
+            "type": "string",
+            "nullable": true
+          },
+          "state": {
+            "type": "string",
+            "nullable": true
+          },
+          "postalCode": {
+            "type": "string",
+            "nullable": true
+          },
+          "capacityUnits": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "totalDockDoors": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "coverageRadiusKm": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "status": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "UpdateLogisticsHubMetricsRequest": {
+        "type": "object",
+        "properties": {
+          "currentInventoryUnits": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "activeDockDoors": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "assignedFleetCount": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "throughputPerHour": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "status": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "UpdateMeasureUnitCommand": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string",
+            "nullable": true
+          },
+          "shortName": {
+            "type": "string",
+            "nullable": true
+          },
+          "symbol": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "UpdateProductCommand": {
+        "type": "object",
+        "properties": {
+          "productId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "brandId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string",
+            "nullable": true
+          },
+          "description": {
+            "type": "string",
+            "nullable": true
+          },
+          "sku": {
+            "type": "string",
+            "nullable": true
+          },
+          "ean": {
+            "type": "string",
+            "nullable": true
+          },
+          "upc": {
+            "type": "string",
+            "nullable": true
+          },
+          "price": {
+            "type": "number",
+            "format": "double"
+          },
+          "stockUnitCount": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "tagsIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "nullable": true
+          },
+          "measurements": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ProductDetailUpdateRequestDto"
+            },
+            "nullable": true
+          },
+          "technicalDetails": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ProductDetailUpdateRequestDto"
+            },
+            "nullable": true
+          },
+          "otherDetails": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ProductDetailUpdateRequestDto"
+            },
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "UpdateProductTagCommand": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "UpdateSupplierCommand": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string",
+            "nullable": true
+          },
+          "email": {
+            "type": "string",
+            "nullable": true
+          },
+          "phone": {
+            "type": "string",
+            "nullable": true
+          },
+          "state": {
+            "type": "string",
+            "nullable": true
+          },
+          "zipCode": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "neighbourhood": {
+            "type": "string",
+            "nullable": true
+          },
+          "street": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "UpdateTenantRequest": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "nullable": true
+          },
+          "customDomain": {
+            "type": "string",
+            "nullable": true
+          },
+          "contactEmail": {
+            "type": "string",
+            "nullable": true
+          },
+          "planTier": {
+            "$ref": "#/components/schemas/ESaasPlanTier"
+          }
+        },
+        "additionalProperties": false
+      },
+      "ValidateShipperReceiverCommand": {
+        "type": "object",
+        "properties": {
+          "shipper": {
+            "$ref": "#/components/schemas/ShipperDeclaration"
+          },
+          "receiver": {
+            "$ref": "#/components/schemas/ReceiverDeclaration"
+          }
+        },
+        "additionalProperties": false
+      },
+      "VerifyShipmentFiscalIntakeCommand": {
+        "type": "object",
+        "properties": {
+          "shipmentId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "danfeDocumentContent": {
+            "type": "string",
+            "nullable": true
+          },
+          "providerName": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "WorkHour": {
+        "type": "object",
+        "properties": {
+          "date": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "start": {
+            "type": "string",
+            "format": "date-span"
+          },
+          "end": {
+            "type": "string",
+            "format": "date-span"
+          }
+        },
+        "additionalProperties": false
+      },
+      "WorkHourRequestSchema": {
+        "type": "object",
+        "properties": {
+          "date": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "start": {
+            "type": "string",
+            "format": "date-span"
+          },
+          "end": {
+            "type": "string",
+            "format": "date-span"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "securitySchemes": {
+      "Bearer": {
+        "type": "apiKey",
+        "description": "JWT Authorization header using the Bearer scheme. Enter 'Bearer' [space] and then your token in the text input below. Example: 'Bearer eyJhbGciOi...'",
+        "name": "Authorization",
+        "in": "header"
+      }
+    }
+  },
+  "security": [
+    {
+      "Bearer": [ ]
+    }
+  ],
+  "tags": [
+    {
+      "name": "Governance",
+      "description": "Administrative governance endpoints for collaborators, branches/hubs, and customer registrations.\r\nDispatches strictly via Wolverine mediator to preserve bounded-context isolation (OE-ARCH-001)."
+    },
+    {
+      "name": "Tenants",
+      "description": "Platform multi-tenancy management endpoints for listing, selecting, creating, updating, and suspending workspaces."
+    },
+    {
+      "name": "FiscalInvoices",
+      "description": "Manages Brazilian fiscal electronic invoices (NF-e), state-specific tax calculations (ICMS, DIFAL, PIS, COFINS), and SEFAZ digital transmissions."
+    },
+    {
+      "name": "TaxRates",
+      "description": "Manages annual Brazilian state tax rate tables (ICMS, Interstate, FECP, PIS, COFINS) and automated synchronization jobs."
+    },
+    {
+      "name": "Customers",
+      "description": "Manages customer CRM profiles, delivery addresses, customer segmentation, and interaction timeline logs."
+    },
+    {
+      "name": "AuditLogs",
+      "description": "Exposes compliance query access to the immutable security and domain audit log ledger."
+    },
+    {
+      "name": "FinanceAuthorizations",
+      "description": "Manages financial procurement approvals and budget clearance for supplier restock orders."
+    },
+    {
+      "name": "FinanceBudgets",
+      "description": "Monitors department financial budgets, committed procurement spend, and remaining allocation caps."
+    },
+    {
+      "name": "FinanceInvoices",
+      "description": "Manages supplier vendor invoices, registration, payment settlement, and accounts payable ledger."
+    },
+    {
+      "name": "Collaborators",
+      "description": "Manages HR staff collaborator records, sector assignments, employment status, and profile administration."
+    },
+    {
+      "name": "Contracts",
+      "description": "Manages staff employment contracts, legal terms, termination breaks, and yearly contribution work hours."
+    },
+    {
+      "name": "JobApplication",
+      "description": "Manages recruitment job applications, candidate resumes, candidate evaluation, and application status changes."
+    },
+    {
+      "name": "States",
+      "description": "Manages geographic state and regional jurisdiction master records for employment contracts and tax compliance."
+    },
+    {
+      "name": "Cart",
+      "description": "Manages customer shopping cart sessions, item additions, quantity adjustments, and basket clearing."
+    },
+    {
+      "name": "Orders",
+      "description": "Orchestrates customer order checkout, multi-item inventory reservations, order queries, and cancellations."
+    },
+    {
+      "name": "DeviceSubscriptions",
+      "description": "Stores browser push subscriptions for a shipment and exposes the VAPID public key."
+    },
+    {
+      "name": "Hubs",
+      "description": "Manages enterprise logistics hubs, regional distribution centers (CDs), cross-docking facilities, and air cargo gateways."
+    },
+    {
+      "name": "Manifests",
+      "description": "Manages courier delivery manifests (romaneios de carga), multi-stop route sequencing, and batch dispatching."
+    },
+    {
+      "name": "Shipments",
+      "description": "Manages last-mile delivery shipments, parcel dispatch, courier GPS waypoints, and real-time package tracking."
+    },
+    {
+      "name": "Brands",
+      "description": "Manages manufacturer and designer brand records and catalog categorization."
+    },
+    {
+      "name": "Inventory",
+      "description": "Manages physical inventory stock counts, multi-item order reservations, and stock decrement commits."
+    },
+    {
+      "name": "MeasureUnit",
+      "description": "Manages physical units of measure (weight, volume, dimensions, metrics) for product technical details."
+    },
+    {
+      "name": "Products",
+      "description": "Manages catalog product lifecycle, technical specifications, multi-tier details, search filtering, and media assets."
+    },
+    {
+      "name": "RestockOrders",
+      "description": "Manages supplier procurement restock orders, line items, supplier demand messaging, and warehouse intake."
+    },
+    {
+      "name": "Suppliers",
+      "description": "Manages supplier master data, commercial registration, contacts, and procurement vendors."
+    },
+    {
+      "name": "Tags",
+      "description": "Manages catalog taxonomy tags, product categorization, and search classification."
+    },
+    {
+      "name": "Accounts",
+      "description": "Administrative governance endpoints for listing user accounts, assigning roles/sectors, and activating or deactivating accounts."
+    },
+    {
+      "name": "Administrators",
+      "description": "Manages root system administrator identities, privileges, credentials, and access control."
+    },
+    {
+      "name": "Auth",
+      "description": "Handles user authorization permissions discovery, role evaluations, and claims verification."
+    },
+    {
+      "name": "Clients",
+      "description": "Manages e-commerce retail customer self-service registration and authentication sessions."
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "name": "@openecommerce/digital-twin-simulator",
+  "version": "1.0.0",
+  "description": "Autonomous Carrier Telemetry, Stock Replenishment, and Delivery Saga Digital Twin Microservice for Open Ecommerce",
+  "main": "src/index.ts",
+  "scripts": {
+    "start": "bun run src/index.ts",
+    "dev": "bun --watch src/index.ts",
+    "test": "bun test"
+  },
+  "keywords": [
+    "digital-twin",
+    "telemetry",
+    "iot",
+    "logistics",
+    "stock-simulation",
+    "ecommerce"
+  ],
+  "author": "Open Ecommerce Architecture",
+  "license": "MIT"
+}

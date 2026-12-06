@@ -1,0 +1,5 @@
+- [x] Persist storefront checkout through Ordering, Invoicing, and Shipping
+- [x] Read staff, contracts, applications, and couriers from their modules
+- [x] Add treasury projection and tax-guide ledger
+- [x] Add the audit ledger screen
+- [x] Run the affected test projects

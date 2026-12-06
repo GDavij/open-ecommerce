@@ -1,0 +1,4 @@
+- [x] Feature-flag evaluation and SQLite scenario control
+- [x] Payment, logistics, and approval doubles
+- [x] Monolith calls the doubles only when a flag or database row forces them
+- [x] End-to-end journey covers decline, dispatch, and approval override

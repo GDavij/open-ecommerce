@@ -1,0 +1,132 @@
+[
+  {
+    "profile": "administrator",
+    "username": "profile-administrator",
+    "realmRole": "Administrator",
+    "name": "Gabriel Medina",
+    "email": "gabriel.medina@openecommerce.io",
+    "modules": [
+      "administration"
+    ]
+  },
+  {
+    "profile": "executive",
+    "username": "profile-executive",
+    "realmRole": "Executive",
+    "name": "Executive Viewer",
+    "email": "executive@openecommerce.local",
+    "modules": [
+      "dashboard"
+    ]
+  },
+  {
+    "profile": "financeManager",
+    "username": "profile-financemanager",
+    "realmRole": "FinanceManager",
+    "name": "Elena Rostova",
+    "email": "elena.rostova@openecommerce.io",
+    "modules": [
+      "finance"
+    ]
+  },
+  {
+    "profile": "logisticsLead",
+    "username": "profile-logisticslead",
+    "realmRole": "LogisticsManager",
+    "name": "Lucas Silva",
+    "email": "lucas.silva@openecommerce.io",
+    "modules": [
+      "logistics"
+    ]
+  },
+  {
+    "profile": "courierDriver",
+    "username": "profile-courierdriver",
+    "realmRole": "Driver",
+    "name": "Carlos Lima",
+    "email": "carlos.lima@openecommerce.io",
+    "modules": [
+      "courier"
+    ]
+  },
+  {
+    "profile": "warehouseManager",
+    "username": "profile-warehousemanager",
+    "realmRole": "StockManager",
+    "name": "Roberto Souza",
+    "email": "roberto.souza@openecommerce.io",
+    "modules": [
+      "stock"
+    ]
+  },
+  {
+    "profile": "hrDirector",
+    "username": "profile-hrdirector",
+    "realmRole": "HRManager",
+    "name": "Helena Soares",
+    "email": "helena.soares@openecommerce.io",
+    "modules": [
+      "rh"
+    ]
+  },
+  {
+    "profile": "salesOperator",
+    "username": "profile-salesoperator",
+    "realmRole": "CustomerManager",
+    "name": "Beatriz Ramos",
+    "email": "beatriz.ramos@openecommerce.io",
+    "modules": [
+      "orders"
+    ]
+  },
+  {
+    "profile": "fiscalSpecialist",
+    "username": "profile-fiscalspecialist",
+    "realmRole": "FiscalManager",
+    "name": "Fiscal Specialist",
+    "email": "fiscal@openecommerce.local",
+    "modules": [
+      "fiscal"
+    ]
+  },
+  {
+    "profile": "customer",
+    "username": "profile-customer",
+    "realmRole": "Customer",
+    "name": "Storefront Customer",
+    "email": "customer@openecommerce.local",
+    "modules": [
+      "storefront"
+    ]
+  },
+  {
+    "profile": "billingManager",
+    "username": "profile-billingmanager",
+    "realmRole": "BillingManager",
+    "name": "Billing Manager",
+    "email": "billing@openecommerce.local",
+    "modules": [
+      "saas"
+    ]
+  },
+  {
+    "profile": "developer",
+    "username": "profile-developer",
+    "realmRole": "Developer",
+    "name": "Integration Developer",
+    "email": "developer@openecommerce.local",
+    "modules": [
+      "developer"
+    ]
+  },
+  {
+    "profile": "auditor",
+    "username": "profile-auditor",
+    "realmRole": "Auditor",
+    "name": "Audit Reviewer",
+    "email": "audit@openecommerce.local",
+    "modules": [
+      "audit"
+    ]
+  }
+]

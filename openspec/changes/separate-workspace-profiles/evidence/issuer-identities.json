@@ -1,0 +1,93 @@
+[
+  {
+    "profile": "administrator",
+    "realmRole": "Administrator",
+    "emailMatches": true,
+    "singleWorkspaceRole": true,
+    "courierAssignmentPresent": false
+  },
+  {
+    "profile": "executive",
+    "realmRole": "Executive",
+    "emailMatches": true,
+    "singleWorkspaceRole": true,
+    "courierAssignmentPresent": false
+  },
+  {
+    "profile": "financeManager",
+    "realmRole": "FinanceManager",
+    "emailMatches": true,
+    "singleWorkspaceRole": true,
+    "courierAssignmentPresent": false
+  },
+  {
+    "profile": "logisticsLead",
+    "realmRole": "LogisticsManager",
+    "emailMatches": true,
+    "singleWorkspaceRole": true,
+    "courierAssignmentPresent": false
+  },
+  {
+    "profile": "courierDriver",
+    "realmRole": "Driver",
+    "emailMatches": true,
+    "singleWorkspaceRole": true,
+    "courierAssignmentPresent": true
+  },
+  {
+    "profile": "warehouseManager",
+    "realmRole": "StockManager",
+    "emailMatches": true,
+    "singleWorkspaceRole": true,
+    "courierAssignmentPresent": false
+  },
+  {
+    "profile": "hrDirector",
+    "realmRole": "HRManager",
+    "emailMatches": true,
+    "singleWorkspaceRole": true,
+    "courierAssignmentPresent": false
+  },
+  {
+    "profile": "salesOperator",
+    "realmRole": "CustomerManager",
+    "emailMatches": true,
+    "singleWorkspaceRole": true,
+    "courierAssignmentPresent": false
+  },
+  {
+    "profile": "fiscalSpecialist",
+    "realmRole": "FiscalManager",
+    "emailMatches": true,
+    "singleWorkspaceRole": true,
+    "courierAssignmentPresent": false
+  },
+  {
+    "profile": "customer",
+    "realmRole": "Customer",
+    "emailMatches": true,
+    "singleWorkspaceRole": true,
+    "courierAssignmentPresent": false
+  },
+  {
+    "profile": "billingManager",
+    "realmRole": "BillingManager",
+    "emailMatches": true,
+    "singleWorkspaceRole": true,
+    "courierAssignmentPresent": false
+  },
+  {
+    "profile": "developer",
+    "realmRole": "Developer",
+    "emailMatches": true,
+    "singleWorkspaceRole": true,
+    "courierAssignmentPresent": false
+  },
+  {
+    "profile": "auditor",
+    "realmRole": "Auditor",
+    "emailMatches": true,
+    "singleWorkspaceRole": true,
+    "courierAssignmentPresent": false
+  }
+]

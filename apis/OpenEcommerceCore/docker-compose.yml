@@ -1,41 +1,152 @@
 services:
   dev-api:
+    container_name: Core-API-0
+    build:
+      context: ../..
+      dockerfile: apis/OpenEcommerceCore/Dockerfile
+    ports:
+      - "8080:8080"
     env_file:
       - .env
-    container_name: Core-API-0
-    build: .
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ASPNETCORE_HTTP_PORTS=8080
+      - RABBITMQ_CORE_CONNECTION_STR=amqp://core-dev:secure_rabbit_mq_password@rabbit-mq:5672/core_api_host
+      - Mqtt__Host=rabbit-mq
+      - Mqtt__Port=1883
+      - BLOB_CLIENT_STORAGE_CONNECTION_STRING=UseDevelopmentStorage=true;DevelopmentStorageProxyUri=http://azurite-emulator
+      - OTEL_EXPORTER_OTLP_ENDPOINT=http://jaeger:4317
+      - OTEL_SERVICE_NAME=open-ecommerce-core-api
+      - OIDC_AUTHORITY=http://localhost:8085/realms/openecommerce
+      - OIDC_METADATA_ADDRESS=http://keycloak:8080/realms/openecommerce/.well-known/openid-configuration
+      - OIDC_AUDIENCE=open-ecommerce-api
+      - OIDC_REQUIRE_HTTPS_METADATA=false
     depends_on:
-      - dev-postgres-db
-      - azurite-emulator
-    ports:
-      - "8080:80/tcp"
+      dev-postgres-db:
+        condition: service_healthy
+      azurite-emulator:
+        condition: service_healthy
+      rabbit-mq:
+        condition: service_healthy
+      keycloak:
+        condition: service_healthy
+
   dev-postgres-db:
     container_name: Core-Postgres-0
-    image: postgres:16
+    image: docker.io/library/postgres:17-alpine@sha256:f9cf3e1f0066f0eb0c48707d864f0ac5941e9ff454a072077d97a4d278d07d73
     ports:
       - "5432:5432"
     env_file:
       - .env
     volumes:
-      - /var/coreapi/postgres:/var/lib/postgresql:rw
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
 
   azurite-emulator:
     container_name: Core-Azurite-0
-    image: mcr.microsoft.com/azure-storage/azurite
+    image: mcr.microsoft.com/azure-storage/azurite:3.33.0@sha256:2628ee10a72833cc344b9d194cd8b245543892b307d16cf26a2cf55a15b816af
     ports:
       - "10000:10000"
-    env_file:
-      - .env
     volumes:
-      - /var/coreapi/azurite:/var/lib/azurite/data:rw
+      - azurite-data:/data
+    healthcheck:
+      test: ["CMD", "nc", "-z", "localhost", "10000"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
 
   rabbit-mq:
     container_name: Core-RabbitMQ-0
-    image: rabbitmq:3-management
+    image: docker.io/library/rabbitmq:4.0-management-alpine@sha256:f1991b7d1d191a1f98bcf1574917b7fd43758189383049fef398e79f0592a88c
     ports:
       - "5672:5672"
       - "15672:15672"
+      - "1883:1883"
     env_file:
       - .env
     volumes:
-      - /var/coreapi/rabbitmq:/var/lib/rabbitmq:rw
+      - rabbitmq-data:/var/lib/rabbitmq
+      - ./infra/rabbitmq/enabled_plugins:/etc/rabbitmq/enabled_plugins:ro
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "check_port_connectivity"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  keycloak:
+    container_name: Core-Keycloak-0
+    image: quay.io/keycloak/keycloak:26.0@sha256:09a381c715ab0b111835b70f2905955274843a219c6f27efb348e4d9f4086858
+    command: start-dev --import-realm
+    environment:
+      - KEYCLOAK_ADMIN=admin
+      - KEYCLOAK_ADMIN_PASSWORD=admin
+      - KC_HEALTH_ENABLED=true
+      - KC_HOSTNAME=http://localhost:8085
+      - KC_HOSTNAME_BACKCHANNEL_DYNAMIC=true
+      - KC_HTTP_ENABLED=true
+    ports:
+      - "8085:8080"
+    volumes:
+      - ./infra/keycloak/realm-export.json:/opt/keycloak/data/import/realm.json
+      - ./infra/keycloak/themes:/opt/keycloak/themes:ro
+    healthcheck:
+      test: ["CMD-SHELL", "exec 3<>/dev/tcp/127.0.0.1/8080"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  jaeger:
+    container_name: Core-Jaeger-0
+    image: docker.io/jaegertracing/all-in-one:1.60@sha256:4fd2d70fa347d6a47e79fcb06b1c177e6079f92cba88b083153d56263082135e
+    environment:
+      - COLLECTOR_OTLP_ENABLED=true
+    ports:
+      - "16686:16686" # Jaeger Web UI
+      - "4317:4317"   # OTLP gRPC
+      - "4318:4318"   # OTLP HTTP
+    healthcheck:
+      test: ["CMD-SHELL", "exec 3<>/dev/tcp/127.0.0.1/16686"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  prometheus:
+    container_name: Core-Prometheus-0
+    image: docker.io/prom/prometheus:v3.0.0@sha256:3b9b2a15d376334da8c286d995777d3b9315aa666d2311170ada6059a517b74f
+    command:
+      - --config.file=/etc/prometheus/prometheus.yml
+      - --storage.tsdb.path=/prometheus
+    volumes:
+      - ./infra/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml
+      - prometheus-data:/prometheus
+    ports:
+      - "9090:9090"
+    healthcheck:
+      test: ["CMD-SHELL", "exec 3<>/dev/tcp/127.0.0.1/9090"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  aws-emulator:
+    container_name: Core-AwsEmulator-0
+    image: docker.io/motoserver/moto:5.1.21@sha256:93ad54da7badce7f9c13e5e6439c93564c764663c42872d2c39f718aa484047a
+    ports:
+      - "4566:5000"
+    environment:
+      - MOTO_PORT=5000
+      - AWS_DEFAULT_REGION=us-east-1
+    healthcheck:
+      test: ["CMD-SHELL", "exec 3<>/dev/tcp/127.0.0.1/5000"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  postgres-data:
+  azurite-data:
+  rabbitmq-data:
+  prometheus-data:

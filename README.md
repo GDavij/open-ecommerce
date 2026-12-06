@@ -1,87 +1,92 @@
-# Open E-commerce
+# Open Ecommerce
 
-This Project is a simple project that aims to create a basic E-commerce Domain that is structured as a modular monolith, but with focus on concepts like
+A Modular Monolith e-commerce and logistics platform built with **.NET 10 LTS** (C# 14), **WolverineFx**, **Entity Framework Core 10** (PostgreSQL), **RabbitMQ**, **Keycloak** (OIDC), and a **Flutter** client application (Web, Linux, and Mobile).
 
-- Messaging
-- System Communication
-- Integration Events
-- Bounded Contexts
-- CQRS (Command Query responsibility segregation)
-- Project documentation (more for study and keep a good documentation)
-- Diagram architecture (more for study)
+## Architecture Overview
 
-## Documentation Index
+`apis/OpenEcommerceCore` hosts `Core.API` and **10 bounded-context modules** under `apis/OpenEcommerceCore/modules/`:
 
-You can already see some documentation made and in progress by navigating in the docs pages, but for a more structured way here is a index i think is good to go.
+| Module | Responsibilities |
+| :--- | :--- |
+| `Core.Modules.UserAccess` | Collaborator and client IAM, OIDC/JWT policy enforcement, session and permission management. |
+| `Core.Modules.Stock` | Product catalog, brands, measure units, tags, inventory reservations, and restock demands. |
+| `Core.Modules.HumanResources` | Collaborator directory, contracts, roles, and organizational operations. |
+| `Core.Modules.Customers` | Customer master data, delivery address books, and interaction history. |
+| `Core.Modules.Ordering` | Shopping cart lifecycle, checkout orchestration, and compensating stock release on payment refusal. |
+| `Core.Modules.Shipping` | Shipment lifecycle, route waypoints, delivery PIN verification, and courier tracking. |
+| `Core.Modules.Invoicing` | Invoice generation and fiscal document workflows. |
+| `Core.Modules.Finance` | Departmental budgets, procurement clearances, and accounts payable settlements. |
+| `Core.Modules.Audit` | Append-only audit ledger subscribing to cross-module integration events. |
+| `Core.Modules.Shared` | Cross-module commands, integration events, shared result types, and domain constants. |
 
-1. [Communication Architecture of the project](docs/core-api/communication-architeture.md)
+### Key Technical Decisions
 
-2. User Access Module
+- **Bounded Context Isolation:** Modules have zero direct project or `DbContext` references to one another; cross-module communication uses `WolverineFx` commands and integration events over `RabbitMQ`.
+- **Architecture Enforcement:** `Core.Architecture.Tests` (`NetArchTest.Rules`) enforces module independence, naming rules, and persistence boundaries automatically.
+- **Identity & Auth:** `Core.API` validates OIDC JWT Bearer tokens issued by Keycloak, including native Linux loopback OIDC sign-in in the Flutter desktop client (`apps/open_ecommerce_front`).
 
-   1. [User Access Definition](docs/core-api/modules/user-access/user-access-definition.md)
-   2. [User Access Domain Entities](docs/core-api/modules/user-access/user-access-domain-entities.md)
-   3. [User Access Use Cases](docs/core-api/modules/user-access/user-access-use-cases.md)
+## Running Tests
 
-3. Stock Module
+### 1. Offline Unit & Architecture Tests (No External Infrastructure Required)
 
-   1. [Stock Definition](docs/core-api/modules/stock/stock-definition.md)
-   2. [Stock Domain Entities](docs/core-api/modules/stock/stock-domain-entities.md)
-   3. [Stock Use Cases](docs/core-api/modules/stock/stock-use-cases.md)
+#### .NET (Architecture + 9 Module Test Suites — 299 tests)
 
-4. Human Resources Module
+Run all offline `.NET` tests (excluding `Core.Integration.Tests` and `Core.Persistence.IntegrationTests`):
 
-   1. [Human Resources Definition](docs/core-api/modules/human-resources/human-resources-definition.md)
-   2. [Human Resources Domain Entities](docs/core-api/modules/human-resources/human-resources-domain-entities.md)
-   3. [Human Resources Use Cases](docs/core-api/modules/human-resources/human-resouces-use-cases.md)
+```bash
+dotnet test apis/OpenEcommerceCore/OpenEcommerceCore.sln \
+  --filter "FullyQualifiedName!~Core.Integration.Tests&FullyQualifiedName!~Core.Persistence.IntegrationTests" \
+  --logger "console;verbosity=minimal"
+```
 
-## Technologies to be used
+#### Flutter (Web / Linux / Mobile Client — 139 tests)
 
-### Backend
+```bash
+cd apps/open_ecommerce_front
+flutter pub get
+flutter analyze --no-fatal-infos
+flutter test --coverage
+```
 
-1. [.NET 6](#) (LTS)
-2. [ASPNET 6](#)
+### 2. Persistence & Outbox Integration Tests (Testcontainers)
 
-#### Some Libraries
+`apis/OpenEcommerceCore/tests/Core.Persistence.IntegrationTests` uses `Testcontainers.PostgreSql` (`postgres:17-alpine`) and `Testcontainers.RabbitMq` (`rabbitmq:4.4-alpine`), pinned by `@sha256` digest, to verify EF Core persistence (`AuditContext`) and Wolverine PostgreSQL outbox + RabbitMQ event delivery:
 
-- [MediatR](#)
-  Used to implement the mediator pattern and decouple dependencies between modules for handling requests
+```bash
+dotnet test apis/OpenEcommerceCore/tests/Core.Persistence.IntegrationTests/Core.Persistence.IntegrationTests.csproj -c Release
+```
 
-- [MassTransit](#)
-  Used To Implement a communication between modules using messaging, this reduces coupling between modules and helps to migrate a module from the modular monolith to a microservices since all internal system communication gonna happen using a thirty service like RabbitMq for example
+### 3. Isolated Checkout Integration Tests (Full Compose Stack)
 
-- [Fluent Validation](#)
-  Used to automatically validate requests till it don't depends of external services or database connection, it helps to create a more secure system and facilitate the development of the system + code complexity since most validations will be handled by the library
+`apis/OpenEcommerceCore/tests/Core.Integration.Tests` exercises end-to-end checkout flows against a dedicated isolated environment (PostgreSQL, RabbitMQ, Azurite, Keycloak, and scenario doubles) and requires `OPEN_ECOMMERCE_ISOLATED_CHECKOUT=1`:
 
-- [Entity Framework](#)
-  Used to Map Entities to database, query then, manage database connections, and related database communication, it also provides a protection for sql injection and more features expected for a ORM
+```bash
+OPEN_ECOMMERCE_ISOLATED_CHECKOUT=1 dotnet test apis/OpenEcommerceCore/tests/Core.Integration.Tests/Core.Integration.Tests.csproj
+```
 
-- [NSubstitute](#)
-  Used to Mock Data used in Tests, it make the development of tests more fast since is easy to abstract code dependencies that depends on virtual methods or interfaces.
+## CI Pipeline
 
-- [XUnit](#)
-  Used to Define Test Cases and test then.
+The GitHub Actions workflow (`.github/workflows/ci.yml`) runs with least-privilege `contents: read` permissions:
 
-- [Fluent Assertion](#)
-  Used to Validate Data using the Fluent Design it is used to validate the tests expected results
+1. **`api`**: Restores and builds `OpenEcommerceCore.sln` (`-warnaserror`), runs the 299 offline unit and architecture tests with `XPlat Code Coverage`, audits NuGet dependencies (`--vulnerable --include-transitive`), and uploads `api-tests-and-coverage`.
+2. **`integration`**: Runs `Core.Persistence.IntegrationTests` with Testcontainers (`postgres:17-alpine` and `rabbitmq:4.4-alpine`) and uploads `integration-tests-and-coverage`.
+3. **`flutter`**: Runs `flutter analyze --no-fatal-infos`, `flutter test --coverage` (139 tests), and uploads `flutter-coverage` (`lcov.info`).
+4. **`dependency-review`**: Runs `actions/dependency-review-action` on pull requests (`fail-on-severity: high`, gating).
 
-- [MockQueryable NSubstitute](#)
-  Used to Mock the database Context abstraction of efCore, since it simplifies the process of mocking the database this library specific with EfCore, but it works with other mocking libraries to.
-  It Mocks the Database using a InMemory Alternative for tests.
+### Scope Decisions (E2E Web & Performance)
 
-### Frontend
+- **`e2e-web` (Playwright) excluded from initial CI:** End-to-end browser tests require the full Docker Compose stack (PostgreSQL, RabbitMQ, Azurite, Keycloak realm import, Moto, scenario doubles, `Core.API`, and Flutter web build), which exceeds the lightweight PR gate budget and is deferred to a dedicated compose-backed E2E workflow.
+- **Performance scenario decision:** No synthetic microbenchmark is published in CI. The platform's critical paths are transactional modular-monolith workflows (EF Core + Wolverine outbox + RabbitMQ + OIDC), where shared CI runner loopback/IPC variance outweighs any regression signal; meaningful load testing belongs to a dedicated staging environment with the full compose stack.
 
-It is expected to have two frontend one for administration supports that is a SPA, since SEO is not required for a internal system and other that supports SSR and SSG because it will be where sales happen and SSO, Scalability and cache is very necessary in those cases.
+### Container Image Digests
 
-Since this consideration the technologies proposed are the following
+All `Dockerfile` and Compose images are pinned by tag and `@sha256` digest (`apis/OpenEcommerceCore/Dockerfile`, `apis/OpenEcommerceCore/docker-compose.yml`, and `services/scenario-doubles/compose.yaml`), including `motoserver/moto:5.1.21`.
 
-- SPA -> [Angular](#) or [ReactJS](#)
-- SSR and SSG -> [NextJS](#)
+## Documentation
 
-### Infrastructure
-
-For the time this readme have been wrote, this are the following technologies
-
-- [Docker](#)
-  Used to make development dependencies like the Database.
-
-Is good to say that is needed to implement a docker-compose.yml file for dependencies building and as infrastructure documentation, and a DOCKERFILE for building the project and as Infrastructure Documentation to.
+- [Communication Architecture](docs/core-api/communication-architeture.md)
+- [OpenAPI Specification](docs/openapi/openapi.json)
+- [Showcase Manual](docs/SHOWCASE_MANUAL.md)
+- [Zero-Data Web/Android/GPS Test Plan](docs/zero-data-web-android-gps-test-plan.md)
+- [Local Commerce & Delivery Acceptance Guide](docs/local-commerce-delivery-acceptance.md)
+- [Android Debug Setup](docs/android-debug-setup.md)

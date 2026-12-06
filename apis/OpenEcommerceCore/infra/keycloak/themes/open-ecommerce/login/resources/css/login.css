@@ -1,0 +1,187 @@
+@font-face {
+  font-family: Inter;
+  src: url("../fonts/inter-latin.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+/* Tokens mirror Flutter AppColors, AppLayout and AppTypography. */
+:root {
+  --oe-bg: #f8fafc;
+  --oe-surface: #ffffff;
+  --oe-elevated: #f1f5f9;
+  --oe-border: #e2e8f0;
+  --oe-control-border: #cbd5e1;
+  --oe-text: #0f172a;
+  --oe-muted: #475569;
+  --oe-primary: #6366f1;
+  --oe-action: #4338ca;
+  --oe-action-hover: #3730a3;
+  --oe-error: #b91c1c;
+  --oe-error-bg: #fef2f2;
+  --oe-focus: #6366f1;
+  --oe-font: Inter, system-ui, sans-serif;
+  --oe-card-radius: 12px;
+  --oe-control-radius: 8px;
+  --oe-control-height: 40px;
+  --oe-page-padding: 16px;
+  --oe-card-padding: 20px;
+  --oe-gap: 12px;
+}
+
+@media (min-width: 1000px) {
+  :root { --oe-page-padding: 28px; }
+}
+
+body,
+.login-pf body,
+.pf-v5-c-login {
+  background: var(--oe-bg);
+  color: var(--oe-text);
+  font: 400 15px/1.5 var(--oe-font);
+}
+
+.pf-v5-c-login__container {
+  width: min(100%, 460px);
+  margin-inline: auto;
+  padding-inline: var(--oe-page-padding);
+  box-sizing: border-box;
+}
+
+#kc-header-wrapper {
+  padding: 20px 0 var(--oe-gap);
+  color: var(--oe-text);
+  font: 700 28px/1.2 var(--oe-font);
+  letter-spacing: -0.8px;
+  text-align: center;
+  text-transform: none;
+}
+
+.card-pf,
+.pf-v5-c-login__main {
+  padding: var(--oe-card-padding);
+  border: 1px solid var(--oe-border);
+  border-radius: var(--oe-card-radius);
+  box-shadow: none;
+  background: var(--oe-surface);
+  color: var(--oe-text);
+}
+
+.pf-v5-c-login__main-header,
+.pf-v5-c-login__main-body,
+.pf-v5-c-login__main-footer { padding: 0; }
+
+#kc-page-title {
+  color: var(--oe-text);
+  font: 600 22px/1.3 var(--oe-font);
+  letter-spacing: -0.5px;
+}
+
+.pf-v5-c-form { gap: var(--oe-gap); }
+
+.pf-v5-c-form__label-text {
+  color: var(--oe-muted);
+  font: 600 13px/1.4 var(--oe-font);
+}
+
+.pf-v5-c-form-control,
+.pf-v5-c-form-control::before,
+.pf-v5-c-form-control::after {
+  background: transparent;
+  border: 0;
+}
+
+.pf-v5-c-form-control > :is(input, select, textarea),
+input.pf-c-form-control {
+  min-height: var(--oe-control-height);
+  padding: 8px 12px;
+  border: 1px solid var(--oe-control-border);
+  border-radius: var(--oe-control-radius);
+  background: var(--oe-surface);
+  color: var(--oe-text);
+  font: inherit;
+}
+
+.pf-v5-c-input-group .pf-v5-c-form-control > input {
+  border-start-end-radius: 0;
+  border-end-end-radius: 0;
+}
+
+.pf-v5-c-input-group .pf-v5-c-button.pf-m-control {
+  min-width: var(--oe-control-height);
+  min-height: var(--oe-control-height);
+  border: 1px solid var(--oe-control-border);
+  border-inline-start: 0;
+  border-start-end-radius: var(--oe-control-radius);
+  border-end-end-radius: var(--oe-control-radius);
+  background: var(--oe-elevated);
+  color: var(--oe-muted);
+}
+
+.pf-v5-c-input-group .pf-v5-c-button.pf-m-control::after { border: 0; }
+
+#kc-login,
+.pf-v5-c-button.pf-m-primary,
+.btn-primary {
+  min-height: var(--oe-control-height);
+  border-radius: var(--oe-control-radius);
+  background: var(--oe-action);
+  color: #fff;
+  font: 600 15px/1.4 var(--oe-font);
+}
+
+:is(#kc-login, .pf-v5-c-button.pf-m-primary, .btn-primary):hover:not(:disabled) {
+  background: var(--oe-action-hover);
+}
+
+:is(#kc-login, .pf-v5-c-button):disabled {
+  background: var(--oe-elevated);
+  color: var(--oe-muted);
+}
+
+.pf-v5-c-login :is(input, select, textarea, button, a):focus-visible {
+  position: relative;
+  z-index: 1;
+  outline: 2px solid var(--oe-focus);
+  outline-offset: 2px;
+}
+
+.pf-v5-c-form-control > [aria-invalid="true"],
+.pf-v5-c-form-control.pf-m-error > input {
+  border-color: var(--oe-error);
+}
+
+.pf-v5-c-helper-text__item.pf-m-error,
+.pf-v5-c-login .kc-feedback-text.pf-m-error,
+#input-error,
+#input-error-otp-code { color: var(--oe-error); }
+
+.pf-v5-c-alert.pf-m-danger {
+  border-color: var(--oe-error);
+  border-radius: var(--oe-control-radius);
+  background: var(--oe-error-bg);
+  color: var(--oe-error);
+}
+
+.pf-v5-c-login a { color: var(--oe-action); }
+
+#kc-totp-secret-qr-code {
+  display: block;
+  max-width: 100%;
+  margin: var(--oe-gap) auto;
+  padding: var(--oe-gap);
+  border: 1px solid var(--oe-border);
+  border-radius: var(--oe-card-radius);
+  background: #fff;
+}
+
+#kc-totp-secret-key {
+  overflow-wrap: anywhere;
+  padding: 6px 10px;
+  border: 1px solid var(--oe-border);
+  border-radius: var(--oe-control-radius);
+  background: var(--oe-elevated);
+  color: var(--oe-text);
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+}
