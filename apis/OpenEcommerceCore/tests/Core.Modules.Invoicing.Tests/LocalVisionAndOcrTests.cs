@@ -1,3 +1,5 @@
+using System;
+using System.IO;
 using System.Threading;
 using System.Threading.Tasks;
 using Core.Modules.Invoicing.Application.Services;
@@ -79,18 +81,35 @@ public class LocalVisionAndOcrTests
     }
 
     [Fact]
-    public void LocalTesseractAdapter_DetectsArchLinuxInstallation()
+    public void LocalTesseractAdapter_ReportsInstalled_WhenEnabledAndBinaryExists()
     {
-        var options = new LocalTesseractOptions
+        var binary = Path.GetTempFileName();
+        try
         {
-            BinaryPath = "/usr/bin/tesseract",
-            Enabled = true
-        };
+            var adapter = new LocalTesseractAdapter(new LocalTesseractOptions { BinaryPath = binary, Enabled = true });
 
-        var adapter = new LocalTesseractAdapter(options);
+            adapter.IsInstalled.ShouldBeTrue();
+        }
+        finally
+        {
+            File.Delete(binary);
+        }
+    }
 
-        // On this Arch Linux environment, /usr/bin/tesseract is physically installed!
-        adapter.IsInstalled.ShouldBeTrue();
+    [Fact]
+    public void LocalTesseractAdapter_ReportsNotInstalled_WhenBinaryIsMissingOrDisabled()
+    {
+        var missing = Path.Combine(Path.GetTempPath(), $"missing-{Guid.NewGuid():N}");
+        var existing = Path.GetTempFileName();
+        try
+        {
+            new LocalTesseractAdapter(new LocalTesseractOptions { BinaryPath = missing, Enabled = true }).IsInstalled.ShouldBeFalse();
+            new LocalTesseractAdapter(new LocalTesseractOptions { BinaryPath = existing, Enabled = false }).IsInstalled.ShouldBeFalse();
+        }
+        finally
+        {
+            File.Delete(existing);
+        }
     }
 
     [Fact]
