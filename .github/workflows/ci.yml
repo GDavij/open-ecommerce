@@ -158,7 +158,7 @@ jobs:
         with:
           persist-credentials: false
       - name: Build Docker image (no push)
-        run: docker build -t open-ecommerce-api:ci -f apis/OpenEcommerceCore/Dockerfile apis/OpenEcommerceCore
+        run: docker build -t open-ecommerce-api:ci -f apis/OpenEcommerceCore/Dockerfile .
       - name: Scan Docker image with Trivy (fixable HIGH/CRITICAL)
         uses: aquasecurity/trivy-action@v0.36.0
         with:
