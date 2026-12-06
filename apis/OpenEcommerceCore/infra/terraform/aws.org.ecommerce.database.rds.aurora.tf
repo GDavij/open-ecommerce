@@ -15,10 +15,11 @@ resource "aws_security_group" "aurora" {
   }
 
   egress {
+    description = "Outbound within VPC only"
     from_port   = 0
     to_port     = 0
     protocol    = "-1"
-    cidr_blocks = ["0.0.0.0/0"]
+    cidr_blocks = [aws_vpc.main.cidr_block]
   }
 
   tags = {
@@ -45,6 +46,7 @@ resource "aws_rds_cluster" "aurora" {
   master_password        = var.db_master_password
   db_subnet_group_name   = aws_db_subnet_group.aurora.name
   vpc_security_group_ids = [aws_security_group.aurora.id]
+  storage_encrypted      = true
   skip_final_snapshot    = true
 
   serverlessv2_scaling_configuration {

@@ -27,7 +27,7 @@ resource "aws_security_group" "alb" {
     from_port   = 0
     to_port     = 0
     protocol    = "-1"
-    cidr_blocks = ["0.0.0.0/0"]
+    cidr_blocks = [aws_vpc.main.cidr_block]
   }
 
   tags = {
@@ -35,13 +35,15 @@ resource "aws_security_group" "alb" {
   }
 }
 
+# trivy:ignore:AVD-AWS-0053 Intentional public edge ALB for external storefront/API ingress.
 resource "aws_lb" "main" {
-  name               = "${var.app_name}-${var.environment}-alb"
-  internal           = false
-  load_balancer_type = "application"
-  security_groups    = [aws_security_group.alb.id]
-  subnets            = aws_subnet.public[*].id
-  idle_timeout       = 300 # Tuned for Server-Sent Events (/stream) and WebSockets
+  name                       = "${var.app_name}-${var.environment}-alb"
+  internal                   = false
+  load_balancer_type         = "application"
+  drop_invalid_header_fields = true
+  security_groups            = [aws_security_group.alb.id]
+  subnets                    = aws_subnet.public[*].id
+  idle_timeout               = 300 # Tuned for Server-Sent Events (/stream) and WebSockets
 
   tags = {
     Name = "${var.app_name}-${var.environment}-alb"
@@ -77,7 +79,12 @@ resource "aws_lb_listener" "http" {
   protocol          = "HTTP"
 
   default_action {
-    type             = "forward"
-    target_group_arn = aws_lb_target_group.api.arn
+    type = "redirect"
+
+    redirect {
+      port        = "443"
+      protocol    = "HTTPS"
+      status_code = "HTTP_301"
+    }
   }
 }
