@@ -19,6 +19,28 @@ namespace Core.Persistence.IntegrationTests;
 [Collection(MessagingInfraCollection.Name)]
 public sealed class AuditPersistenceAndOutboxIntegrationTests(MessagingInfraFixture fixture)
 {
+    private static async Task EnsureAuditSchemaAsync(AuditContext db)
+    {
+        await db.Database.EnsureCreatedAsync();
+        await db.Database.ExecuteSqlRawAsync("""
+            CREATE TABLE IF NOT EXISTS "AuditLogs" (
+                "Id" uuid PRIMARY KEY,
+                "TimestampUtc" timestamp with time zone NOT NULL,
+                "ModuleName" varchar(100) NOT NULL,
+                "Action" varchar(150) NOT NULL,
+                "ActorId" uuid NULL,
+                "ActorType" varchar(50) NOT NULL,
+                "IpAddress" varchar(45) NULL,
+                "DetailsJson" text NOT NULL,
+                "CorrelationId" uuid NULL
+            );
+            CREATE INDEX IF NOT EXISTS "IX_AuditLogs_TimestampUtc" ON "AuditLogs" ("TimestampUtc");
+            CREATE INDEX IF NOT EXISTS "IX_AuditLogs_ModuleName" ON "AuditLogs" ("ModuleName");
+            CREATE INDEX IF NOT EXISTS "IX_AuditLogs_Action" ON "AuditLogs" ("Action");
+            CREATE INDEX IF NOT EXISTS "IX_AuditLogs_ActorId" ON "AuditLogs" ("ActorId");
+            """);
+    }
+
     [Fact]
     public async Task AuditContext_ShouldPersistAndQueryAuditLogEntry_WhenBackedByPostgreSql()
     {
@@ -28,7 +50,7 @@ public sealed class AuditPersistenceAndOutboxIntegrationTests(MessagingInfraFixt
 
         await using (var setupContext = new AuditContext(options))
         {
-            await setupContext.Database.EnsureCreatedAsync();
+            await EnsureAuditSchemaAsync(setupContext);
         }
 
         var correlationId = Guid.NewGuid();
@@ -102,7 +124,7 @@ public sealed class AuditPersistenceAndOutboxIntegrationTests(MessagingInfraFixt
             using (var schemaScope = host.Services.CreateScope())
             {
                 var db = schemaScope.ServiceProvider.GetRequiredService<AuditContext>();
-                await db.Database.EnsureCreatedAsync();
+                await EnsureAuditSchemaAsync(db);
             }
 
             var reservationId = Guid.NewGuid();
