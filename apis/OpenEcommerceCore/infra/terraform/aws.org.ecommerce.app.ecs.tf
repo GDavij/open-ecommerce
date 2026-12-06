@@ -20,15 +20,15 @@ module "ecs_fargate" {
   environment_variables = [
     {
       name  = "STOCK_POSTGRES_DATABASE"
-      value = "Host=${aws_rds_cluster.aurora.endpoint};Username=core_admin;Password=P@ssw0rdSecureProd123!;Database=openecommerce;SearchPath=stock"
+      value = "Host=${aws_rds_cluster.aurora.endpoint};Username=core_admin;Password=${var.db_master_password};Database=openecommerce;SearchPath=stock"
     },
     {
       name  = "USER_ACCESS_POSTGRES_DATABASE"
-      value = "Host=${aws_rds_cluster.aurora.endpoint};Username=core_admin;Password=P@ssw0rdSecureProd123!;Database=openecommerce;SearchPath=user_access"
+      value = "Host=${aws_rds_cluster.aurora.endpoint};Username=core_admin;Password=${var.db_master_password};Database=openecommerce;SearchPath=user_access"
     },
     {
       name  = "HUMAN_RESOURCES_POSTGRES_DATABASE"
-      value = "Host=${aws_rds_cluster.aurora.endpoint};Username=core_admin;Password=P@ssw0rdSecureProd123!;Database=openecommerce;SearchPath=human_resources"
+      value = "Host=${aws_rds_cluster.aurora.endpoint};Username=core_admin;Password=${var.db_master_password};Database=openecommerce;SearchPath=human_resources"
     },
     {
       name  = "AWS_SQS_PREFIX"

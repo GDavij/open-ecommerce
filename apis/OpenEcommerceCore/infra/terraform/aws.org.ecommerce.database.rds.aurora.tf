@@ -42,7 +42,7 @@ resource "aws_rds_cluster" "aurora" {
   engine_version         = "16.1"
   database_name          = "openecommerce"
   master_username        = "core_admin"
-  master_password        = "P@ssw0rdSecureProd123!" # Replace with AWS Secrets Manager in production
+  master_password        = var.db_master_password
   db_subnet_group_name   = aws_db_subnet_group.aurora.name
   vpc_security_group_ids = [aws_security_group.aurora.id]
   skip_final_snapshot    = true

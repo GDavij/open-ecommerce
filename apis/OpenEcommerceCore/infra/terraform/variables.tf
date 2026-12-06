@@ -81,3 +81,9 @@ variable "aurora_max_capacity" {
   description = "Aurora Serverless v2 maximum ACU capacity"
   default     = 16.0
 }
+
+variable "db_master_password" {
+  type        = string
+  description = "Master password for the Aurora PostgreSQL cluster"
+  sensitive   = true
+}
