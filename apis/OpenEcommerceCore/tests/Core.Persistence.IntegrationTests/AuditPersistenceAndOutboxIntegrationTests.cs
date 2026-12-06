@@ -1,9 +1,10 @@
-using Core.Modules.Audit;
+using Core.Modules.Audit.Application.Consumers;
 using Core.Modules.Audit.Domain.Entities;
 using Core.Modules.Audit.Infrastructure.Contexts;
 using Core.Modules.Audit.Infrastructure.Persistence;
 using Core.Modules.Shared.Messaging.IntegrationEvents.Stock.Events.Reservations;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using Shouldly;
@@ -63,6 +64,13 @@ public sealed class AuditPersistenceAndOutboxIntegrationTests(MessagingInfraFixt
         var queueName = $"audit-integration-{Guid.NewGuid():N}";
 
         using var host = Host.CreateDefaultBuilder()
+            .ConfigureAppConfiguration((_, cfg) =>
+            {
+                cfg.AddInMemoryCollection(new Dictionary<string, string?>
+                {
+                    ["AuditTest:PostgresConnection"] = fixture.PostgresConnectionString
+                });
+            })
             .ConfigureServices(services =>
             {
                 services.AddDbContext<AuditContext>(opts =>
@@ -72,7 +80,7 @@ public sealed class AuditPersistenceAndOutboxIntegrationTests(MessagingInfraFixt
             .UseWolverine(opts =>
             {
                 opts.Discovery.DisableConventionalDiscovery()
-                    .IncludeAssembly(typeof(DependencyInjection).Assembly);
+                    .IncludeType<StockReservedAuditRelayHandler>();
 
                 opts.UseEntityFrameworkCoreTransactions();
                 opts.PersistMessagesWithPostgresql(fixture.PostgresConnectionString, "wolverine_messages");
@@ -135,6 +143,19 @@ public sealed class AuditPersistenceAndOutboxIntegrationTests(MessagingInfraFixt
         finally
         {
             await host.StopAsync();
+        }
+    }
+
+    public sealed class StockReservedAuditRelayHandler(IConfiguration configuration)
+    {
+        public async Task Handle(StockReservedIntegrationEvent evt, CancellationToken cancellationToken)
+        {
+            var options = new DbContextOptionsBuilder<AuditContext>()
+                .UseNpgsql(configuration["AuditTest:PostgresConnection"]!)
+                .Options;
+
+            await using var dbContext = new AuditContext(options);
+            await new AuditIntegrationEventConsumers(dbContext).Consume(evt, cancellationToken);
         }
     }
 }

@@ -12,18 +12,35 @@ public sealed class MessagingInfraFixture : IAsyncLifetime
     public const string RabbitMqImage =
         "rabbitmq:4.4-alpine@sha256:c71e1fed771e837b535e8dc6f54f09b6048190b71e85003d02afc07e6542f0df";
 
-    private readonly PostgreSqlContainer _postgres = new PostgreSqlBuilder(PostgresImage).Build();
-    private readonly RabbitMqContainer _rabbitMq = new RabbitMqBuilder(RabbitMqImage).Build();
+    private static readonly string? ExternalPostgresConnection =
+        Environment.GetEnvironmentVariable("INTEGRATION_POSTGRES_CONNECTION");
 
-    public string PostgresConnectionString => _postgres.GetConnectionString();
-    public string RabbitMqConnectionString => _rabbitMq.GetConnectionString();
+    private static readonly string? ExternalRabbitMqConnection =
+        Environment.GetEnvironmentVariable("INTEGRATION_RABBITMQ_CONNECTION");
 
-    public Task InitializeAsync() => Task.WhenAll(_postgres.StartAsync(), _rabbitMq.StartAsync());
+    private readonly PostgreSqlContainer? _postgres = string.IsNullOrWhiteSpace(ExternalPostgresConnection)
+        ? new PostgreSqlBuilder(PostgresImage).Build()
+        : null;
+
+    private readonly RabbitMqContainer? _rabbitMq = string.IsNullOrWhiteSpace(ExternalRabbitMqConnection)
+        ? new RabbitMqBuilder(RabbitMqImage).Build()
+        : null;
+
+    public string PostgresConnectionString => ExternalPostgresConnection ?? _postgres!.GetConnectionString();
+    public string RabbitMqConnectionString => ExternalRabbitMqConnection ?? _rabbitMq!.GetConnectionString();
+
+    public Task InitializeAsync()
+    {
+        var tasks = new List<Task>(2);
+        if (_postgres is not null) tasks.Add(_postgres.StartAsync());
+        if (_rabbitMq is not null) tasks.Add(_rabbitMq.StartAsync());
+        return Task.WhenAll(tasks);
+    }
 
     public async Task DisposeAsync()
     {
-        await _rabbitMq.DisposeAsync();
-        await _postgres.DisposeAsync();
+        if (_rabbitMq is not null) await _rabbitMq.DisposeAsync();
+        if (_postgres is not null) await _postgres.DisposeAsync();
     }
 }
 
