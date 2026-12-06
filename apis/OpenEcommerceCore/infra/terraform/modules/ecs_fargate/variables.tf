@@ -15,6 +15,12 @@ variable "vpc_id" {
   description = "Target VPC ID"
 }
 
+variable "vpc_cidr" {
+  type        = string
+  description = "CIDR block of the target VPC"
+  default     = "10.0.0.0/16"
+}
+
 variable "private_subnet_ids" {
   type        = list(string)
   description = "List of private subnet IDs for Fargate container placement"
