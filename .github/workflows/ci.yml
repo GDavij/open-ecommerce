@@ -33,8 +33,10 @@ jobs:
           global-json-file: apis/OpenEcommerceCore/global.json
       - run: dotnet restore OpenEcommerceCore.sln
       - name: Build (warnings as errors)
+        id: build
         run: dotnet build OpenEcommerceCore.sln --no-restore -c Release -warnaserror
       - name: Offline unit and architecture tests with coverage
+        id: tests
         shell: bash
         # Core.Integration.Tests is excluded on purpose: it needs an isolated checkout environment
         # (OPEN_ECOMMERCE_ISOLATED_CHECKOUT=1) and is not part of the offline gate.
@@ -50,6 +52,7 @@ jobs:
           grep -E "^\s*(Failed |\[FAIL\]|Error Message|Failed!)" test-output.txt | head -40 | while read -r line; do echo "::error::${line}"; done
           exit $status
       - name: Vulnerability audit (direct and transitive)
+        id: audit
         shell: bash
         run: |
           dotnet list OpenEcommerceCore.sln package --vulnerable --include-transitive 2>&1 | tee vulnerabilities.txt
@@ -57,6 +60,14 @@ jobs:
             echo "::error::Vulnerable NuGet packages found"
             exit 1
           fi
+      - name: Failure diagnostics
+        if: failure()
+        shell: bash
+        run: |
+          for f in test-output.txt vulnerabilities.txt; do
+            [ -f "$f" ] && grep -vE "^\s*$" "$f" | tail -15 | while read -r line; do echo "::error title=$f::${line:0:200}"; done
+          done
+          echo "::error title=steps::build=${{ steps.build.outcome }} tests=${{ steps.tests.outcome }} audit=${{ steps.audit.outcome }}"
       - name: Summary
         if: always()
         run: |
