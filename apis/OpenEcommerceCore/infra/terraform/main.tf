@@ -20,3 +20,12 @@ terraform {
     encrypt        = true
   }
 }
+
+resource "aws_kms_key" "main" {
+  description         = "${var.app_name}-${var.environment} customer-managed encryption key"
+  enable_key_rotation = true
+
+  tags = {
+    Name = "${var.app_name}-${var.environment}-kms"
+  }
+}

@@ -47,6 +47,7 @@ resource "aws_rds_cluster" "aurora" {
   db_subnet_group_name   = aws_db_subnet_group.aurora.name
   vpc_security_group_ids = [aws_security_group.aurora.id]
   storage_encrypted      = true
+  kms_key_id             = aws_kms_key.main.arn
   skip_final_snapshot    = true
 
   serverlessv2_scaling_configuration {

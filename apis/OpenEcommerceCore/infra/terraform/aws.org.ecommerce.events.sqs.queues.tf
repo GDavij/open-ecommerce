@@ -2,8 +2,9 @@
 # Serverless Messaging: AWS SQS Queues & SNS Subscriptions
 # -----------------------------------------------------------------------------
 resource "aws_sqs_queue" "dlq" {
-  name       = "${var.app_name}-${var.environment}-dlq.fifo"
-  fifo_queue = true
+  name              = "${var.app_name}-${var.environment}-dlq.fifo"
+  fifo_queue        = true
+  kms_master_key_id = aws_kms_key.main.arn
 
   tags = {
     Name = "${var.app_name}-${var.environment}-dlq"
@@ -14,6 +15,7 @@ resource "aws_sqs_queue" "core" {
   name                        = "${var.app_name}-${var.environment}-core-messages.fifo"
   fifo_queue                  = true
   content_based_deduplication = true
+  kms_master_key_id           = aws_kms_key.main.arn
 
   redrive_policy = jsonencode({
     deadLetterTargetArn = aws_sqs_queue.dlq.arn
