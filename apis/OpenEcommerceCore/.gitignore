@@ -11,5 +11,3 @@ OpenEcommerceCore.sln.DotSettings.user
 **/*.tfstate
 **/*.tfstate.*
 **/.terraform.tfstate.lock.info
-
-

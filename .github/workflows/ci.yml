@@ -51,7 +51,8 @@ jobs:
             if [ "$code" -ne 0 ]; then echo "::error title=tests::$(basename "$project") exited with code $code"; status=1; fi
           done
           # Surface failures as annotations so they are visible without opening raw logs.
-          grep -E "^\s*(Failed |\[FAIL\]|Error Message|Failed!)" test-output.txt | head -40 | while read -r line; do echo "::error::${line}"; done
+          # grep exits 1 when nothing failed; with -e/pipefail that would fail the step, so tolerate it.
+          { grep -E "^\s*(Failed |\[FAIL\]|Error Message|Failed!)" test-output.txt || true; } | head -40 | while read -r line; do echo "::error::${line}"; done
           exit $status
       - name: Vulnerability audit (direct and transitive)
         id: audit
@@ -66,7 +67,7 @@ jobs:
         if: failure()
         shell: bash
         run: |
-          grep -E "(Passed|Failed)!|^\s+Failed |error [A-Z]+[0-9]+|Test Run Failed|No test is available" test-output.txt | head -40 | while read -r line; do echo "::error title=tests::${line:0:220}"; done
+          grep -E "Failed!|^\s+Failed |error [A-Z]+[0-9]+|Test Run Failed|No test is available" test-output.txt | head -40 | while read -r line; do echo "::error title=tests::${line:0:220}"; done
           grep -E "has the following vulnerable" vulnerabilities.txt | head -5 | while read -r line; do echo "::error title=audit::${line:0:200}"; done
           echo "::error title=steps::build=${{ steps.build.outcome }} tests=${{ steps.tests.outcome }} audit=${{ steps.audit.outcome }}"
       - name: Summary

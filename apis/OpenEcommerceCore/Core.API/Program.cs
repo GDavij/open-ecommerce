@@ -91,7 +91,7 @@ builder.Services.AddCors(options =>
             .AllowAnyHeader();
     });
 });
-    
+
 // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen(options =>
@@ -102,7 +102,7 @@ builder.Services.AddSwaggerGen(options =>
         Title = "Open Ecommerce Core API",
         Description = "Enterprise E-Commerce, PIM, Staff IAM & Back-Office ERP/CRM Platform API. Fully compatible with Bruno API Client and OpenAPI v3."
     });
-   
+
     options.DocInclusionPredicate((docName, apiDescription) => apiDescription.GroupName == docName);
 
     // Include all generated XML documentation files from all modules
@@ -138,7 +138,7 @@ builder.Services.AddSwaggerGen(options =>
     });
 });
 
-// Http Context Accessor 
+// Http Context Accessor
 builder.Services.AddHttpContextAccessor();
 
 // Authentication & OIDC Bearer
@@ -387,8 +387,8 @@ builder.Services.RegisterShippingModule();
 builder.Services.RegisterInvoicingModule();
 
 // OpenTelemetry & Observability configuration
-var otelServiceName = builder.Configuration["OTEL_SERVICE_NAME"] 
-    ?? Environment.GetEnvironmentVariable("OTEL_SERVICE_NAME") 
+var otelServiceName = builder.Configuration["OTEL_SERVICE_NAME"]
+    ?? Environment.GetEnvironmentVariable("OTEL_SERVICE_NAME")
     ?? "OpenEcommerce.Core.API";
 
 builder.Services.AddOpenTelemetry()
