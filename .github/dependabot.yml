@@ -1,0 +1,14 @@
+version: 2
+updates:
+  - package-ecosystem: nuget
+    directory: /apis/OpenEcommerceCore
+    schedule:
+      interval: weekly
+  - package-ecosystem: pub
+    directory: /apps/open_ecommerce_front
+    schedule:
+      interval: weekly
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly

@@ -133,7 +133,7 @@ services:
 
   aws-emulator:
     container_name: Core-AwsEmulator-0
-    image: docker.io/motoserver/moto:latest
+    image: docker.io/motoserver/moto:5.1.21
     ports:
       - "4566:5000"
     environment:
