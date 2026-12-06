@@ -1,87 +1,62 @@
-# Open E-commerce
+# Open Ecommerce
 
-This Project is a simple project that aims to create a basic E-commerce Domain that is structured as a modular monolith, but with focus on concepts like
+A Modular Monolith e-commerce and logistics platform built with **.NET 10 LTS** (C# 14), **WolverineFx**, **Entity Framework Core 10** (PostgreSQL), **RabbitMQ**, **Keycloak** (OIDC), and a **Flutter** client application (Web, Linux, and Mobile).
 
-- Messaging
-- System Communication
-- Integration Events
-- Bounded Contexts
-- CQRS (Command Query responsibility segregation)
-- Project documentation (more for study and keep a good documentation)
-- Diagram architecture (more for study)
+## Architecture Overview
 
-## Documentation Index
+`apis/OpenEcommerceCore` hosts `Core.API` and **10 bounded-context modules** under `apis/OpenEcommerceCore/modules/`:
 
-You can already see some documentation made and in progress by navigating in the docs pages, but for a more structured way here is a index i think is good to go.
+| Module | Responsibilities |
+| :--- | :--- |
+| `Core.Modules.UserAccess` | Collaborator and client IAM, OIDC/JWT policy enforcement, session and permission management. |
+| `Core.Modules.Stock` | Product catalog, brands, measure units, tags, inventory reservations, and restock demands. |
+| `Core.Modules.HumanResources` | Collaborator directory, contracts, roles, and organizational operations. |
+| `Core.Modules.Customers` | Customer master data, delivery address books, and interaction history. |
+| `Core.Modules.Ordering` | Shopping cart lifecycle, checkout orchestration, and compensating stock release on payment refusal. |
+| `Core.Modules.Shipping` | Shipment lifecycle, route waypoints, delivery PIN verification, and courier tracking. |
+| `Core.Modules.Invoicing` | Invoice generation and fiscal document workflows. |
+| `Core.Modules.Finance` | Departmental budgets, procurement clearances, and accounts payable settlements. |
+| `Core.Modules.Audit` | Append-only audit ledger subscribing to cross-module integration events. |
+| `Core.Modules.Shared` | Cross-module commands, integration events, shared result types, and domain constants. |
 
-1. [Communication Architecture of the project](docs/core-api/communication-architeture.md)
+### Key Technical Decisions
 
-2. User Access Module
+- **Bounded Context Isolation:** Modules have zero direct project or `DbContext` references to one another; cross-module communication uses `WolverineFx` commands and integration events over `RabbitMQ`.
+- **Architecture Enforcement:** `Core.Architecture.Tests` (`NetArchTest.Rules`) enforces module independence, naming rules, and persistence boundaries automatically.
+- **Identity & Auth:** `Core.API` validates OIDC JWT Bearer tokens issued by Keycloak, including native Linux loopback OIDC sign-in in the Flutter desktop client (`apps/open_ecommerce_front`).
 
-   1. [User Access Definition](docs/core-api/modules/user-access/user-access-definition.md)
-   2. [User Access Domain Entities](docs/core-api/modules/user-access/user-access-domain-entities.md)
-   3. [User Access Use Cases](docs/core-api/modules/user-access/user-access-use-cases.md)
+## Running Tests
 
-3. Stock Module
+### 1. Offline Unit & Architecture Tests (No External Infrastructure Required)
 
-   1. [Stock Definition](docs/core-api/modules/stock/stock-definition.md)
-   2. [Stock Domain Entities](docs/core-api/modules/stock/stock-domain-entities.md)
-   3. [Stock Use Cases](docs/core-api/modules/stock/stock-use-cases.md)
+#### .NET (Architecture + 9 Module Test Suites)
 
-4. Human Resources Module
+Run all offline `.NET` tests (excluding `Core.Integration.Tests`, which requires PostgreSQL and RabbitMQ):
 
-   1. [Human Resources Definition](docs/core-api/modules/human-resources/human-resources-definition.md)
-   2. [Human Resources Domain Entities](docs/core-api/modules/human-resources/human-resources-domain-entities.md)
-   3. [Human Resources Use Cases](docs/core-api/modules/human-resources/human-resouces-use-cases.md)
+```bash
+dotnet test apis/OpenEcommerceCore/OpenEcommerceCore.sln \
+  --filter "FullyQualifiedName!~Core.Integration.Tests" \
+  --logger "console;verbosity=minimal"
+```
 
-## Technologies to be used
+#### Flutter (Web / Linux / Mobile Client)
 
-### Backend
+```bash
+cd apps/open_ecommerce_front
+flutter test --no-pub
+```
 
-1. [.NET 6](#) (LTS)
-2. [ASPNET 6](#)
+### 2. Integration Tests (Requires PostgreSQL & RabbitMQ)
 
-#### Some Libraries
+`apis/OpenEcommerceCore/tests/Core.Integration.Tests` exercises real database persistence and messaging transport and requires local Docker/Compose services (PostgreSQL, RabbitMQ, Azurite, Keycloak) to be running:
 
-- [MediatR](#)
-  Used to implement the mediator pattern and decouple dependencies between modules for handling requests
+```bash
+dotnet test apis/OpenEcommerceCore/tests/Core.Integration.Tests/Core.Integration.Tests.csproj
+```
 
-- [MassTransit](#)
-  Used To Implement a communication between modules using messaging, this reduces coupling between modules and helps to migrate a module from the modular monolith to a microservices since all internal system communication gonna happen using a thirty service like RabbitMq for example
+## Documentation
 
-- [Fluent Validation](#)
-  Used to automatically validate requests till it don't depends of external services or database connection, it helps to create a more secure system and facilitate the development of the system + code complexity since most validations will be handled by the library
-
-- [Entity Framework](#)
-  Used to Map Entities to database, query then, manage database connections, and related database communication, it also provides a protection for sql injection and more features expected for a ORM
-
-- [NSubstitute](#)
-  Used to Mock Data used in Tests, it make the development of tests more fast since is easy to abstract code dependencies that depends on virtual methods or interfaces.
-
-- [XUnit](#)
-  Used to Define Test Cases and test then.
-
-- [Fluent Assertion](#)
-  Used to Validate Data using the Fluent Design it is used to validate the tests expected results
-
-- [MockQueryable NSubstitute](#)
-  Used to Mock the database Context abstraction of efCore, since it simplifies the process of mocking the database this library specific with EfCore, but it works with other mocking libraries to.
-  It Mocks the Database using a InMemory Alternative for tests.
-
-### Frontend
-
-It is expected to have two frontend one for administration supports that is a SPA, since SEO is not required for a internal system and other that supports SSR and SSG because it will be where sales happen and SSO, Scalability and cache is very necessary in those cases.
-
-Since this consideration the technologies proposed are the following
-
-- SPA -> [Angular](#) or [ReactJS](#)
-- SSR and SSG -> [NextJS](#)
-
-### Infrastructure
-
-For the time this readme have been wrote, this are the following technologies
-
-- [Docker](#)
-  Used to make development dependencies like the Database.
-
-Is good to say that is needed to implement a docker-compose.yml file for dependencies building and as infrastructure documentation, and a DOCKERFILE for building the project and as Infrastructure Documentation to.
+- [Communication Architecture](docs/core-api/communication-architeture.md)
+- [OpenAPI Specification](docs/openapi/openapi.json)
+- [Showcase Manual](docs/SHOWCASE_MANUAL.md)
+- [Zero-Data Web/Android/GPS Test Plan](docs/zero-data-web-android-gps-test-plan.md)

@@ -1,0 +1,119 @@
+{
+  "verifiedAt": "2026-11-22T20:27:15.751Z",
+  "browser": "Personal Chrome via Browser MCP 2.5.0",
+  "url": "http://127.0.0.1:8080/",
+  "bundleSha256": "47ed10316af781e5d933f5da9fa2ba8d0f8150250f8449b02748e0d8b92d5031",
+  "checks": [
+    {
+      "profile": "administrator",
+      "realmRole": "Administrator",
+      "visibleWorkspace": "Administration",
+      "otherWorkspaceButtonsAbsent": true,
+      "tenantSwitchAvailable": true,
+      "workspaceMounted": true
+    },
+    {
+      "profile": "executive",
+      "realmRole": "Executive",
+      "visibleWorkspace": "Dashboard",
+      "otherWorkspaceButtonsAbsent": true,
+      "tenantSwitchAvailable": false,
+      "workspaceMounted": true
+    },
+    {
+      "profile": "financeManager",
+      "realmRole": "FinanceManager",
+      "visibleWorkspace": "Finance & Treasury",
+      "otherWorkspaceButtonsAbsent": true,
+      "tenantSwitchAvailable": false,
+      "workspaceMounted": true
+    },
+    {
+      "profile": "logisticsLead",
+      "realmRole": "LogisticsManager",
+      "visibleWorkspace": "Logistics Fleet",
+      "otherWorkspaceButtonsAbsent": true,
+      "tenantSwitchAvailable": false,
+      "workspaceMounted": true
+    },
+    {
+      "profile": "courierDriver",
+      "realmRole": "Driver",
+      "visibleWorkspace": "Courier Cockpit",
+      "otherWorkspaceButtonsAbsent": true,
+      "tenantSwitchAvailable": false,
+      "workspaceMounted": true
+    },
+    {
+      "profile": "warehouseManager",
+      "realmRole": "StockManager",
+      "visibleWorkspace": "Inventory & Stock",
+      "otherWorkspaceButtonsAbsent": true,
+      "workspaceMounted": true,
+      "tenantSwitchAvailable": false
+    },
+    {
+      "profile": "hrDirector",
+      "realmRole": "HRManager",
+      "visibleWorkspace": "Human Resources",
+      "otherWorkspaceButtonsAbsent": true,
+      "workspaceMounted": true,
+      "tenantSwitchAvailable": false
+    },
+    {
+      "profile": "salesOperator",
+      "realmRole": "CustomerManager",
+      "visibleWorkspace": "Orders & Saga",
+      "otherWorkspaceButtonsAbsent": true,
+      "workspaceMounted": true,
+      "tenantSwitchAvailable": false
+    },
+    {
+      "profile": "fiscalSpecialist",
+      "realmRole": "FiscalManager",
+      "visibleWorkspace": "Fiscal & NF-e",
+      "otherWorkspaceButtonsAbsent": true,
+      "workspaceMounted": true,
+      "tenantSwitchAvailable": false
+    },
+    {
+      "profile": "customer",
+      "realmRole": "Customer",
+      "visibleWorkspace": "B2C Storefront",
+      "otherWorkspaceButtonsAbsent": true,
+      "workspaceMounted": true,
+      "tenantSwitchAvailable": false
+    },
+    {
+      "profile": "billingManager",
+      "realmRole": "BillingManager",
+      "visibleWorkspace": "SaaS Plans & Quotas",
+      "otherWorkspaceButtonsAbsent": true,
+      "workspaceMounted": true,
+      "tenantSwitchAvailable": false
+    },
+    {
+      "profile": "developer",
+      "realmRole": "Developer",
+      "visibleWorkspace": "Developer Console",
+      "otherWorkspaceButtonsAbsent": true,
+      "workspaceMounted": true,
+      "tenantSwitchAvailable": false
+    },
+    {
+      "profile": "auditor",
+      "realmRole": "Auditor",
+      "visibleWorkspace": "Audit Ledger",
+      "otherWorkspaceButtonsAbsent": true,
+      "workspaceMounted": true,
+      "tenantSwitchAvailable": false
+    }
+  ],
+  "administratorPermissionsReadOnly": {
+    "visibleSwitches": 11,
+    "allDisabled": true,
+    "resetDisabled": true
+  },
+  "realPhoneTest": false,
+  "deviceGpsStarted": false
+}

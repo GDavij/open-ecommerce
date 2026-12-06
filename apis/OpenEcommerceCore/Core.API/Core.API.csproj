@@ -1,25 +1,47 @@
 <Project Sdk="Microsoft.NET.Sdk.Web">
 
     <PropertyGroup>
-        <TargetFramework>net6.0</TargetFramework>
+        <TargetFramework>net10.0</TargetFramework>
         <Nullable>enable</Nullable>
         <ImplicitUsings>enable</ImplicitUsings>
+        <GenerateDocumentationFile>true</GenerateDocumentationFile>
+        <NoWarn>$(NoWarn);1591</NoWarn>
     </PropertyGroup>
 
     <ItemGroup>
-        <PackageReference Include="Swashbuckle.AspNetCore" Version="6.5.0"/>
+        <PackageReference Include="AWS.Logger.AspNetCore" Version="4.0.2" />
+        <PackageReference Include="AWSSDK.Extensions.NETCore.Setup" Version="4.0.102.7" />
+        <PackageReference Include="AWSSDK.SimpleNotificationService" Version="4.0.100.22" />
+        <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="10.0.0" />
+        <PackageReference Include="Npgsql.OpenTelemetry" Version="10.0.3" />
+        <PackageReference Include="OpenTelemetry" Version="1.20.1" />
+        <PackageReference Include="OpenTelemetry.Contrib.Extensions.AWSXRay" Version="1.2.0" />
+        <PackageReference Include="OpenTelemetry.Exporter.OpenTelemetryProtocol" Version="1.20.1" />
+        <PackageReference Include="OpenTelemetry.Exporter.Prometheus.AspNetCore" Version="1.20.1-beta.1" />
+        <PackageReference Include="OpenTelemetry.Extensions.Hosting" Version="1.20.1" />
+        <PackageReference Include="OpenTelemetry.Instrumentation.AspNetCore" Version="1.20.1" />
+        <PackageReference Include="OpenTelemetry.Instrumentation.EntityFrameworkCore" Version="1.20.1-beta.1" />
+        <PackageReference Include="OpenTelemetry.Instrumentation.Http" Version="1.20.1" />
+        <PackageReference Include="Swashbuckle.AspNetCore" Version="6.6.2" />
+        <PackageReference Include="WolverineFx" Version="6.61.0" />
+        <PackageReference Include="WolverineFx.AmazonSqs" Version="6.61.0" />
+        <PackageReference Include="WolverineFx.RabbitMQ" Version="6.61.0" />
+        <PackageReference Include="WolverineFx.RuntimeCompilation" Version="6.61.0" />
+        <PackageReference Include="WolverineFx.EntityFrameworkCore" Version="6.61.0" />
+        <PackageReference Include="WolverineFx.Postgresql" Version="6.61.0" />
     </ItemGroup>
 
     <ItemGroup>
-      <ProjectReference Include="..\Core.Modules.HumanResources\Core.Modules.HumanResources.csproj" />
-      <ProjectReference Include="..\Core.Modules.Stock\Core.Modules.Stock.csproj" />
-      <ProjectReference Include="..\Core.Modules.UserAccess\Core.Modules.UserAccess.csproj" />
-    </ItemGroup>
-
-    <ItemGroup>
-      <Reference Include="MediatR">
-        <HintPath>..\..\..\..\..\..\..\.nuget\packages\mediatr\12.2.0\lib\net6.0\MediatR.dll</HintPath>
-      </Reference>
+      <ProjectReference Include="..\modules\Core.Modules.HumanResources\Core.Modules.HumanResources.csproj" />
+      <ProjectReference Include="..\modules\Core.Modules.Stock\Core.Modules.Stock.csproj" />
+      <ProjectReference Include="..\modules\Core.Modules.UserAccess\Core.Modules.UserAccess.csproj" />
+      <ProjectReference Include="..\modules\Core.Modules.Customers\Core.Modules.Customers.csproj" />
+      <ProjectReference Include="..\modules\Core.Modules.Ordering\Core.Modules.Ordering.csproj" />
+      <ProjectReference Include="..\modules\Core.Modules.Finance\Core.Modules.Finance.csproj" />
+      <ProjectReference Include="..\modules\Core.Modules.Audit\Core.Modules.Audit.csproj" />
+      <ProjectReference Include="..\modules\Core.Modules.Shipping\Core.Modules.Shipping.csproj" />
+      <ProjectReference Include="..\modules\Core.Modules.Invoicing\Core.Modules.Invoicing.csproj" />
+      <ProjectReference Include="..\..\..\services\scenario-doubles\ScenarioControl\ScenarioControl.csproj" />
     </ItemGroup>
 
 </Project>

@@ -1,0 +1,35 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <TargetFramework>net10.0</TargetFramework>
+        <Nullable>enable</Nullable>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <IsPackable>false</IsPackable>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.12.0" />
+        <PackageReference Include="NetArchTest.Rules" Version="1.3.2" />
+        <PackageReference Include="Shouldly" Version="4.2.1" />
+        <PackageReference Include="xunit" Version="2.9.2" />
+        <PackageReference Include="xunit.runner.visualstudio" Version="2.8.2">
+            <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+            <PrivateAssets>all</PrivateAssets>
+        </PackageReference>
+    </ItemGroup>
+
+    <ItemGroup>
+        <ProjectReference Include="..\..\Core.API\Core.API.csproj" />
+        <ProjectReference Include="..\..\modules\Core.Modules.HumanResources\Core.Modules.HumanResources.csproj" />
+        <ProjectReference Include="..\..\modules\Core.Modules.Shared\Core.Modules.Shared.csproj" />
+        <ProjectReference Include="..\..\modules\Core.Modules.Stock\Core.Modules.Stock.csproj" />
+        <ProjectReference Include="..\..\modules\Core.Modules.UserAccess\Core.Modules.UserAccess.csproj" />
+        <ProjectReference Include="..\..\modules\Core.Modules.Customers\Core.Modules.Customers.csproj" />
+        <ProjectReference Include="..\..\modules\Core.Modules.Ordering\Core.Modules.Ordering.csproj" />
+        <ProjectReference Include="..\..\modules\Core.Modules.Finance\Core.Modules.Finance.csproj" />
+        <ProjectReference Include="..\..\modules\Core.Modules.Audit\Core.Modules.Audit.csproj" />
+        <ProjectReference Include="..\..\modules\Core.Modules.Shipping\Core.Modules.Shipping.csproj" />
+        <ProjectReference Include="..\..\modules\Core.Modules.Invoicing\Core.Modules.Invoicing.csproj" />
+    </ItemGroup>
+
+</Project>

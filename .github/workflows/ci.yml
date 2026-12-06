@@ -1,0 +1,135 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+# Least privilege: read-only token, no secrets, no write scopes.
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  DOTNET_NOLOGO: true
+  DOTNET_CLI_TELEMETRY_OPTOUT: true
+
+jobs:
+  api:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: apis/OpenEcommerceCore
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v6
+        with:
+          global-json-file: apis/OpenEcommerceCore/global.json
+      - run: dotnet restore OpenEcommerceCore.sln
+      - name: Build (warnings as errors)
+        id: build
+        run: dotnet build OpenEcommerceCore.sln --no-restore -c Release -warnaserror
+      - name: Offline unit and architecture tests with coverage
+        id: tests
+        shell: bash
+        # Core.Integration.Tests is excluded on purpose: it needs an isolated checkout environment
+        # (OPEN_ECOMMERCE_ISOLATED_CHECKOUT=1) and is not part of the offline gate.
+        run: |
+          set -o pipefail
+          status=0
+          for project in $(find tests -name '*.Tests.csproj' ! -name 'Core.Integration.Tests.csproj' | sort); do
+            dotnet test "$project" --no-build -c Release \
+              --collect:"XPlat Code Coverage" --results-directory ./TestResults \
+              --logger "trx;LogFileName=$(basename "$project" .csproj).trx" 2>&1 | tee -a test-output.txt
+            code=${PIPESTATUS[0]}
+            if [ "$code" -ne 0 ]; then echo "::error title=tests::$(basename "$project") exited with code $code"; status=1; fi
+          done
+          # Surface failures as annotations so they are visible without opening raw logs.
+          # grep exits 1 when nothing failed; with -e/pipefail that would fail the step, so tolerate it.
+          { grep -E "^\s*(Failed |\[FAIL\]|Error Message|Failed!)" test-output.txt || true; } | head -40 | while read -r line; do echo "::error::${line}"; done
+          exit $status
+      - name: Vulnerability audit (direct and transitive)
+        id: audit
+        shell: bash
+        run: |
+          dotnet list OpenEcommerceCore.sln package --vulnerable --include-transitive 2>&1 | tee vulnerabilities.txt
+          if grep -q "has the following vulnerable packages" vulnerabilities.txt; then
+            echo "::error::Vulnerable NuGet packages found"
+            exit 1
+          fi
+      - name: Failure diagnostics
+        if: failure()
+        shell: bash
+        run: |
+          grep -E "Failed!|^\s+Failed |error [A-Z]+[0-9]+|Test Run Failed|No test is available" test-output.txt | head -40 | while read -r line; do echo "::error title=tests::${line:0:220}"; done
+          grep -E "has the following vulnerable" vulnerabilities.txt | head -5 | while read -r line; do echo "::error title=audit::${line:0:200}"; done
+          echo "::error title=steps::build=${{ steps.build.outcome }} tests=${{ steps.tests.outcome }} audit=${{ steps.audit.outcome }}"
+      - name: Summary
+        if: always()
+        run: |
+          {
+            echo '### API tests'
+            echo 'Offline unit and architecture tests with coverage (Cobertura XML in the artifact).'
+            echo 'Core.Integration.Tests is excluded (needs OPEN_ECOMMERCE_ISOLATED_CHECKOUT=1). No performance scenario exists in this repository.'
+          } >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: api-tests-and-coverage
+          path: |
+            apis/OpenEcommerceCore/TestResults/**
+            apis/OpenEcommerceCore/vulnerabilities.txt
+            apis/OpenEcommerceCore/test-output.txt
+          if-no-files-found: warn
+          retention-days: 14
+
+  flutter:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    defaults:
+      run:
+        working-directory: apps/open_ecommerce_front
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: subosito/flutter-action@v2.23.0
+        with:
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - name: Static analysis
+        run: flutter analyze --no-fatal-infos
+      - name: Tests with coverage
+        run: flutter test --coverage
+      - name: Outdated and advisory report (informational)
+        run: flutter pub outdated | tee pub-outdated.txt || true
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: flutter-coverage
+          path: |
+            apps/open_ecommerce_front/coverage/lcov.info
+            apps/open_ecommerce_front/pub-outdated.txt
+          if-no-files-found: warn
+          retention-days: 14
+
+  dependency-review:
+    # Needs the repository "Dependency graph" setting; without it the API answers 403, so this job is non-blocking.
+    if: github.event_name == 'pull_request'
+    continue-on-error: true
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/dependency-review-action@v5
+        with:
+          fail-on-severity: high

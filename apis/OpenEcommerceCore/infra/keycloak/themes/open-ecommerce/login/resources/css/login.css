@@ -1,0 +1,167 @@
+/* Open Ecommerce Light Design System theme for Keycloak 26 login */
+:root {
+  --oe-bg: #f8fafc;
+  --oe-surface: #ffffff;
+  --oe-border: #e2e8f0;
+  --oe-text: #0f172a;
+  --oe-muted: #475569;
+  --oe-primary: #4f46e5;
+  --oe-primary-hover: #4338ca;
+  --pf-v5-global--primary-color--100: #4f46e5;
+  --pf-v5-global--primary-color--200: #4338ca;
+  --pf-v5-global--BackgroundColor--100: #ffffff;
+  --pf-v5-global--Color--100: #0f172a;
+}
+
+body,
+.login-pf body {
+  background: linear-gradient(180deg, #f8fafc 0%, #eef2ff 100%) !important;
+  color: var(--oe-text) !important;
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+}
+
+#kc-header-wrapper {
+  color: var(--oe-text) !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.02em !important;
+  text-transform: none !important;
+  text-align: center !important;
+  padding: 12px 16px 4px !important;
+}
+
+.card-pf,
+.pf-v5-c-login__main {
+  background-color: var(--oe-surface) !important;
+  border: 1px solid var(--oe-border) !important;
+  border-radius: 16px !important;
+  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.08) !important;
+  color: var(--oe-text) !important;
+}
+
+.pf-v5-c-login__main-header,
+.pf-v5-c-title,
+#kc-page-title {
+  color: var(--oe-text) !important;
+}
+
+.pf-v5-c-form__label-text,
+label {
+  color: var(--oe-muted) !important;
+  font-weight: 500 !important;
+}
+
+.pf-v5-c-form-control {
+  --pf-v5-c-form-control--before--BorderWidth: 0 !important;
+  --pf-v5-c-form-control--after--BorderWidth: 0 !important;
+  background-color: transparent !important;
+}
+
+.pf-v5-c-form-control::before,
+.pf-v5-c-form-control::after {
+  display: none !important;
+}
+
+.pf-v5-c-form-control > input,
+input.pf-c-form-control,
+#username,
+#password {
+  background-color: #ffffff !important;
+  color: var(--oe-text) !important;
+  border: 1px solid #cbd5e1 !important;
+  border-radius: 10px !important;
+  padding: 10px 12px !important;
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+.pf-v5-c-form-control > input:focus,
+#username:focus,
+#password:focus {
+  border-color: var(--oe-primary) !important;
+  outline: none !important;
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.14) !important;
+}
+
+.pf-v5-c-input-group .pf-v5-c-form-control > input {
+  border-top-right-radius: 0 !important;
+  border-bottom-right-radius: 0 !important;
+  border-right: 0 !important;
+}
+
+.pf-v5-c-input-group .pf-v5-c-button.pf-m-control,
+.pf-v5-c-input-group button {
+  background-color: #f8fafc !important;
+  color: var(--oe-muted) !important;
+  border: 1px solid #cbd5e1 !important;
+  border-left: 1px solid #e2e8f0 !important;
+  border-radius: 0 10px 10px 0 !important;
+  --pf-v5-c-button--after--BorderWidth: 0 !important;
+}
+
+.pf-v5-c-input-group .pf-v5-c-button.pf-m-control::after {
+  display: none !important;
+}
+
+.pf-v5-c-form-control > input:focus,
+#username:focus,
+#password:focus {
+  border-color: var(--oe-primary) !important;
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15) !important;
+}
+
+#kc-login,
+.pf-v5-c-button.pf-m-primary,
+.btn-primary {
+  background-color: var(--oe-primary) !important;
+  border-color: var(--oe-primary) !important;
+  border-radius: 10px !important;
+  color: #ffffff !important;
+  font-weight: 600 !important;
+}
+
+#kc-login:hover,
+.pf-v5-c-button.pf-m-primary:hover,
+.btn-primary:hover {
+  background-color: var(--oe-primary-hover) !important;
+}
+
+/* TOTP (Google / Microsoft Authenticator) setup & verification */
+#kc-totp-settings,
+#kc-totp-settings li {
+  color: var(--oe-text) !important;
+}
+
+#kc-totp-secret-qr-code {
+  display: block;
+  margin: 16px auto !important;
+  padding: 12px !important;
+  background: #ffffff !important;
+  border: 1px solid var(--oe-border) !important;
+  border-radius: 12px !important;
+}
+
+#kc-totp-secret-key {
+  background: #f8fafc !important;
+  color: var(--oe-text) !important;
+  border: 1px solid var(--oe-border) !important;
+  border-radius: 8px !important;
+  padding: 6px 10px !important;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace !important;
+}
+
+#totp,
+#userLabel {
+  background-color: #ffffff !important;
+  color: var(--oe-text) !important;
+  border: 1px solid #cbd5e1 !important;
+  border-radius: 10px !important;
+  padding: 10px 12px !important;
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+#totp:focus,
+#userLabel:focus {
+  border-color: var(--oe-primary) !important;
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.14) !important;
+}

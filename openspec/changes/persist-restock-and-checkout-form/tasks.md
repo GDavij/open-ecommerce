@@ -1,0 +1,5 @@
+- [x] Persist a restock requisition through Stock
+- [x] Read restock orders back into the finance list
+- [x] Send the typed checkout customer and address
+- [x] Call the vendor-invoice pay command and report failure
+- [x] Send the customer id when cancelling an order

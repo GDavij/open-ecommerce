@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../../apis/OpenEcommerceCore/modules/Core.Modules.Stock/Core.Modules.Stock.csproj" />
+    <ProjectReference Include="../../../apis/OpenEcommerceCore/modules/Core.Modules.Customers/Core.Modules.Customers.csproj" />
+  </ItemGroup>
+</Project>

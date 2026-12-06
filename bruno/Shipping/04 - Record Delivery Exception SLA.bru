@@ -1,0 +1,22 @@
+meta {
+  name: 04 - Record Delivery Exception SLA
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{baseUrl}}/api/shipping/v1/Shipments/{{shipmentId}}/delivery-failure
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "reason": "RecipientAbsent",
+    "notes": "Destinatário ausente no 1º tentativa de entrega. Reagendado para próximo dia útil."
+  }
+}

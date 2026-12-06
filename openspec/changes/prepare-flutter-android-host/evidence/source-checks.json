@@ -1,0 +1,72 @@
+{
+  "configuration": {
+    "xml_documents_parsed": 9,
+    "foreground_permissions": "passed",
+    "debug_network_scope": "passed",
+    "shared_demo_run_configuration": "source checked; IDE execution pending",
+    "release_debug_signing_removed": true,
+    "generated_paths_ignored": true,
+    "existing_dart_web_linux_unchanged": true,
+    "android_build": "deferred by user",
+    "device_gps_test": "deferred by user"
+  },
+  "flutter": [
+    {
+      "check": "analysis",
+      "exit": 0,
+      "summary": [
+        "No issues found! (ran in 46.3s)"
+      ]
+    },
+    {
+      "check": "tests",
+      "exit": 0,
+      "summary": [
+        "00:12 +101: All tests passed!"
+      ]
+    },
+    {
+      "check": "demo-tests",
+      "exit": 0,
+      "summary": [
+        "00:12 +101: All tests passed!"
+      ]
+    }
+  ],
+  "backend": {
+    "projects": 11,
+    "passed": 365,
+    "failed": 0,
+    "database_scope": "isolated oe_verify2_20261122 databases",
+    "broker": "InMemory"
+  },
+  "kvm": {
+    "amd_svm": true,
+    "modules": [
+      "kvm",
+      "kvm_amd"
+    ],
+    "dev_kvm_accessible": true,
+    "api_version": 12,
+    "emulator_acceleration_check": "pending emulator installation"
+  },
+  "scope": "source preparation; no Android SDK installation, licence acceptance, Android build or device test",
+  "evidence_logs": [
+    {
+      "file": "android-setup-analysis.log",
+      "sha256": "f1f70f276bf29c479ee6b6a4de31a0ef5b9282a9b06caa6c5d1ba7a731a0dd13"
+    },
+    {
+      "file": "android-setup-backend-tests.log",
+      "sha256": "1fd3dfe650ff972a7044b171e28c35c577b35bd29057e2d8fb069696f8b7bb57"
+    },
+    {
+      "file": "android-setup-demo-tests.log",
+      "sha256": "5cac4d22f6fb787901313e473b143970c6e20a9a15d8a09f9df11101d6050613"
+    },
+    {
+      "file": "android-setup-tests.log",
+      "sha256": "21643c20b0ab4d1577a48437dc9b47115ca9b71f104f9b52084fae1b75852208"
+    }
+  ]
+}

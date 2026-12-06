@@ -1,0 +1,23 @@
+meta {
+  name: 05 - Complete Delivery Handover (PIN)
+  type: http
+  seq: 5
+}
+
+post {
+  url: {{baseUrl}}/api/shipping/v1/Shipments/{{shipmentId}}/deliver
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "verificationCode": "849201",
+    "deliveryProofPhotoUrl": "https://storage.openecommerce.internal/pod/pod_receipt_001.jpg",
+    "notes": "Entregue ao próprio destinatário com conferência de documento e PIN."
+  }
+}

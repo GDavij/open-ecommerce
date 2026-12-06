@@ -1,0 +1,13 @@
+aws_profile           = "homelab-ops-root-872232053147"
+aws_region            = "us-east-1"
+environment           = "prod"
+app_name              = "open-ecommerce"
+vpc_cidr              = "10.0.0.0/16"
+container_port        = 8080
+fargate_cpu           = 1024
+fargate_memory        = 2048
+fargate_desired_count = 2
+aurora_min_capacity   = 0.5
+aurora_max_capacity   = 16.0
+# deployment_role_arn  = "arn:aws:iam::<sideprojects-manager-id>:role/OrganizationAccountAccessRole"
+# shared_ecr_account_id = "<central-ecr-account-id>"

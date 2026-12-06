@@ -1,24 +1,49 @@
-# Pull DOTNET 6 SDK from microsoft registry
-FROM mcr.microsoft.com/dotnet/sdk:6.0 as BUILD_DEVELOPMENT
+# Build stage using .NET 10 SDK
+FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
+WORKDIR /src
 
-# Set a name for the image 
-LABEL name="opencommercecore_api"
+# Copy solution and project files for layer caching
+COPY ["OpenEcommerceCore.sln", "./"]
+COPY ["Core.API/Core.API.csproj", "Core.API/"]
 
-# Copy project
-COPY . /tmp/openecommercecore/
-WORKDIR /tmp/openecommercecore/
+# Copy module project files
+COPY ["modules/Core.Modules.Shared/Core.Modules.Shared.csproj", "modules/Core.Modules.Shared/"]
+COPY ["modules/Core.Modules.UserAccess/Core.Modules.UserAccess.csproj", "modules/Core.Modules.UserAccess/"]
+COPY ["modules/Core.Modules.Stock/Core.Modules.Stock.csproj", "modules/Core.Modules.Stock/"]
+COPY ["modules/Core.Modules.HumanResources/Core.Modules.HumanResources.csproj", "modules/Core.Modules.HumanResources/"]
+COPY ["modules/Core.Modules.Customers/Core.Modules.Customers.csproj", "modules/Core.Modules.Customers/"]
+COPY ["modules/Core.Modules.Ordering/Core.Modules.Ordering.csproj", "modules/Core.Modules.Ordering/"]
+COPY ["modules/Core.Modules.Finance/Core.Modules.Finance.csproj", "modules/Core.Modules.Finance/"]
+COPY ["modules/Core.Modules.Audit/Core.Modules.Audit.csproj", "modules/Core.Modules.Audit/"]
+COPY ["modules/Core.Modules.Shipping/Core.Modules.Shipping.csproj", "modules/Core.Modules.Shipping/"]
+COPY ["modules/Core.Modules.Invoicing/Core.Modules.Invoicing.csproj", "modules/Core.Modules.Invoicing/"]
 
-# Build the application
+# Copy test project files
+COPY ["tests/Core.Architecture.Tests/Core.Architecture.Tests.csproj", "tests/Core.Architecture.Tests/"]
+COPY ["tests/Core.Integration.Tests/Core.Integration.Tests.csproj", "tests/Core.Integration.Tests/"]
+COPY ["tests/Core.Modules.UserAccess.Tests/Core.Modules.UserAccess.Tests.csproj", "tests/Core.Modules.UserAccess.Tests/"]
+COPY ["tests/Core.Modules.Stock.Tests/Core.Modules.Stock.Tests.csproj", "tests/Core.Modules.Stock.Tests/"]
+COPY ["tests/Core.Modules.HumanResources.Tests/Core.Modules.HumanResources.Tests.csproj", "tests/Core.Modules.HumanResources.Tests/"]
+COPY ["tests/Core.Modules.Customers.Tests/Core.Modules.Customers.Tests.csproj", "tests/Core.Modules.Customers.Tests/"]
+COPY ["tests/Core.Modules.Ordering.Tests/Core.Modules.Ordering.Tests.csproj", "tests/Core.Modules.Ordering.Tests/"]
+COPY ["tests/Core.Modules.Finance.Tests/Core.Modules.Finance.Tests.csproj", "tests/Core.Modules.Finance.Tests/"]
+COPY ["tests/Core.Modules.Audit.Tests/Core.Modules.Audit.Tests.csproj", "tests/Core.Modules.Audit.Tests/"]
+COPY ["tests/Core.Modules.Shipping.Tests/Core.Modules.Shipping.Tests.csproj", "tests/Core.Modules.Shipping.Tests/"]
+COPY ["tests/Core.Modules.Invoicing.Tests/Core.Modules.Invoicing.Tests.csproj", "tests/Core.Modules.Invoicing.Tests/"]
+
 RUN dotnet restore
-RUN dotnet publish -c Release -r linux-x64 --self-contained -o /opt/openecommercecore
 
-# PULL ASPNET 6 Runtime from Microsoft Registry
-FROM mcr.microsoft.com/dotnet/runtime:6.0 as RUNTIME
+# Copy all source files and publish
+COPY . .
+RUN dotnet publish "Core.API/Core.API.csproj" -c Release -o /app/publish /p:UseAppHost=false
 
-WORKDIR /opt/openecommercecore
-COPY --from=BUILD_DEVELOPMENT /opt/openecommercecore .
+# Runtime stage using ASP.NET Core 10
+FROM mcr.microsoft.com/dotnet/aspnet:10.0 AS runtime
+WORKDIR /app
+COPY --from=build /app/publish .
 
-ENV ASPNETCORE_ENVIRONMENT="Production"
+ENV ASPNETCORE_ENVIRONMENT="Development"
+ENV ASPNETCORE_HTTP_PORTS="8080"
+EXPOSE 8080
 
-# Set Entrypoint to run application
-ENTRYPOINT ["./Core.API" ]
+ENTRYPOINT ["dotnet", "Core.API.dll"]

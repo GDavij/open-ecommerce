@@ -1,0 +1,252 @@
+{
+  "id": "openecommerce",
+  "realm": "openecommerce",
+  "displayName": "Open Ecommerce Identity Realm",
+  "enabled": true,
+  "loginTheme": "open-ecommerce",
+  "sslRequired": "none",
+  "otpPolicyType": "totp",
+  "otpPolicyAlgorithm": "HmacSHA1",
+  "otpPolicyInitialCounter": 0,
+  "otpPolicyDigits": 6,
+  "otpPolicyLookAheadWindow": 1,
+  "otpPolicyPeriod": 30,
+  "otpSupportedApplications": [
+    "totpAppFreeOTPName",
+    "totpAppGoogleName",
+    "totpAppMicrosoftName"
+  ],
+  "registrationAllowed": false,
+  "attributes": {
+    "frontendUrl": "http://localhost:8085"
+  },
+  "roles": {
+    "realm": [
+      {
+        "name": "Administrator",
+        "description": "Platform administration only; no business workflow authority"
+      },
+      {
+        "name": "StockManager",
+        "description": "Inventory and warehouse manager"
+      },
+      {
+        "name": "FinanceManager",
+        "description": "Procurement and financial controller"
+      },
+      {
+        "name": "HRManager",
+        "description": "Staff and collaborator administrator"
+      },
+      {
+        "name": "CustomerManager",
+        "description": "CRM and customer relationship manager"
+      },
+      {
+        "name": "Auditor",
+        "description": "Compliance and audit log reviewer"
+      },
+      {
+        "name": "Staff",
+        "description": "Internal employee"
+      },
+      {
+        "name": "Driver",
+        "description": "Field courier and driver"
+      },
+      {
+        "name": "Executive",
+        "description": "Executive Viewer workspace"
+      },
+      {
+        "name": "LogisticsManager",
+        "description": "Lucas Silva workspace"
+      },
+      {
+        "name": "FiscalManager",
+        "description": "Fiscal Specialist workspace"
+      },
+      {
+        "name": "Customer",
+        "description": "Storefront Customer workspace"
+      },
+      {
+        "name": "BillingManager",
+        "description": "Billing Manager workspace"
+      },
+      {
+        "name": "Developer",
+        "description": "Integration Developer workspace"
+      }
+    ]
+  },
+  "users": [
+    {
+      "username": "dev",
+      "enabled": true,
+      "emailVerified": true,
+      "email": "dev@localhost",
+      "firstName": "Dev",
+      "lastName": "Local",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "dev",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "Administrator"
+      ]
+    }
+  ],
+  "clients": [
+    {
+      "clientId": "open-ecommerce-api",
+      "name": "Open Ecommerce Core API Resource Server",
+      "enabled": true,
+      "bearerOnly": true,
+      "protocol": "openid-connect",
+      "publicClient": false,
+      "standardFlowEnabled": false,
+      "directAccessGrantsEnabled": false
+    },
+    {
+      "clientId": "open-ecommerce-frontend",
+      "name": "Open Ecommerce Web Client",
+      "enabled": true,
+      "publicClient": true,
+      "directAccessGrantsEnabled": true,
+      "standardFlowEnabled": true,
+      "protocol": "openid-connect",
+      "redirectUris": [
+        "http://localhost:3000/*",
+        "http://localhost:5000/*",
+        "http://localhost:8080/*",
+        "http://127.0.0.1:8080/*"
+      ],
+      "webOrigins": [
+        "http://localhost:3000",
+        "http://localhost:5000",
+        "http://localhost:8080",
+        "http://127.0.0.1:8080"
+      ],
+      "protocolMappers": [
+        {
+          "name": "api-audience",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-audience-mapper",
+          "consentRequired": false,
+          "config": {
+            "included.client.audience": "open-ecommerce-api",
+            "id.token.claim": "false",
+            "access.token.claim": "true"
+          }
+        },
+        {
+          "name": "realm-roles",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-usermodel-realm-role-mapper",
+          "consentRequired": false,
+          "config": {
+            "claim.name": "roles",
+            "jsonType.label": "String",
+            "multivalued": "true",
+            "access.token.claim": "true",
+            "id.token.claim": "false",
+            "userinfo.token.claim": "false"
+          }
+        },
+        {
+          "name": "courier-assignment",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-usermodel-attribute-mapper",
+          "consentRequired": false,
+          "config": {
+            "user.attribute": "courier_id",
+            "claim.name": "courier_id",
+            "jsonType.label": "String",
+            "access.token.claim": "true",
+            "id.token.claim": "false",
+            "userinfo.token.claim": "false",
+            "multivalued": "false"
+          }
+        }
+      ]
+    },
+    {
+      "clientId": "open-ecommerce-browser",
+      "name": "Open Ecommerce Browser Sign-in",
+      "enabled": true,
+      "publicClient": true,
+      "protocol": "openid-connect",
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": false,
+      "implicitFlowEnabled": false,
+      "serviceAccountsEnabled": false,
+      "redirectUris": [
+        "http://localhost:8080/oidc-redirect.html",
+        "http://localhost:8081/oidc-redirect.html",
+        "http://127.0.0.1:8080/oidc-redirect.html",
+        "http://127.0.0.1:8081/oidc-redirect.html",
+        "io.openecommerce.front://oauth2redirect",
+        "http://127.0.0.1:17683/oidc/callback"
+      ],
+      "webOrigins": [
+        "http://localhost:8080",
+        "http://localhost:8081",
+        "http://127.0.0.1:8080",
+        "http://127.0.0.1:8081"
+      ],
+      "attributes": {
+        "pkce.code.challenge.method": "S256",
+        "post.logout.redirect.uris": "http://localhost:8080/oidc-redirect.html##http://localhost:8081/oidc-redirect.html##http://127.0.0.1:8080/oidc-redirect.html##http://127.0.0.1:8081/oidc-redirect.html##io.openecommerce.front://oauth2redirect##http://127.0.0.1:17683/oidc/callback",
+        "access.token.lifespan": "300"
+      },
+      "protocolMappers": [
+        {
+          "name": "api-audience",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-audience-mapper",
+          "consentRequired": false,
+          "config": {
+            "included.client.audience": "open-ecommerce-api",
+            "id.token.claim": "false",
+            "access.token.claim": "true"
+          }
+        },
+        {
+          "name": "realm-roles",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-usermodel-realm-role-mapper",
+          "consentRequired": false,
+          "config": {
+            "claim.name": "roles",
+            "jsonType.label": "String",
+            "multivalued": "true",
+            "access.token.claim": "true",
+            "id.token.claim": "false",
+            "userinfo.token.claim": "false"
+          }
+        },
+        {
+          "name": "courier-assignment",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-usermodel-attribute-mapper",
+          "consentRequired": false,
+          "config": {
+            "user.attribute": "courier_id",
+            "claim.name": "courier_id",
+            "jsonType.label": "String",
+            "access.token.claim": "true",
+            "id.token.claim": "false",
+            "userinfo.token.claim": "false",
+            "multivalued": "false"
+          }
+        }
+      ]
+    }
+  ],
+  "revokeRefreshToken": true,
+  "refreshTokenMaxReuse": 0
+}

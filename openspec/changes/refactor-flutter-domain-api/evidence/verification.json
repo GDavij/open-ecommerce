@@ -1,0 +1,125 @@
+{
+  "architecture": {
+    "old_client_lines": 1333,
+    "domain_modules": 12,
+    "resource_services": 29,
+    "all_domain_client_removed": true,
+    "source_preservation": {
+      "public_resource_methods_preserved": 73,
+      "private_response_mappings_preserved": 4,
+      "transport_auth_http_methods_preserved": 7,
+      "driver_request_helper_preserved": true,
+      "comparison": "Exact non-comment tokens and string contents, allowing only HTTP delegation rename, formatting and optional trailing commas",
+      "original_client_sha256": "0a2495a229b3a498c644350320bbcb78ea502ba535e1c0e2b9bde712ed3bd342"
+    }
+  },
+  "flutter_default_tests": {
+    "exit": 0,
+    "passed": 125,
+    "failed": 0
+  },
+  "flutter_checks": [
+    {
+      "check": "analysis",
+      "exit": 0,
+      "summary": [
+        "No issues found! (ran in 1.8s)"
+      ]
+    },
+    {
+      "check": "demo-tests",
+      "exit": 0,
+      "summary": [
+        "00:13 +125: All tests passed!"
+      ]
+    },
+    {
+      "check": "web-build",
+      "exit": 0,
+      "summary": [
+        "\u2713 Built ../../../../../../../../../../../tmp/open-ecommerce-architecture-20261122/web-normal"
+      ]
+    },
+    {
+      "check": "web-demo-build",
+      "exit": 0,
+      "summary": [
+        "\u2713 Built ../../../../../../../../../../../tmp/open-ecommerce-architecture-20261122/web-demo"
+      ]
+    }
+  ],
+  "backend": {
+    "projects": 11,
+    "passed": 365,
+    "failed": 0,
+    "isolated_databases": "oe_verify2_20261122_*",
+    "broker": "InMemory"
+  },
+  "postgres_lifecycle": {
+    "initial_state": "exited",
+    "readiness_checked": true,
+    "isolated_databases_only": true,
+    "previous_state_restored": true,
+    "other_services_started_by_this_check": false
+  },
+  "podman_compose": [
+    {
+      "file": "apis/OpenEcommerceCore/docker-compose.yml",
+      "exit": 0,
+      "services": [
+        "dev-api",
+        "dev-postgres-db",
+        "azurite-emulator",
+        "rabbit-mq",
+        "keycloak",
+        "jaeger",
+        "prometheus",
+        "aws-emulator"
+      ]
+    },
+    {
+      "file": "services/scenario-doubles/compose.yaml",
+      "exit": 0,
+      "services": [
+        "payment-double",
+        "logistics-double",
+        "approval-double"
+      ]
+    }
+  ],
+  "openapi": "unchanged schema; generated ordering/format churn removed",
+  "android": "No SDK, Gradle, IDE, emulator or phone operation performed by this refactor",
+  "deferred": "Full MVVM/repository migration, native account sign-in, bootstrap/Franca package and Android acceptance",
+  "logs": [
+    {
+      "file": "vault-context-ru2dlr4c.log",
+      "sha256": "d9f2032122aae4cae3097206692777018edac160ebf92de4eb75a471b9844cf9"
+    },
+    {
+      "file": "domain-api-backend-tests.log",
+      "sha256": "c89cc621e001a822d88aa99cd24b6b50c2ea5cb23f252cb82ab3fef062914e5d"
+    },
+    {
+      "file": "analysis.log",
+      "sha256": "666079d4a20b3a08d031c209643c84915fd2ea4fa5c14762212299a47c095ec3"
+    },
+    {
+      "file": "demo-tests.log",
+      "sha256": "feb063c19dd7f9000420930e4b5ab5559fbf835c80d6310b4e4b765f0a683708"
+    },
+    {
+      "file": "web-build.log",
+      "sha256": "6f8769b498ccc18b141771eaea2e01d914785c530f872667410bedb73fd126b1"
+    },
+    {
+      "file": "web-demo-build.log",
+      "sha256": "a1266795f156188af71056f99c6af93fda8083d53a4276167212a20affaab957"
+    }
+  ],
+  "final_architecture_guard_rerun": {
+    "passed": 2,
+    "exit": 0,
+    "scope": "Relative and package import boundaries",
+    "log_sha256": "3113a4ff8009eaeb6bb1c2788657bd10033a3454e5dad2e5b9bf535c6794cea9"
+  }
+}

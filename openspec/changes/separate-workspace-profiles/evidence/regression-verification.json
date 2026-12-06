@@ -1,0 +1,81 @@
+{
+  "verifiedAt": "2026-11-22T20:26:48.259764+00:00",
+  "backend": {
+    "projects": 11,
+    "passed": 364,
+    "failed": 0,
+    "skipped": 0,
+    "isolatedDatabasePrefix": "oe_verify2_20261122_",
+    "suites": [
+      {
+        "name": "Core.Modules.Customers.Tests.dll",
+        "passed": 8
+      },
+      {
+        "name": "Core.Modules.Invoicing.Tests.dll",
+        "passed": 47
+      },
+      {
+        "name": "Core.Modules.HumanResources.Tests.dll",
+        "passed": 20
+      },
+      {
+        "name": "Core.Modules.Audit.Tests.dll",
+        "passed": 7
+      },
+      {
+        "name": "Core.Modules.UserAccess.Tests.dll",
+        "passed": 32
+      },
+      {
+        "name": "Core.Modules.Stock.Tests.dll",
+        "passed": 82
+      },
+      {
+        "name": "Core.Modules.Ordering.Tests.dll",
+        "passed": 7
+      },
+      {
+        "name": "Core.Modules.Shipping.Tests.dll",
+        "passed": 41
+      },
+      {
+        "name": "Core.Modules.Finance.Tests.dll",
+        "passed": 7
+      },
+      {
+        "name": "Core.Architecture.Tests.dll",
+        "passed": 41
+      },
+      {
+        "name": "Core.Integration.Tests.dll",
+        "passed": 72
+      }
+    ]
+  },
+  "frontend": {
+    "checks": {
+      "profile-lib-analyze": 0,
+      "profile-flutter-tests": 0,
+      "profile-production-default-tests": 0,
+      "profile-web-build": 0
+    },
+    "allTestsPassed": 88,
+    "defaultDemoDisabledTargetedTests": 4,
+    "productionDemoSignInDefaultsDisabled": true
+  },
+  "bundleSha256": "47ed10316af781e5d933f5da9fa2ba8d0f8150250f8449b02748e0d8b92d5031",
+  "logSha256": {
+    "profile-backend-tests.log": "950c5c51a017ec4b12b4640c8cd31b53044c97cb8c5707d6b5d9a68b7f230d19",
+    "profile-lib-analyze.log": "a08901e80bd2edb59bcd599024822612f9e31c9c259ca3c7c30dbb2cfd6970fd",
+    "profile-flutter-tests.log": "890aa293338ded5a265e7384fca38b58ee3f757ba6b016d89eccf398bc5e4457",
+    "profile-production-default-tests.log": "68cbaedb354e102a5678de367a0a9205f5658e76668d331f1b96bb606f9ce716",
+    "profile-web-build.log": "cf67b3446a18b47a9d9e8fb0481145519ffe1cca89cd4ce3668db209959ea64f"
+  },
+  "openApiCopiesIdentical": true,
+  "noRemotePush": true,
+  "noProductionDeployment": true,
+  "realPhoneTest": false,
+  "applicationDataReset": false,
+  "auditLedger": "Initial additive schema ensured; existing records retained; query adapter registered."
+}

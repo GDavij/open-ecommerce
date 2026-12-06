@@ -1,0 +1,7 @@
+<component name="ProjectRunConfigurationManager">
+    <configuration default="false" name="Android Local Demo" type="FlutterRunConfigurationType" factoryName="Flutter">
+        <option name="additionalArgs" value="--dart-define=OPEN_ECOMMERCE_DEMO_PROFILES=true"/>
+        <option name="filePath" value="$PROJECT_DIR$/lib/main.dart"/>
+        <method v="2"/>
+    </configuration>
+</component>

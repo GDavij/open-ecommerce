@@ -1,0 +1,22 @@
+meta {
+  name: 03 - Verify Fiscal Intake Gate (DANFE OCR)
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{baseUrl}}/api/shipping/v1/Shipments/{{shipmentId}}/fiscal-intake
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "documentContent": "DOCUMENTO AUXILIAR DA NOTA FISCAL ELETRONICA (DANFE)\nCHAVE DE ACESSO: 35261112345678000195550010000010421008251588\nEMITENTE CNPJ: 12.345.678/0001-95\nDESTINATARIO CNPJ: 98.765.432/0001-10\nVALOR TOTAL DA NOTA: R$ 4.998,00",
+    "providerName": "AwsTextract"
+  }
+}
