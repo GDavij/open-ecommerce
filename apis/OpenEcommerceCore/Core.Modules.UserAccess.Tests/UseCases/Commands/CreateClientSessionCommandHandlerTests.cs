@@ -46,12 +46,12 @@ public class CreateClientSessionCommandHandlerTests
         CancellationToken cancellationToken = default;
 
         // Mock AppSettings Variables
-        string systemSecurityKeyEnvironmentVariableName = "user_access::DERIVATION_SECURITY_KEY";
+        string systemSecurityKeyEnvironmentVariableName = "USER_ACCESS_DERIVATION_SECURITY_KEY";
 
         _appConfigService.GetEnvironmentVariable(systemSecurityKeyEnvironmentVariableName)
             .Returns("unit-tests-system-security-key");
 
-        string secretValidationKeyEnvironmentVariableName = "user_access::JWT_SECURITY_KEY";
+        string secretValidationKeyEnvironmentVariableName = "USER_ACCESS_JWT_SECURITY_KEY";
 
         _appConfigService.GetEnvironmentVariable(secretValidationKeyEnvironmentVariableName)
             .Returns("unit-tests-jwt-security-key");
@@ -120,12 +120,12 @@ public class CreateClientSessionCommandHandlerTests
         CancellationToken cancellationToken = default;
 
         // Mock AppSettings Variables
-        string systemSecurityKeyEnvironmentVariableName = "user_access::DERIVATION_SECURITY_KEY";
+        string systemSecurityKeyEnvironmentVariableName = "USER_ACCESS_DERIVATION_SECURITY_KEY";
 
         _appConfigService.GetEnvironmentVariable(systemSecurityKeyEnvironmentVariableName)
             .Returns("unit-tests-system-security-key");
 
-        string secretValidationKeyEnvironmentVariableName = "user_access::JWT_SECURITY_KEY";
+        string secretValidationKeyEnvironmentVariableName = "USER_ACCESS_JWT_SECURITY_KEY";
 
         _appConfigService.GetEnvironmentVariable(secretValidationKeyEnvironmentVariableName)
             .Returns("unit-tests-jwt-security-key");
@@ -186,12 +186,12 @@ public class CreateClientSessionCommandHandlerTests
         CancellationToken cancellationToken = default;
 
         // Mock AppSettings Variables
-        string systemSecurityKeyEnvironmentVariableName = "user_access::DERIVATION_SECURITY_KEY";
+        string systemSecurityKeyEnvironmentVariableName = "USER_ACCESS_DERIVATION_SECURITY_KEY";
 
         _appConfigService.GetEnvironmentVariable(systemSecurityKeyEnvironmentVariableName)
             .Returns("unit-tests-system-security-key");
 
-        string secretValidationKeyEnvironmentVariableName = "user_access::JWT_SECURITY_KEY";
+        string secretValidationKeyEnvironmentVariableName = "USER_ACCESS_JWT_SECURITY_KEY";
 
         _appConfigService.GetEnvironmentVariable(secretValidationKeyEnvironmentVariableName)
             .Returns("unit-tests-jwt-security-key");
@@ -253,12 +253,12 @@ public class CreateClientSessionCommandHandlerTests
         CancellationToken cancellationToken = default;
 
         // Mock AppSettings Variables
-        string systemSecurityKeyEnvironmentVariableName = "user_access::DERIVATION_SECURITY_KEY";
+        string systemSecurityKeyEnvironmentVariableName = "USER_ACCESS_DERIVATION_SECURITY_KEY";
 
         _appConfigService.GetEnvironmentVariable(systemSecurityKeyEnvironmentVariableName)
             .Returns("unit-tests-system-security-key");
 
-        string secretValidationKeyEnvironmentVariableName = "user_access::JWT_SECURITY_KEY";
+        string secretValidationKeyEnvironmentVariableName = "USER_ACCESS_JWT_SECURITY_KEY";
 
         _appConfigService.GetEnvironmentVariable(secretValidationKeyEnvironmentVariableName)
             .Returns("unit-tests-jwt-security-key");

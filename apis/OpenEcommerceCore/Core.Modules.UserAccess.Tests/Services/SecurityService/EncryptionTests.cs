@@ -28,7 +28,7 @@ public class EncryptionTests
     internal async Task ShouldEncodeAndDecodeBase64PasswordWithZeroLoss(string password)
     {
         //Arrange
-        string systemSecurityKeyEnvironmentVariableName = "user_access::DERIVATION_SECURITY_KEY";
+        string systemSecurityKeyEnvironmentVariableName = "USER_ACCESS_DERIVATION_SECURITY_KEY";
         _appConfigService.GetEnvironmentVariable(systemSecurityKeyEnvironmentVariableName)
             .Returns("unit-tests-system-security-key");
 

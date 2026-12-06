@@ -1,87 +1,68 @@
 # Open E-commerce
 
-This Project is a simple project that aims to create a basic E-commerce Domain that is structured as a modular monolith, but with focus on concepts like
+A Modular Monolith e-commerce backend built with C# and .NET, structured around isolated bounded contexts, CQRS, and asynchronous inter-module messaging.
 
-- Messaging
-- System Communication
-- Integration Events
-- Bounded Contexts
-- CQRS (Command Query responsibility segregation)
-- Project documentation (more for study and keep a good documentation)
-- Diagram architecture (more for study)
+## Problem & Objective
+
+The project models an e-commerce administrative and core domain without premature microservice deployment overhead, while keeping module boundaries explicit so individual contexts can evolve or be extracted independently:
+
+- **Explicit module boundaries:** Each module owns its domain entities, use cases, database context, and HTTP controllers.
+- **Decoupled cross-module communication:** Modules communicate through shared integration contracts and asynchronous messaging rather than direct database or internal service coupling.
+- **Testability without infrastructure:** Application command/query handlers and validators are covered by unit tests using mocked `DbContext` and `MassTransit` abstractions.
+
+## Architecture & Technical Decisions
+
+The solution lives under [`apis/OpenEcommerceCore`](apis/OpenEcommerceCore/OpenEcommerceCore.sln) and is composed of:
+
+- **`Core.API`** — ASP.NET Core host that wires module DI registrations, controllers, Swagger/OpenAPI, EF Core migrations, and MassTransit/RabbitMQ configuration.
+- **`Core.Modules.UserAccess`** — Authentication, JWT/HMAC-SHA512 token issuance and validation, password derivation, client/collaborator sessions, and sector-based authorization consumers.
+- **`Core.Modules.Stock`** — Products, brands, measure units, product tags, product images (Azure Blob Storage), and restock demands.
+- **`Core.Modules.HumanResources`** — Collaborator management and domain events published to downstream modules.
+- **`Core.Modules.Shared`** — Cross-module integration events, messaging contracts, shared enums, and configuration abstractions.
+
+### Key Patterns & Stack
+
+- **Runtime & Web:** C# / .NET (`net6.0` target framework with `latestMajor` SDK roll-forward in [`global.json`](apis/OpenEcommerceCore/global.json)), ASP.NET Core, Swashbuckle (Swagger).
+- **CQRS & Validation:** `MediatR` for in-process command/query dispatch; `FluentValidation` for request validation.
+- **Asynchronous Messaging:** `MassTransit` with `RabbitMQ` for integration events (e.g., `CreatedCollaboratorIntegrationEvent`) and cross-module request/response authentication checks.
+- **Persistence & Storage:** PostgreSQL (separate database per module via Entity Framework Core + Npgsql) and Azure Blob Storage (`Azure.Storage.Blobs`, backed by Azurite locally).
+- **Testing:** `xUnit`, `NSubstitute`, `FluentAssertions`, and `MockQueryable.NSubstitute`.
+
+## Running & Testing Locally
+
+### 1. Unit Tests (No External Infrastructure Required)
+
+The unit test suites (`Core.Modules.Stock.Tests` and `Core.Modules.UserAccess.Tests`) mock database contexts and message bus endpoints, so they run without Docker, PostgreSQL, or RabbitMQ:
+
+```bash
+cd apis/OpenEcommerceCore
+DOTNET_ROLL_FORWARD=Major dotnet build OpenEcommerceCore.sln
+DOTNET_ROLL_FORWARD=Major dotnet test OpenEcommerceCore.sln --no-build
+```
+
+> **Note:** `DOTNET_ROLL_FORWARD=Major` allows executing the `net6.0` test assemblies on machines that only have a newer .NET runtime (such as .NET 8/10) installed.
+
+### 2. Local Infrastructure & API Execution (Requires Docker)
+
+To run `Core.API` against PostgreSQL, RabbitMQ, and Azurite:
+
+1. Copy the example environment file and adjust values as needed:
+   ```bash
+   cd apis/OpenEcommerceCore
+   cp .env.example .env
+   ```
+2. Start the dependencies (or full stack) via Docker Compose:
+   ```bash
+   docker compose up -d
+   ```
+3. Run the API locally (if running outside the `dev-api` container, ensure the connection strings in `.env` point to `localhost` / `127.0.0.1` and ports `5432`, `5672`, `10000`):
+   ```bash
+   dotnet run --project Core.API/Core.API.csproj
+   ```
 
 ## Documentation Index
 
-You can already see some documentation made and in progress by navigating in the docs pages, but for a more structured way here is a index i think is good to go.
-
-1. [Communication Architecture of the project](docs/core-api/communication-architeture.md)
-
-2. User Access Module
-
-   1. [User Access Definition](docs/core-api/modules/user-access/user-access-definition.md)
-   2. [User Access Domain Entities](docs/core-api/modules/user-access/user-access-domain-entities.md)
-   3. [User Access Use Cases](docs/core-api/modules/user-access/user-access-use-cases.md)
-
-3. Stock Module
-
-   1. [Stock Definition](docs/core-api/modules/stock/stock-definition.md)
-   2. [Stock Domain Entities](docs/core-api/modules/stock/stock-domain-entities.md)
-   3. [Stock Use Cases](docs/core-api/modules/stock/stock-use-cases.md)
-
-4. Human Resources Module
-
-   1. [Human Resources Definition](docs/core-api/modules/human-resources/human-resources-definition.md)
-   2. [Human Resources Domain Entities](docs/core-api/modules/human-resources/human-resources-domain-entities.md)
-   3. [Human Resources Use Cases](docs/core-api/modules/human-resources/human-resouces-use-cases.md)
-
-## Technologies to be used
-
-### Backend
-
-1. [.NET 6](#) (LTS)
-2. [ASPNET 6](#)
-
-#### Some Libraries
-
-- [MediatR](#)
-  Used to implement the mediator pattern and decouple dependencies between modules for handling requests
-
-- [MassTransit](#)
-  Used To Implement a communication between modules using messaging, this reduces coupling between modules and helps to migrate a module from the modular monolith to a microservices since all internal system communication gonna happen using a thirty service like RabbitMq for example
-
-- [Fluent Validation](#)
-  Used to automatically validate requests till it don't depends of external services or database connection, it helps to create a more secure system and facilitate the development of the system + code complexity since most validations will be handled by the library
-
-- [Entity Framework](#)
-  Used to Map Entities to database, query then, manage database connections, and related database communication, it also provides a protection for sql injection and more features expected for a ORM
-
-- [NSubstitute](#)
-  Used to Mock Data used in Tests, it make the development of tests more fast since is easy to abstract code dependencies that depends on virtual methods or interfaces.
-
-- [XUnit](#)
-  Used to Define Test Cases and test then.
-
-- [Fluent Assertion](#)
-  Used to Validate Data using the Fluent Design it is used to validate the tests expected results
-
-- [MockQueryable NSubstitute](#)
-  Used to Mock the database Context abstraction of efCore, since it simplifies the process of mocking the database this library specific with EfCore, but it works with other mocking libraries to.
-  It Mocks the Database using a InMemory Alternative for tests.
-
-### Frontend
-
-It is expected to have two frontend one for administration supports that is a SPA, since SEO is not required for a internal system and other that supports SSR and SSG because it will be where sales happen and SSO, Scalability and cache is very necessary in those cases.
-
-Since this consideration the technologies proposed are the following
-
-- SPA -> [Angular](#) or [ReactJS](#)
-- SSR and SSG -> [NextJS](#)
-
-### Infrastructure
-
-For the time this readme have been wrote, this are the following technologies
-
-- [Docker](#)
-  Used to make development dependencies like the Database.
-
-Is good to say that is needed to implement a docker-compose.yml file for dependencies building and as infrastructure documentation, and a DOCKERFILE for building the project and as Infrastructure Documentation to.
+- [Communication Architecture](docs/core-api/communication-architeture.md)
+- **User Access Module:** [Definition](docs/core-api/modules/user-access/user-access-definition.md) · [Domain Entities](docs/core-api/modules/user-access/user-access-domain-entities.md) · [Use Cases](docs/core-api/modules/user-access/user-access-use-cases.md)
+- **Stock Module:** [Definition](docs/core-api/modules/stock/stock-definition.md) · [Domain Entities](docs/core-api/modules/stock/stock-domain-entities.md) · [Use Cases](docs/core-api/modules/stock/stock-use-cases.md)
+- **Human Resources Module:** [Definition](docs/core-api/modules/human-resources/human-resources-definition.md) · [Domain Entities](docs/core-api/modules/human-resources/human-resources-domain-entities.md) · [Use Cases](docs/core-api/modules/human-resources/human-resouces-use-cases.md)

@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 using Core.Modules.Shared.Domain.Contracts.Services;
+using Core.Modules.Shared.Messaging.IntegrationEvents.Stock.Events.Brand;
 using Core.Modules.Stock.Application.Http.Commands.CreateBrand;
 using Core.Modules.Stock.Domain.Constants;
 using Core.Modules.Stock.Domain.Contracts.Contexts;
@@ -122,6 +123,6 @@ public class CreateBrandCommandHandlerTests
 
         await _publishEndpoint
             .Received(0)
-            .Publish(Arg.Any<BaseIntegrationEvent>());
+            .Publish(Arg.Any<BrandCreatedIntegrationEvent>());
     }
 }

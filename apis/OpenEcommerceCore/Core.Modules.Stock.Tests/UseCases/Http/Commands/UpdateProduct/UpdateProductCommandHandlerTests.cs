@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Threading;
 using System.Threading.Tasks;
 using Core.Modules.Shared.Domain.Contracts.Services;
 using Core.Modules.Shared.Messaging.IntegrationEvents.Stock.Events.Product;
@@ -16,6 +17,8 @@ using Core.Modules.Stock.Domain.Exceptions.Product;
 using FluentAssertions;
 using MassTransit;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Infrastructure;
+using Microsoft.EntityFrameworkCore.Storage;
 using MockQueryable.NSubstitute;
 using NSubstitute;
 using Xunit;
@@ -42,6 +45,10 @@ public class UpdateProductCommandHandlerTests
 
         _publishEndpoint = Substitute.For<IPublishEndpoint>();
         _dbContext = Substitute.For<IStockContext>();
+        var dbFacade = Substitute.For<DatabaseFacade>(Substitute.For<DbContext>());
+        var transaction = Substitute.For<IDbContextTransaction>();
+        dbFacade.BeginTransactionAsync(Arg.Any<CancellationToken>()).Returns(transaction);
+        _dbContext.Database.Returns(dbFacade);
 
         _commandHandler = new UpdateProductCommandHandler(_dbContext, _publishEndpoint, _configService, _dateTimeProvider);
     }
@@ -204,7 +211,7 @@ public class UpdateProductCommandHandlerTests
             .Be($"{_adminDashboardBaseUrl}/products/{existentProduct.Id}");
 
         await _dbContext
-            .Received(1)
+            .Received(2)
             .SaveChangesAsync(default);
 
         await _publishEndpoint
@@ -367,7 +374,7 @@ public class UpdateProductCommandHandlerTests
             .Be($"{_adminDashboardBaseUrl}/products/{existentProduct.Id}");
 
         await _dbContext
-            .Received(1)
+            .Received(2)
             .SaveChangesAsync(default);
 
         await _publishEndpoint
